@@ -2,6 +2,11 @@
 
 import { useSyncExternalStore, type ReactNode } from "react";
 
+/** True once the page hero has scrolled out of view (the header is then fixed and solid). */
+export function usePastHero() {
+  return useSyncExternalStore(subscribe, pastHero, () => false);
+}
+
 function subscribe(cb: () => void) {
   window.addEventListener("scroll", cb, { passive: true });
   window.addEventListener("resize", cb);
@@ -24,7 +29,7 @@ function pastHero() {
  * Past the hero: solid blue, fixed to the top, sliding in.
  */
 export function HeaderShell({ children }: { children: ReactNode }) {
-  const past = useSyncExternalStore(subscribe, pastHero, () => false);
+  const past = usePastHero();
 
   return (
     <header

@@ -7,6 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { SplashImage } from "@/components/SplashImage";
 import { RatesTable } from "@/components/RatesTable";
+import { OptionalExtras } from "@/components/OptionalExtras";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 
 export async function generateStaticParams() {
@@ -45,7 +46,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
               ["Sleeps", `${cottage.sleeps} (+${cottage.sleepsExtra} by arrangement)`],
               ["Bedrooms", cottage.bedrooms],
               ["Bathrooms", cottage.bathrooms],
-              ["Dogs", "1 welcome"],
+              ["Dogs", "Welcome"],
             ].map(([k, v]) => (
               <div key={k}>
                 <dt className="text-[11px] font-bold uppercase tracking-[0.2em] opacity-70">{k}</dt>
@@ -67,7 +68,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
             <p className="font-display text-balance text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5]">{cottage.strapline}</p>
             {cottage.intro.map((p) => <p key={p}>{p}</p>)}
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 content-start gap-3">
             <Photo photo={a} sizes="(min-width:1024px) 30vw, 100vw" className="col-span-2 aspect-[16/10] rounded-3xl" />
             <Photo photo={b} sizes="(min-width:1024px) 15vw, 50vw" className="aspect-square rounded-3xl" />
             <Photo photo={c} sizes="(min-width:1024px) 15vw, 50vw" className="aspect-square rounded-3xl" />
@@ -75,48 +76,43 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
         </Container>
       </section>
 
-      {/* Details: sand band. Facilities sits first, in a rounded white panel; the other lists follow on the 12-column grid, three per row */}
+      {/* Details: sand band. Facilities & features and every other list share one style: white rounded boxes. */}
       <section className="bg-sand-light py-20 text-ink">
         <Container>
           {(() => {
             const groups = [
               ...cottage.layout,
               { title: "Outdoor living", items: cottage.outdoor },
-              { title: "Dog friendly", items: cottage.dogs },
+              { title: "Accessibility", items: cottage.accessibility },
             ];
             const list = "space-y-7 text-base font-normal leading-snug";
             const item = (it: string) => (
               <li key={it} className="flex gap-3"><ListIcon text={it} className="mt-px h-5 w-5 shrink-0" />{it}</li>
             );
-            // A group left alone on its own row would sit under the tallest list above it. From lg up, tuck it under the
-            // left-hand list instead; below lg it keeps its normal place at the end (the copy that isn't wanted is display:none).
-            const lone = groups.length % 3 === 1 && groups.length > 1;
-            const block = (blk: (typeof groups)[number]) => (
+            const box = "rounded-3xl bg-white p-8 sm:p-10";
+            const heading = (t: string) => (
               <>
                 <span aria-hidden className="mb-4 block h-1 w-4 bg-accent" />
-                <h3 className="mb-6 font-display text-xl font-semibold uppercase tracking-[0.005em]">{blk.title}</h3>
-                <ul className={list}>{blk.items.map(item)}</ul>
+                <h3 className="mb-6 font-display text-xl font-semibold uppercase tracking-[0.005em] text-brand-900">{t}</h3>
               </>
             );
-            const tucked = lone ? groups[groups.length - 1] : undefined;
+            const span = groups.length % 3 === 0 ? "lg:col-span-4" : "lg:col-span-6";
             return (
-              <div className="grid gap-x-8 gap-y-14 lg:grid-cols-12">
-                <div className="relative z-10 -mt-28 rounded-3xl bg-white p-8 text-ink sm:p-12 lg:col-span-12">
-                  <span aria-hidden className="mb-4 block h-1 w-4 bg-accent" />
-                  <h3 className="mb-8 font-display text-xl font-semibold uppercase tracking-[0.005em] text-brand-900">Facilities</h3>
-                  <ul className={`${list} lg:grid lg:grid-cols-3 lg:gap-x-8 lg:gap-y-7 lg:space-y-0`}>
-                    {cottage.facilities.map(item)}
-                  </ul>
+              <div className="grid gap-6 lg:grid-cols-12">
+                <div className={`relative z-10 -mt-28 lg:col-span-12 ${box}`}>
+                  {heading("Facilities & features")}
+                  <div className="grid gap-8 lg:grid-cols-3">
+                    {cottage.facilities.map((col) => (
+                      <ul key={col[0]} className={list}>{col.map(item)}</ul>
+                    ))}
+                  </div>
                 </div>
-                {groups.map((blk, i) => {
-                  if (blk === tucked) return <div key={blk.title} className="lg:hidden">{block(blk)}</div>;
-                  return (
-                    <div key={blk.title} className="lg:col-span-4">
-                      <div>{block(blk)}</div>
-                      {i === 0 && tucked && <div className="mt-14 hidden lg:block">{block(tucked)}</div>}
-                    </div>
-                  );
-                })}
+                {groups.map((blk) => (
+                  <div key={blk.title} className={`${span} ${box}`}>
+                    {heading(blk.title)}
+                    <ul className={list}>{blk.items.map(item)}</ul>
+                  </div>
+                ))}
               </div>
             );
           })()}
@@ -146,6 +142,8 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
 
       {/* Rates (separate from availability) */}
       <RatesTable cottage={cottage} />
+
+      <OptionalExtras />
 
       {band2 && <SplashImage photo={band2} />}
 

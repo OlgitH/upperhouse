@@ -47,7 +47,7 @@ export function Header() {
         <div className="flex h-full items-center justify-end lg:justify-start">
           <DesktopLinks items={right} align="start" />
 
-          <MobileMenu items={nav} phone={site.phone} phoneHref={site.phoneHref} />
+          <MobileMenu items={nav} email={site.email} />
         </div>
       </Container>
     </HeaderShell>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { usePastHero } from "./HeaderShell";
 import { navLinkBase } from "./ui";
 
 /**
@@ -30,6 +31,8 @@ export function NavDropdown({ label, items }: { label: string; items: readonly C
   const [open, setOpen] = useState(false);
   // The page hero the panel and white-out are drawn into (found when the menu is opened).
   const [heroEl, setHeroEl] = useState<HTMLElement | null>(null);
+  // Once the hero has scrolled away there is nothing to draw the big panel into: show a simple text dropdown instead.
+  const compact = usePastHero();
   const pathname = usePathname();
   const ref = useRef<HTMLLIElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -77,9 +80,9 @@ export function NavDropdown({ label, items }: { label: string; items: readonly C
   };
 
   return (
-    <li ref={ref} className="group flex">
+    <li ref={ref} className="group relative flex">
       {/* White-out over just the hero while the panel is open (drawn inside the hero, so the header and panel stay on top) */}
-      {heroEl &&
+      {heroEl && !compact &&
         createPortal(
           <div
             aria-hidden
@@ -109,7 +112,29 @@ export function NavDropdown({ label, items }: { label: string; items: readonly C
         </svg>
       </button>
 
-      {heroEl && createPortal(
+      {compact && (
+        <ul
+          id={panelId}
+          className={`absolute left-1/2 top-[calc(100%+1.25rem)] min-w-full -translate-x-1/2 bg-brand-950 py-2 text-center transition-opacity duration-200 motion-reduce:transition-none ${
+            open ? "visible opacity-100" : "invisible opacity-0"
+          }`}
+        >
+          {items.map((c) => (
+            <li key={c.href}>
+              <Link
+                href={c.href}
+                onClick={() => setOpen(false)}
+                tabIndex={open ? 0 : -1}
+                className="block whitespace-nowrap px-6 py-3 text-sm font-medium uppercase tracking-[0.18em] text-white underline decoration-transparent decoration-2 underline-offset-[8px] hover:decoration-accent"
+              >
+                {c.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {heroEl && !compact && createPortal(
       <div
         id={panelId}
         ref={panel}
@@ -140,7 +165,7 @@ export function NavDropdown({ label, items }: { label: string; items: readonly C
                   <span className="absolute inset-0 bg-black/35 transition-colors group-hover/tile:bg-black/20" />
                 </span>
                 <span className="relative px-8">
-                  <span className="block text-2xl font-bold uppercase tracking-[0.18em]">{c.label}</span>
+                  <span className="block font-display text-2xl font-bold uppercase tracking-[0.02em]">{c.label}</span>
                   <span className="mt-2 block text-xs font-semibold uppercase tracking-[0.22em]">{c.note}</span>
                 </span>
               </Link>

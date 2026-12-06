@@ -32,7 +32,14 @@ export default async function ExperiencePage() {
                 <div className={`flex flex-col justify-center p-8 sm:p-14 ${["bg-brand-500 text-white", "bg-sand", "bg-brand-500 text-white", "bg-brand-100"][i % 4]}`}>
                   <p className={`mb-3 text-base italic ${i % 4 === 1 || i % 4 === 3 ? "text-accent" : "text-sand"}`}>{x.summary}</p>
                   <h2 className="font-display uppercase tracking-[0.005em] text-2xl font-semibold">{x.title}</h2>
-                  <p className="mt-5 max-w-xl text-[1.125rem] leading-relaxed opacity-90">{x.body}</p>
+                  <div className="mt-5 max-w-xl space-y-4 text-[1.125rem] leading-relaxed opacity-90">
+                    {x.body.map((para) => <p key={para.slice(0, 24)}>{para}</p>)}
+                  </div>
+                  {x.link && (
+                    <a href={x.link.href} target="_blank" rel="noreferrer" className="mt-5 self-start font-bold underline decoration-accent decoration-2 underline-offset-[6px] hover:bg-accent hover:text-white">
+                      {x.link.label} →
+                    </a>
+                  )}
                 </div>
               </article>
             </Container>

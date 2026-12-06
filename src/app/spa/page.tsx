@@ -40,16 +40,18 @@ export default function SpaPage() {
               <div><dt className="text-xs font-bold uppercase tracking-[0.2em] text-sand">Up to 4 guests · 2 hours</dt><dd className="font-display text-3xl font-semibold">£100</dd></div>
             </dl>
             <p className="mt-6 text-sm text-brand-100">Includes towels, slippers, Nespresso coffee, tea and snacks.</p>
+            <p className="mt-4 text-sm font-bold text-sand">Stays of 3 to 7 nights include one complimentary 2-hour spa session. The sauna and studio are booked directly with us.</p>
           </div>
           <div className="rounded-3xl bg-brand-500 p-10 text-white">
             <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">Treatments</h2>
             <p className="mt-5 leading-relaxed text-brand-100">Kelly Watkins is our local holistic therapist, offering reflexology, facial reflexology, a wide range of massages and reiki, alone or combined, including group bookings.</p>
-            <p className="mt-4 leading-relaxed text-brand-100">Contact us and we’ll put you in touch so you can discuss your requirements. We reserve the studio for your treatment.</p>
+            <p className="mt-4 leading-relaxed text-brand-100">Treatments are booked directly with Kelly, who will reserve the studio for you.</p>
+            <a href="https://www.kellywatkinsholistic.com/" target="_blank" rel="noreferrer" className="mt-6 inline-block font-bold underline decoration-accent decoration-2 underline-offset-[6px] hover:bg-accent hover:text-white">Kelly Watkins Holistic →</a>
           </div>
           <div className="rounded-3xl bg-sand p-10 text-ink">
-            <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">Movement &amp; pilates</h2>
-            <p className="mt-5 leading-relaxed">Jill Hollingsworth offers ballet and movement sessions including pilates. She trained in classical ballet with the Royal Ballet School and has taught dance and choreography.</p>
-            <p className="mt-4 leading-relaxed">Get in touch for a personalised session.</p>
+            <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">Yoga, movement &amp; pilates</h2>
+            <p className="mt-5 leading-relaxed">Seren Berry offers yoga. Jill Hollingsworth offers ballet and movement sessions including pilates; she trained in classical ballet with the Royal Ballet School and has taught dance and choreography.</p>
+            <p className="mt-4 leading-relaxed">Yoga, pilates and ballet sessions are booked directly with the teacher.</p>
           </div>
         </Container>
       </section>
@@ -61,10 +63,10 @@ export default function SpaPage() {
       {/* Booking banner, last thing before the footer */}
       <section className="bg-sand py-16 text-brand-900">
         <Container className="flex flex-wrap items-center justify-between gap-6">
-          <p className="font-display text-xl font-semibold">To book the sauna or a treatment, just ask.</p>
+          <p className="font-display text-xl font-semibold">To book the sauna or studio, just ask. Treatments and classes are booked with the provider.</p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/contact" variant="blue">Contact us</ButtonLink>
-            <ButtonLink href={site.phoneHref} variant="light">{site.phone}</ButtonLink>
+            <ButtonLink href={`mailto:${site.email}`} variant="light">Email us</ButtonLink>
           </div>
         </Container>
       </section>

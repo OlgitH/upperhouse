@@ -4,14 +4,14 @@
  * Size it with a height class, e.g. className="h-16". The width follows the artwork's proportions.
  */
 const name = { fontFamily: "var(--font-logo), 'Bebas Neue', Impact, sans-serif", fontSize: "101.11px" };
-const sub = { fontFamily: "var(--font-montserrat), 'Helvetica Neue', Arial, sans-serif", fontSize: "26.54px", fontWeight: 300 };
+const sub = { fontFamily: "var(--font-montserrat), 'Helvetica Neue', Arial, sans-serif", fontSize: "26.54px", fontWeight: 400 };
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <svg
       role="img"
       aria-label="Upper House Cottages"
-      viewBox="0 0 376.13 121.72"
+      viewBox="0 0 376.13 128.09"
       fill="currentColor"
       className={`w-auto text-white ${className}`}
     >
@@ -21,11 +21,12 @@ export function Logo({ className = "" }: { className?: string }) {
         <tspan x="195.24" y="0" letterSpacing="-.04em">HOUSE</tspan>
       </text>
       <text style={sub} transform="translate(105.09 116.06)">
-        <tspan x="0" y="0" letterSpacing=".03em">C</tspan>
-        <tspan x="22.69" y="0" letterSpacing="-.02em">O</tspan>
-        <tspan x="46.29" y="0" letterSpacing=".03em">T</tspan>
-        <tspan x="65.48" y="0" letterSpacing="-.07em">T</tspan>
-        <tspan x="82.13" y="0" letterSpacing=".03em">AGES</tspan>
+        <tspan x="0" y="0" letterSpacing="0em">C</tspan>
+        <tspan x="18.66" y="0" letterSpacing=".02em">O</tspan>
+        <tspan x="41.44" y="0" letterSpacing=".04em">T</tspan>
+        <tspan x="57.71" y="0" letterSpacing="0em">T</tspan>
+        <tspan x="72.78" y="0" letterSpacing=".02em">A</tspan>
+        <tspan x="92.32" y="0" letterSpacing=".03em">GES</tspan>
       </text>
     </svg>
   );

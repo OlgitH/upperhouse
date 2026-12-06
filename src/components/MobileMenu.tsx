@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 type Item = { label: string; href: string; children?: readonly { label: string; href: string }[] };
 
 /** Burger toggle + overlay for small screens. Closes on outside tap, Escape or choosing a link. */
-export function MobileMenu({ items, phone, phoneHref }: { items: readonly Item[]; phone: string; phoneHref: string }) {
+export function MobileMenu({ items, email }: { items: readonly Item[]; email: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const close = () => ref.current?.removeAttribute("open");
 
@@ -63,8 +63,8 @@ export function MobileMenu({ items, phone, phoneHref }: { items: readonly Item[]
             </li>
           ))}
           <li className="pt-3">
-            <a href={phoneHref} className="inline-block rounded-full bg-sand px-8 py-4 text-center font-bold text-ink">
-              Call {phone}
+            <a href={`mailto:${email}`} className="inline-block rounded-full bg-sand px-8 py-4 text-center font-bold text-ink">
+              Email us
             </a>
           </li>
         </ul>

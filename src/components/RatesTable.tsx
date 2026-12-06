@@ -16,8 +16,8 @@ export function RatesTable({ cottage }: { cottage: Cottage }) {
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-ink/85">
               Prices are per stay for up to {cottage.sleeps} guests ({cottage.sleepsExtra} more by
-              arrangement). Peak-season rates apply across all dates shown; ask us about special offers
-              on short stays when dates are free.
+              arrangement) and are guidelines. Rates vary according to dates and number of nights, so
+              please contact us to find your exact price. Different dates are available by request.
             </p>
           </div>
 
@@ -44,7 +44,7 @@ export function RatesTable({ cottage }: { cottage: Cottage }) {
             </table>
             {/* TODO: add season date ranges once confirmed with the owners. */}
             <p className="mt-4 text-sm text-brand-500">
-              Season dates available on request. Sauna and spa sessions are charged separately.
+              Season dates available on request. Stays of 3 to 7 nights include one complimentary 2-hour sauna and spa session.
             </p>
           </div>
         </div>

@@ -298,6 +298,8 @@ function EnquiryForm({
         ))}
       </fieldset>
 
+      <div><label className={label} htmlFor="accessibility">Accessibility requirements</label><textarea id="accessibility" name="accessibility" rows={2} className={field} placeholder="Anything we should know about steps, paths or mobility…" /></div>
+
       <div><label className={label} htmlFor="message">Message</label><textarea id="message" name="message" rows={3} className={field} placeholder="Occasion, flexible dates, questions…" /></div>
 
       {/* Honeypot: real people never see or fill this. */}

@@ -22,7 +22,7 @@
   --color-accent: #c3412b; /* chevron red from the logo: use sparingly */
   --color-ink: #0b1a2b;
 
-  --font-body: var(--font-open-sans), system-ui, sans-serif;
+  --font-body: var(--font-montserrat), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-sans: var(--font-montserrat), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-display: var(--font-baskerville), "schoolbook", "Century Schoolbook", Georgia, serif;
 }
@@ -75,7 +75,7 @@ body {
   .header-in { animation: none; }
 }
 
-/* Uppercase UI (nav, buttons, labels) stays Montserrat; body copy is Open Sans. */
+/* Uppercase UI (nav, buttons, labels) and body copy are Montserrat. */
 @layer base {
   [class*="uppercase"],
   button {

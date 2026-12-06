@@ -17,13 +17,12 @@ export default async function Home() {
         photo={photos.blackHill}
         position="50% 0%"
         mobilePosition="50% 0%"
-        title="A tranquil mountainside retreat"
+        title="Tranquility & Revival on a Mountainside Retreat"
         tall
         lowered
         heightClass="min-h-[90vh]"
         actions={
           <>
-            <ButtonLink href="/cottages">Book now</ButtonLink>
             <AnchorButton href="#cottages" variant="light">The cottages</AnchorButton>
             <ButtonLink href="/spa" variant="light">The spa</ButtonLink>
           </>
@@ -33,8 +32,8 @@ export default async function Home() {
       {/* Cottages and intro in one white section: intro text on the left (columns 1-5), two thumbnail cards on the right (columns 6-12), in a wider container */}
       <section id="cottages" className="bg-haze py-10 sm:py-14">
         <div className="mx-auto grid w-full max-w-[96rem] grid-cols-12 items-center gap-x-8 gap-y-10 px-5 sm:px-8">
-          <p className="col-span-12 font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-5 lg:w-[calc(100%+3rem)]">
-            Two luxury converted barns in the heart of rugged Welsh countryside, a private sauna and spa, and 70 acres of your own hillside.
+          <p className="col-span-12 font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-5 lg:w-[calc(100%+3rem)] lg:text-center">
+            Two luxury dog-friendly converted barns, a private sauna and spa, and 50 acres of your own hillside to explore.
           </p>
           <div className="col-span-12 grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:pl-16">
             {cottages.map((c, i) => (
@@ -59,10 +58,10 @@ export default async function Home() {
         <Photo photo={photos.spa} sizes="(min-width:1024px) 50vw, 100vw" className="min-h-[420px]" />
         <div className="flex flex-col justify-center bg-sand p-10 text-ink sm:p-16">
           <Eyebrow>Sauna &amp; spa</Eyebrow>
-          <h2 className="font-display text-2xl font-semibold leading-tight sm:text-4xl">Slow down. Steam. Look out at the hills.</h2>
+          <h2 className="font-display text-2xl font-semibold leading-tight sm:text-4xl">Slow. Gaze. Breathe. Steam.</h2>
           <p className="mt-6 max-w-lg text-base leading-relaxed">
             A custom-built Finnish sauna for up to four, a lounger room with floor-to-ceiling valley views,
-            and local therapists for massage, reflexology and reiki.
+            and local therapists for massage, reflexology, reiki, yoga, dance and pilates.
           </p>
           <ButtonLink href="/spa" variant="blue" className="mt-8 self-start">See the spa</ButtonLink>
         </div>
@@ -99,32 +98,57 @@ export default async function Home() {
       </section>
 
       {/* Intro */}
-      <section className="py-24">
+      <section className="pb-0 pt-24 lg:pb-24">
         <Container className="grid items-center gap-14 lg:grid-cols-2">
           <div>
-            <h2 className="font-display text-2xl font-semibold uppercase leading-tight tracking-[-0.01em] text-brand-900 sm:text-4xl">
+            <h2 className="font-display text-xl font-semibold leading-snug text-brand-900 sm:text-3xl">
               {site.tagline}
             </h2>
             <div className="mt-8 space-y-5 text-[1.125rem] leading-relaxed text-ink/85">
               <p>
-                Arriving at Upper House &amp; Spa, the spirit of the place transports you into a different
-                world, where the past meets the present. The views are breathtaking. You immediately feel
-                a sense of calm.
+                Arriving at Upper House Cottages, the spirit of this unique location transports you into a
+                different world, where the past meets the present. The views take your breath away. You
+                immediately feel a sense of calm.
               </p>
               <p>
-                High on Black Hill, the landmark that forms the border between Wales and Herefordshire, it
-                is a retreat to escape from it all in style and comfort: contemporary interiors set in
-                traditional stone barns, with ancient springs, old drovers’ roads and even a Bronze Age
-                tumulus across our 70 acres.
+                High on Black Hill, the landmark that forms the border between Wales and Herefordshire
+                overlooking the Monnow Valley, it is a retreat to escape in style and comfort. Contemporary
+                interiors are set in traditional stone barns. Landscaped gardens and terraces nestled in 50
+                acres of woods and grazing farmland with ancient springs, old drovers’ roads and a Bronze
+                Age tumulus.
               </p>
               <p>
-                With Dark Sky status overhead, the Black Mountains and Offa’s Dyke Path underfoot, and Hay-on-Wye
-                twenty minutes away, you can unwind in total peace. Well behaved dogs are welcome too.
+                A retreat offering endless opportunities for exploration, adventure and enrichment for both
+                you and your dogs. Beneath some of the darkest skies in Wales, with the Black Mountains and
+                Offa’s Dyke Path on your doorstep and the Rivers Wye and Monnow nearby, a wonderful
+                landscape awaits to be discovered on foot, by bike or in canoe.
+              </p>
+              <p>
+                A 20-minute drive away, the world famous book town of Hay-on-Wye awaits, renowned for its
+                independent bookshops, artisan crafts and vibrant markets; discover local culinary delights
+                in the country and gastropubs a few miles away.
               </p>
             </div>
             <ButtonLink href="/experience" variant="blue" className="mt-10">Discover the area</ButtonLink>
           </div>
-          <Photo photo={photos.barnExterior} sizes="(min-width:1024px) 50vw, 100vw" className="aspect-[4/5]" />
+          {/* On mobile the photo runs edge to edge and sits straight against the full-width photo below it */}
+          <Photo photo={photos.barnExterior} sizes="(min-width:1024px) 50vw, 100vw" className="-mx-5 aspect-[4/5] sm:-mx-8 lg:mx-0" />
+        </Container>
+      </section>
+
+      {/* Packages */}
+      <section className="bg-sand py-20 text-ink">
+        <Container className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <h2 className="font-display text-2xl font-semibold leading-tight sm:text-4xl">Stay packages for special occasions.</h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed">
+              Anniversary, Valentine’s, birthday or honeymoon stays, and spa and therapy packages to help you
+              revive. Take a look at what’s on offer, or tell us what you have in mind.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <ButtonLink href="/packages" variant="blue">See packages</ButtonLink>
+          </div>
         </Container>
       </section>
 

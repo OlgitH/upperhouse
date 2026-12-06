@@ -42,7 +42,7 @@ export function PageHero({
           {title}
         </h1>
         <span aria-hidden className="mx-auto mt-6 block h-1 w-14 bg-accent" />
-        {actions && <div className="mt-10 flex flex-wrap justify-center gap-3">{actions}</div>}
+        {actions && <div className="mt-16 flex flex-wrap justify-center gap-3">{actions}</div>}
       </Container>
       </section>
 

@@ -7,7 +7,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/;
  * Receives reservation requests from the booking form.
  *
  * TODO: deliver the enquiry. Options: Resend / Postmark / SMTP to
- * reservations@upperhouseandspa.co.uk, and/or store it in a Payload
+ * upperhousefarmuk@gmail.com, and/or store it in a Payload
  * `enquiries` collection once the CMS is in. For now it only logs.
  */
 export async function POST(request: Request) {

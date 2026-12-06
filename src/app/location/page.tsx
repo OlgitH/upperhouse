@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function LocationPage() {
   return (
     <>
-      <PageHero photo={photos.blackHill} position="50% 0%" mobilePosition="50% 0%" title="How to find us." />
+      <PageHero photo={photos.craswallSign} title="How to find us." />
       <section className="bg-sand-light py-20">
         <Container className="grid gap-4 lg:grid-cols-3">
           <p className="mb-8 max-w-4xl text-balance font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-3">
@@ -40,7 +40,7 @@ export default function LocationPage() {
           </div>
         </Container>
       </section>
-      <SplashImage photo={photos.craswallSign} />
+      <SplashImage photo={photos.blackHill} position="50% 0%" mobilePosition="50% 0%" />
 
     </>
   );

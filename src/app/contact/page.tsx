@@ -22,12 +22,12 @@ export default async function ContactPage() {
         aside={
           <div className="space-y-8 text-brand-900">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent">Phone</p>
-              <a href={site.phoneHref} className="mt-2 block font-display text-2xl font-semibold hover:text-accent">{site.phone}</a>
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent">Email (best first point of contact)</p>
+              <a href={`mailto:${site.email}`} className="mt-2 block whitespace-nowrap font-display text-[clamp(0.8rem,3.6vw,1.25rem)] font-bold hover:text-accent">{site.email}</a>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent">Email</p>
-              <a href={`mailto:${site.email}`} className="mt-2 block whitespace-nowrap font-display text-[clamp(0.8rem,3.6vw,1.25rem)] font-bold hover:text-accent">{site.email}</a>
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent">Phone</p>
+              <a href={site.phoneHref} className="mt-2 block font-display text-2xl font-semibold hover:text-accent">{site.phone}</a>
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent">Address</p>
@@ -63,6 +63,7 @@ export default async function ContactPage() {
               {cottages.map((c) => (
                 <ButtonLink key={c.slug} href={`/cottages/${c.slug}#book`} variant="slate">{c.name}</ButtonLink>
               ))}
+              <ButtonLink href="/packages" variant="blue">Stay packages</ButtonLink>
             </div>
           </div>
         </Container>
