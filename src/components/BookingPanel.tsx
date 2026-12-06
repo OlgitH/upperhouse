@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import type { BookedRange, Cottage } from "@/content";
+import { Arrow } from "./Arrow";
 import { Container, Eyebrow } from "./ui";
 
 /* ---------- date helpers (all ISO "YYYY-MM-DD", UTC-safe) ---------- */
@@ -100,9 +101,9 @@ export function BookingPanel({ cottage, booked }: { cottage: Cottage; booked: Bo
                 onClick={() => shift(-1)}
                 disabled={!canGoBack}
                 aria-label="Previous months"
-                className="h-12 w-12 rounded-full bg-brand-700 text-xl font-bold text-white hover:bg-accent hover:text-white disabled:bg-brand-100 disabled:text-brand-200"
+                className="flex h-12 w-12 items-center justify-center text-xl text-brand-700 hover:text-accent disabled:text-brand-200"
               >
-                ←
+                <Arrow flip headOnly />
               </button>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-700">
                 {cursor ? "Select arrival, then departure" : "Loading calendar"}
@@ -111,9 +112,9 @@ export function BookingPanel({ cottage, booked }: { cottage: Cottage; booked: Bo
                 type="button"
                 onClick={() => shift(1)}
                 aria-label="Next months"
-                className="h-12 w-12 rounded-full bg-brand-700 text-xl font-bold text-white hover:bg-accent hover:text-white"
+                className="flex h-12 w-12 items-center justify-center text-xl text-brand-700 hover:text-accent"
               >
-                →
+                <Arrow headOnly />
               </button>
             </div>
 
@@ -267,7 +268,7 @@ function EnquiryForm({
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-sand">Your stay · {cottage.name}</p>
         {start && end ? (
           <>
-            <p className="mt-2 font-display text-lg font-semibold">{fmt(start)} → {fmt(end)}</p>
+            <p className="mt-2 font-display text-lg font-semibold">{fmt(start)} <Arrow className="mx-1" /> {fmt(end)}</p>
             <p className="text-brand-200">{nights} night{nights === 1 ? "" : "s"}</p>
             <button type="button" onClick={onClear} className="mt-2 text-sm underline hover:bg-accent hover:text-white">Clear dates</button>
           </>

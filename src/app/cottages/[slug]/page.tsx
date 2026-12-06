@@ -1,7 +1,9 @@
 import { ListIcon } from "@/components/ListIcon";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBookedRanges, getCottage, getCottages, getReviews } from "@/content";
+import { Arrow } from "@/components/Arrow";
 import { BookingPanel } from "@/components/BookingPanel";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
@@ -168,9 +170,13 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
 
       {/* Cross-sell */}
       <section className="bg-brand-900 py-16 text-white">
-        <Container className="flex flex-wrap items-center justify-between gap-6">
+        <Container className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <p className="font-display text-xl font-semibold">Looking for something {other.sleeps > cottage.sleeps ? "bigger" : "more intimate"}?</p>
-          <ButtonLink href={`/cottages/${other.slug}`}>See {other.name}</ButtonLink>
+          <span aria-hidden className="font-display text-xl font-semibold text-sand">|</span>
+          <Link href={`/cottages/${other.slug}`} className="group inline-flex items-center gap-3 font-display text-xl font-semibold hover:text-sand">
+            See {other.name}
+            <Arrow className="text-accent transition-transform group-hover:translate-x-1" />
+          </Link>
         </Container>
       </section>
     </>

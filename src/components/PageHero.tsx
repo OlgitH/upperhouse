@@ -5,12 +5,14 @@ import { Container } from "./ui";
 
 /** Full-bleed photograph with centred text sitting straight on it (flat light wash for legibility, no box). */
 export function PageHero({
-  photo, title, children, actions, aside, tall = true, lowered = true, heightClass = "min-h-[78vh]", introLeft = false, position, mobilePosition,
+  photo, title, children, actions, mobileActions, aside, tall = true, lowered = true, heightClass = "min-h-[78vh]", introLeft = false, position, mobilePosition,
 }: {
   photo: PhotoT;
   title: ReactNode;
   children?: ReactNode;
   actions?: ReactNode;
+  /** Below sm, shown instead of `actions` as a white bar flush along the bottom of the hero. */
+  mobileActions?: ReactNode;
   /** Optional content to the right of the intro paragraph (the paragraph is then left-aligned). */
   aside?: ReactNode;
   tall?: boolean;
@@ -42,8 +44,9 @@ export function PageHero({
           {title}
         </h1>
         <span aria-hidden className="mx-auto mt-6 block h-1 w-14 bg-accent" />
-        {actions && <div className="mt-16 flex flex-wrap justify-center gap-3">{actions}</div>}
+        {actions && <div className={`mt-16 flex-wrap justify-center gap-3 ${mobileActions ? "hidden sm:flex" : "flex"}`}>{actions}</div>}
       </Container>
+      {mobileActions && <div className="absolute inset-x-0 bottom-0 z-10 flex gap-px bg-brand-100 sm:hidden">{mobileActions}</div>}
       </section>
 
       {/* The hero's sub text lives in its own intro section, below the image */}

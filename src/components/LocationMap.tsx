@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Arrow } from "./Arrow";
 import { site } from "@/content";
 
 /**
@@ -33,7 +34,7 @@ export function LocationMap({ className = "" }: { className?: string }) {
           rel="noreferrer"
           className="hover:text-accent"
         >
-          Open in Google Maps →
+          Open in Google Maps <Arrow className="ml-1 text-accent" />
         </a>
         <a
           href={`https://what3words.com/${site.what3words}`}
@@ -41,7 +42,7 @@ export function LocationMap({ className = "" }: { className?: string }) {
           rel="noreferrer"
           className="hover:text-accent"
         >
-          Open in what3words →
+          Open in what3words <Arrow className="ml-1 text-accent" />
         </a>
       </p>
     </div>

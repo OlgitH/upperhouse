@@ -5,6 +5,7 @@ import { Photo } from "@/components/Photo";
 import { AnchorButton } from "@/components/AnchorButton";
 import { Reveal } from "@/components/Reveal";
 import { SplashImage } from "@/components/SplashImage";
+import { Arrow } from "@/components/Arrow";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 
 export default async function Home() {
@@ -27,6 +28,12 @@ export default async function Home() {
             <ButtonLink href="/spa" variant="light">The spa</ButtonLink>
           </>
         }
+        mobileActions={
+          <>
+            <AnchorButton href="#cottages" variant="heroBar">The cottages <Arrow className="text-accent" /></AnchorButton>
+            <ButtonLink href="/spa" variant="heroBar">The spa <Arrow className="text-accent" /></ButtonLink>
+          </>
+        }
       />
 
       {/* Cottages and intro in one white section: intro text on the left (columns 1-5), two thumbnail cards on the right (columns 6-12), in a wider container */}
@@ -43,7 +50,7 @@ export default async function Home() {
                   <div className="p-5">
                     <h3 className="font-display uppercase tracking-[0.005em] text-lg font-semibold">{c.name}</h3>
                     <span className="mt-4 inline-block rounded-full bg-sand px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink group-hover:bg-white">
-                      View &amp; check dates →
+                      View &amp; check dates <Arrow className="ml-1" />
                     </span>
                   </div>
                 </Link>

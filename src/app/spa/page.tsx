@@ -3,7 +3,8 @@ import { photos, site } from "@/content";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { SplashImage } from "@/components/SplashImage";
-import { ButtonLink, Container, Eyebrow } from "@/components/ui";
+import { Arrow } from "@/components/Arrow";
+import { ButtonLink, Container } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Sauna & spa",
@@ -21,7 +22,7 @@ export default function SpaPage() {
             A chic, contemporary space overlooking the Monnow Valley to help you unwind, relax and revive.
           </p>
           <div className="space-y-5 text-[1.125rem] leading-relaxed text-ink/85">
-            <Eyebrow className="text-accent">The spa</Eyebrow>
+            <span aria-hidden className="mb-4 block h-1 w-14 bg-accent" />
             <p>The sauna is in our studio building, a small peaceful multi-purpose space which you are welcome to use to relax, for your own movement exercises or for a personalised movement or pilates session.</p>
             <p>Our Finnish sauna has been custom built and accommodates up to four people. After your sauna, rest in a lounger facing the beautiful Monnow Valley. In summer, enjoy the large wooden deck with 360 degree views of the rolling Herefordshire hills and Black Mountains.</p>
             <p>The studio is a shared space for guests of both Starlight Cottage and Black Hill Barn, with showering and rest room facilities as well as loungers.</p>
@@ -46,7 +47,7 @@ export default function SpaPage() {
             <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">Treatments</h2>
             <p className="mt-5 leading-relaxed text-brand-100">Kelly Watkins is our local holistic therapist, offering reflexology, facial reflexology, a wide range of massages and reiki, alone or combined, including group bookings.</p>
             <p className="mt-4 leading-relaxed text-brand-100">Treatments are booked directly with Kelly, who will reserve the studio for you.</p>
-            <a href="https://www.kellywatkinsholistic.com/" target="_blank" rel="noreferrer" className="mt-6 inline-block font-bold underline decoration-accent decoration-2 underline-offset-[6px] hover:bg-accent hover:text-white">Kelly Watkins Holistic →</a>
+            <a href="https://www.kellywatkinsholistic.com/" target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-3 font-bold underline decoration-white decoration-2 underline-offset-[6px] hover:decoration-accent">Kelly Watkins Holistic <Arrow className="text-2xl text-accent" /></a>
           </div>
           <div className="rounded-3xl bg-sand p-10 text-ink">
             <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">Yoga, movement &amp; pilates</h2>

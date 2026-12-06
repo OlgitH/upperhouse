@@ -11,15 +11,22 @@ const variants = {
   slate: "bg-brand-500 text-white hover:bg-accent hover:text-white",
 } as const;
 
+/** Half of the white bar that sits flush along the bottom of the hero on mobile. */
+const heroBar =
+  "flex flex-1 items-center justify-center gap-2 bg-white py-5 text-xs font-bold uppercase tracking-[0.14em] text-brand-900 transition-colors hover:bg-brand-100";
+
+type Variant = keyof typeof variants | "heroBar";
+const classFor = (variant: Variant) => (variant === "heroBar" ? heroBar : `${base} ${variants[variant]}`);
+
 export function ButtonLink({
   variant = "sand",
   className = "",
   ...props
-}: ComponentProps<typeof Link> & { variant?: keyof typeof variants }) {
-  return <Link className={`${base} ${variants[variant]} ${className}`} {...props} />;
+}: ComponentProps<typeof Link> & { variant?: Variant }) {
+  return <Link className={`${classFor(variant)} ${className}`} {...props} />;
 }
 
-export const buttonClass = (variant: keyof typeof variants = "sand") => `${base} ${variants[variant]}`;
+export const buttonClass = (variant: Variant = "sand") => classFor(variant);
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (

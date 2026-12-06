@@ -4,6 +4,7 @@ import { getExperiences, photos } from "@/content";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { SplashImage } from "@/components/SplashImage";
+import { Arrow } from "@/components/Arrow";
 import { Container } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -36,8 +37,8 @@ export default async function ExperiencePage() {
                     {x.body.map((para) => <p key={para.slice(0, 24)}>{para}</p>)}
                   </div>
                   {x.link && (
-                    <a href={x.link.href} target="_blank" rel="noreferrer" className="mt-5 self-start font-bold underline decoration-accent decoration-2 underline-offset-[6px] hover:bg-accent hover:text-white">
-                      {x.link.label} →
+                    <a href={x.link.href} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-3 self-start font-bold underline decoration-white decoration-2 underline-offset-[6px] hover:decoration-accent">
+                      {x.link.label} <Arrow className="text-2xl text-accent" />
                     </a>
                   )}
                 </div>
