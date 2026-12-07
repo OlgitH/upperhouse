@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { Arrow } from "./Arrow";
+import { NamedIcon } from "./ListIcon";
 
 type Item = { label: string; href: string; children?: readonly { label: string; href: string }[] };
 
@@ -52,9 +54,10 @@ export function MobileMenu({ items, email }: { items: readonly Item[]; email: st
                       <Link
                         href={c.href}
                         onClick={close}
-                        className="inline-block py-2 text-sm uppercase tracking-[0.14em] underline decoration-accent decoration-1 underline-offset-[6px]"
+                        className="inline-flex items-center gap-2 py-2 text-sm uppercase tracking-[0.14em]"
                       >
                         {c.label}
+                        <Arrow className="text-accent" />
                       </Link>
                     </li>
                   ))}
@@ -63,7 +66,8 @@ export function MobileMenu({ items, email }: { items: readonly Item[]; email: st
             </li>
           ))}
           <li className="pt-3">
-            <a href={`mailto:${email}`} className="inline-block rounded-full bg-sand px-8 py-4 text-center font-bold text-ink">
+            <a href={`mailto:${email}`} className="inline-flex items-center gap-2 py-2 text-sm uppercase tracking-[0.14em] text-sand">
+              <NamedIcon name="mail" className="h-4 w-4 text-accent" />
               Email us
             </a>
           </li>

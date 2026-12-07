@@ -30,6 +30,7 @@ const paths = {
   car: "M3 17v-5l2.5-5h13L21 12v5z M3 12h18 M7 17v2 M17 17v2",
   train: "M7 3h10a2 2 0 0 1 2 2v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2z M5 11h14 M9 15h.01 M15 15h.01 M8 18l-2 3 M16 18l2 3",
   check: "M5 12.5l4.5 4.5L19 7.5",
+  mail: "M3 5h18v14H3z M3 6.5l9 7 9-7",
 } as const;
 
 type IconName = keyof typeof paths;
