@@ -77,19 +77,19 @@ export default async function Home() {
             A custom-built Finnish sauna for up to four, a lounger room with floor-to-ceiling valley views,
             and local therapists for massage, reflexology, reiki, yoga, dance and pilates.
           </p>
-          <ButtonLink href="/spa" className="mt-8 self-start text-slate-blue">See the spa</ButtonLink>
+          <ButtonLink href="/spa" variant="pill" className="mt-8 self-start">See the spa</ButtonLink>
         </div>
       </section>
 
       {/* Quote */}
       {featured && (
         <section className="bg-cream py-14 sm:py-24">
-          <Container className="max-w-4xl text-center">
+          <Container className="max-w-4xl text-left sm:text-center">
             <p className="font-display text-pretty text-xl font-bold leading-[1.6] text-brand-900 sm:text-balance sm:text-3xl sm:leading-[1.6]">“{featured.quote}”</p>
             <p className="mt-6 text-xs font-bold uppercase tracking-[0.24em] text-accent">
               Guest at {featured.property}, {featured.date}
             </p>
-            <ButtonLink href="/reviews" className="mt-10 text-slate-blue">Read all reviews</ButtonLink>
+            <ButtonLink href="/reviews" variant="pill" className="mt-10 !bg-sand">Read all reviews</ButtonLink>
           </Container>
         </section>
       )}
@@ -143,7 +143,7 @@ export default async function Home() {
                 in the country and gastropubs a few miles away.
               </p>
             </div>
-            <ButtonLink href="/experience" className="mt-10">Discover the area</ButtonLink>
+            <ButtonLink href="/experience" variant="pill" className="mt-10 !bg-sand">Discover the area</ButtonLink>
           </div>
           {/* On mobile the photo runs edge to edge and sits straight against the full-width photo below it */}
           <Photo photo={photos.cottagesFromCarPark} sizes="(min-width:1024px) 50vw, 100vw" className="-mx-4 aspect-[4/3] sm:-mx-8 lg:mx-0" />
@@ -164,7 +164,7 @@ export default async function Home() {
         <div className="relative px-4 pb-10 sm:pb-16 sm:px-8 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[36%] lg:p-0">
           {/* A second, fainter copy of the shape behind, shifted to the left */}
           <span aria-hidden style={{ clipPath: PACKAGES_C }} className="absolute inset-y-0 -left-20 right-0 hidden bg-linear-to-r from-[#cdc8ba]/30 via-[#cdc8ba]/60 to-[#cdc8ba]/75 lg:block" />
-          <Link href="/packages" style={{ "--packages-c": PACKAGES_C } as CSSProperties} className="group relative inline-flex items-center justify-center gap-3 rounded-full bg-sand-light px-5 py-3 font-display text-lg font-semibold text-ink sm:text-xl lg:bg-transparent lg:bg-linear-to-r lg:from-white/20 lg:via-white/70 lg:to-[#f7f5f0] lg:flex lg:h-full lg:rounded-none lg:py-0 lg:pl-10 lg:pr-0 lg:[clip-path:var(--packages-c)]">
+          <Link href="/packages" style={{ "--packages-c": PACKAGES_C } as CSSProperties} className="group relative inline-flex items-center justify-center gap-3 rounded-full bg-sand-light px-4 py-2 sm:px-5 sm:py-3 font-display text-lg font-semibold text-ink sm:text-xl lg:bg-transparent lg:bg-linear-to-r lg:from-white/20 lg:via-white/70 lg:to-[#f7f5f0] lg:flex lg:h-full lg:rounded-none lg:py-0 lg:pl-10 lg:pr-0 lg:[clip-path:var(--packages-c)]">
             See packages
             <Arrow className="text-accent transition-transform group-hover:translate-x-1" />
           </Link>

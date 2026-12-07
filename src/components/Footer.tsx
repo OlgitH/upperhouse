@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="bg-brand-950 text-white">
       <Container className="grid gap-12 py-10 sm:py-16 md:grid-cols-2">
         <div>
-          <Logo className="h-16" />
+          <Logo className="h-12" />
           <address className="mt-6 not-italic leading-relaxed text-brand-200">
             {site.address.map((l) => (
               <span key={l} className="block">{l}</span>

@@ -21,7 +21,7 @@ const heroPill =
   "inline-flex items-center justify-center gap-2 rounded-full not-italic bg-white px-6 py-3 text-sm font-bold uppercase tracking-[0.14em] text-brand-900 transition-colors hover:bg-accent hover:text-white";
 
 /** Matches the floating "Book now": white pill, serif text, red arrow. */
-const pill = "group inline-flex items-center gap-3 rounded-full not-italic bg-white px-5 py-3 font-display text-lg font-bold text-brand-900 sm:text-xl";
+const pill = "group inline-flex items-center gap-3 rounded-full not-italic bg-white px-4 py-2 sm:px-5 sm:py-3 font-display text-lg font-bold text-brand-900 sm:text-xl";
 
 const classes = { link, sandLink, dark, heroBar, heroPill, pill };
 type Variant = keyof typeof classes;

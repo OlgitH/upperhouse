@@ -54,7 +54,7 @@ export function MobileMenu({ items, email }: { items: readonly Item[]; email: st
                       <Link
                         href={c.href}
                         onClick={close}
-                        className="inline-flex items-center gap-2 py-2 text-sm uppercase tracking-[0.14em]"
+                        className="inline-flex items-center gap-2 py-2 text-lg font-medium uppercase tracking-[0.16em] text-sand"
                       >
                         {c.label}
                         <Arrow className="text-accent" />
@@ -66,8 +66,8 @@ export function MobileMenu({ items, email }: { items: readonly Item[]; email: st
             </li>
           ))}
           <li className="pt-3">
-            <a href={`mailto:${email}`} className="inline-flex items-center gap-2 py-2 text-sm uppercase tracking-[0.14em] text-sand">
-              <NamedIcon name="mail" className="h-4 w-4 text-accent" />
+            <a href={`mailto:${email}`} className="inline-flex items-center gap-2 py-2 text-lg font-medium uppercase tracking-[0.16em] text-sand">
+              <NamedIcon name="mail" className="h-5 w-5 text-accent" />
               Email us
             </a>
           </li>

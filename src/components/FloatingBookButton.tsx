@@ -33,7 +33,7 @@ export function FloatingBookButton() {
     <Link
       href="/cottages"
       className={`group fixed z-40 inline-flex items-center gap-3 font-display text-xl font-bold underline decoration-transparent decoration-2 underline-offset-[8px] transition-colors hover:decoration-accent sm:inset-x-auto sm:bottom-8 sm:right-8 sm:rounded-full sm:bg-white sm:px-5 sm:py-3 sm:text-brand-900 ${
-        state === "scrolled" ? "inset-x-0 bottom-0 justify-center bg-white py-4 text-brand-900" : "max-sm:hidden"
+        state === "scrolled" ? "inset-x-0 bottom-0 justify-center bg-white py-4 text-brand-900 max-sm:shadow-[0_-4px_16px_rgba(11,26,43,0.08)]" : "max-sm:hidden"
       }`}
     >
       Book now
