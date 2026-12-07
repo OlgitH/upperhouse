@@ -66,8 +66,8 @@ export default function SpaPage() {
         <Container className="flex flex-wrap items-center justify-between gap-6">
           <p className="font-display text-xl font-semibold">To book the sauna or studio, just ask. Treatments and classes are booked with the provider.</p>
           <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/contact" variant="blue">Contact us</ButtonLink>
-            <ButtonLink href={`mailto:${site.email}`} variant="light">Email us</ButtonLink>
+            <ButtonLink href="/contact" variant="pill">Contact us</ButtonLink>
+            <ButtonLink href={`mailto:${site.email}`} variant="pill">Email us</ButtonLink>
           </div>
         </Container>
       </section>

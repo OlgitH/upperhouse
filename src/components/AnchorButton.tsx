@@ -1,11 +1,11 @@
 "use client";
 
 import type { ComponentProps } from "react";
-import { buttonClass } from "./ui";
+import { buttonClass, ctaArrow } from "./ui";
 
 /** In-page anchor button that smoothly scrolls to its target (done here rather than left to the router). */
 export function AnchorButton({
-  variant = "light",
+  variant = "link",
   className = "",
   href,
   children,
@@ -24,6 +24,7 @@ export function AnchorButton({
       {...props}
     >
       {children}
+      {variant === "link" && ctaArrow}
     </a>
   );
 }

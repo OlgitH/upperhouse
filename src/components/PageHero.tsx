@@ -37,13 +37,13 @@ export function PageHero({
       <div aria-hidden className="header-fade pointer-events-none absolute inset-x-0 top-0 z-20 h-20 lg:h-24" />
       <Container className={`relative ${lowered ? "pb-16 pt-60" : "pb-20 pt-36"}`}>
         <h1
-          className={`font-display mx-auto max-w-5xl text-balance font-bold uppercase leading-[1.15] tracking-[0em] ${
+          className={`font-display mx-auto max-w-5xl text-left sm:text-center text-balance font-bold uppercase leading-[1.15] tracking-[0em] ${
             tall ? "text-2xl sm:text-4xl lg:text-5xl" : "text-3xl sm:text-4xl lg:text-5xl"
           }`}
         >
           {title}
         </h1>
-        <span aria-hidden className="mx-auto mt-6 block h-1 w-14 bg-accent" />
+        <span aria-hidden className="mt-6 block h-1 w-14 bg-accent sm:mx-auto" />
         {actions && <div className={`mt-16 flex-wrap justify-center gap-3 ${mobileActions ? "hidden sm:flex" : "flex"}`}>{actions}</div>}
       </Container>
       {mobileActions && <div className="absolute inset-x-0 bottom-0 z-10 flex gap-px bg-brand-100 sm:hidden">{mobileActions}</div>}

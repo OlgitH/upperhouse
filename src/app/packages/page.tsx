@@ -54,11 +54,11 @@ export default function PackagesPage() {
               Full details are kept in one document so they are always up to date. Or email us and we’ll tailor a package to your stay.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-x-10 gap-y-4">
             {site.packagesDocUrl && (
-              <ButtonLink href={site.packagesDocUrl} target="_blank" rel="noreferrer" variant="blue">View packages</ButtonLink>
+              <ButtonLink href={site.packagesDocUrl} target="_blank" rel="noreferrer">View packages</ButtonLink>
             )}
-            <ButtonLink href={`mailto:${site.email}?subject=Stay%20packages`} variant="sand">Email us</ButtonLink>
+            <ButtonLink href={`mailto:${site.email}?subject=Stay%20packages`} variant="pill" className="!bg-sand">Email us</ButtonLink>
           </div>
         </Container>
       </section>

@@ -14,7 +14,8 @@ export const cottages: Cottage[] = [
     hero: photos.bedroom,
     heroPosition: "40% 50%",
     heroMobilePosition: "40% 50%",
-    gallery: [photos.bedroom, photos.cabinView, photos.spa],
+    card: photos.starlightExterior,
+    gallery: [photos.starlightLiving, photos.starlightKitchen, photos.starlightBedroom, photos.starlightBathroom],
     splash: [photos.starsWide],
     intro: [
       "Starlight Cottage is perched on the slopes of Black Hill and offers sublime views both day and night. There is a deep sense of tranquillity stemming from its ancient origins.",
@@ -82,7 +83,7 @@ export const cottages: Cottage[] = [
     hero: photos.barnExterior,
     heroPosition: "50% 55%",
     heroMobilePosition: "50% 55%",
-    gallery: [photos.living, photos.kitchen, photos.bedroomBlue],
+    gallery: [photos.living, photos.kitchen, photos.bedroomBlue, photos.barnBathroom],
     splash: [photos.gardenView, photos.snowBarn],
     intro: [
       "Are you looking for an exceptional holiday with your family or friends in a converted mountain barn combining comfort, sophistication and the fun of the great outdoors? Dark skies, absolute quiet, and a place to wake up to wildlife and the murmur of mountain streams? Then Black Hill Barn is the place for you.",

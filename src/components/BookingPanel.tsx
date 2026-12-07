@@ -3,7 +3,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import type { BookedRange, Cottage } from "@/content";
 import { Arrow } from "./Arrow";
-import { Container, Eyebrow } from "./ui";
+import { buttonClass, Container, ctaArrow, Eyebrow } from "./ui";
 
 /* ---------- date helpers (all ISO "YYYY-MM-DD", UTC-safe) ---------- */
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -316,9 +316,10 @@ function EnquiryForm({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full rounded-full bg-sand px-6 py-3 text-sm font-bold uppercase tracking-[0.16em] text-ink hover:bg-white disabled:opacity-60"
+        className={`${buttonClass()} disabled:opacity-60`}
       >
         {status === "sending" ? "Sending…" : "Send reservation request"}
+        {ctaArrow}
       </button>
       <p className="text-center text-xs text-brand-200">No payment taken online. We reply personally.</p>
     </form>

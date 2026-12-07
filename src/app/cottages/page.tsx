@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getCottages, photos } from "@/content";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
-import { Container } from "@/components/ui";
+import { ButtonLink, Container } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Luxury holiday cottages",
@@ -21,15 +20,15 @@ export default async function CottagesPage() {
         <Container className="space-y-6">
           {cottages.map((c, i) => (
             <article key={c.slug} className={`grid overflow-hidden rounded-3xl lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-              <Photo photo={c.hero} sizes="(min-width:1024px) 50vw, 100vw" className="min-h-[360px]" />
+              <Photo photo={c.card ?? c.hero} sizes="(min-width:1024px) 50vw, 100vw" className="min-h-[360px]" />
               <div className={`flex flex-col justify-center p-4 sm:p-14 bg-brand-700 text-white`}>
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-sand">Sleeps {c.sleeps} (+{c.sleepsExtra} by arrangement)</p>
                 <h2 className="mt-3 font-display uppercase tracking-[0.005em] text-3xl font-semibold">{c.name}</h2>
                 <p className="mt-4 text-base text-brand-100">{c.strapline}</p>
                 <p className="mt-4 text-sm text-brand-200">{c.bedrooms} · {c.bathrooms}</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link href={`/cottages/${c.slug}`} className="rounded-full bg-sand px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-ink hover:bg-white">Explore</Link>
-                  <Link href={`/cottages/${c.slug}#book`} className="rounded-full bg-white px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-brand-900 hover:bg-accent hover:text-white">Check availability</Link>
+                <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+                  <ButtonLink href={`/cottages/${c.slug}`}>Explore</ButtonLink>
+                  <ButtonLink href={`/cottages/${c.slug}#book`}>Check availability</ButtonLink>
                 </div>
               </div>
             </article>

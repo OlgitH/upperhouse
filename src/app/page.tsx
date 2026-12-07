@@ -8,6 +8,10 @@ import { SplashImage } from "@/components/SplashImage";
 import { Arrow } from "@/components/Arrow";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 
+/** The packages "C": the left edge is a gentle, even curve, furthest out halfway down. */
+const PACKAGES_C =
+  "polygon(18% 0%, 14.6% 5%, 11.5% 10%, 8.8% 15%, 6.5% 20%, 4.5% 25%, 2.9% 30%, 1.6% 35%, 0.7% 40%, 0.2% 45%, 0% 50%, 0.2% 55%, 0.7% 60%, 1.6% 65%, 2.9% 70%, 4.5% 75%, 6.5% 80%, 8.8% 85%, 11.5% 90%, 14.6% 95%, 18% 100%, 100% 100%, 100% 0)";
+
 export default async function Home() {
   const [cottages, reviews] = await Promise.all([getCottages(), getReviews()]);
   const featured = reviews.find((r) => r.ratings && r.property === "Black Hill Barn") ?? reviews[0];
@@ -24,8 +28,8 @@ export default async function Home() {
         heightClass="min-h-[90vh]"
         actions={
           <>
-            <AnchorButton href="#cottages" variant="light">The cottages</AnchorButton>
-            <ButtonLink href="/spa" variant="light">The spa</ButtonLink>
+            <AnchorButton href="#cottages" variant="heroPill">The cottages</AnchorButton>
+            <ButtonLink href="/spa" variant="heroPill">The spa</ButtonLink>
           </>
         }
         mobileActions={
@@ -39,18 +43,19 @@ export default async function Home() {
       {/* Cottages and intro in one white section: intro text on the left (columns 1-5), two thumbnail cards on the right (columns 6-12), in a wider container */}
       <section id="cottages" className="bg-haze py-10 sm:py-14">
         <div className="mx-auto grid w-full max-w-[96rem] grid-cols-12 items-center gap-x-8 gap-y-10 px-4 sm:px-8">
-          <p className="col-span-12 font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-5 lg:w-[calc(100%+3rem)] lg:text-center">
+          <p className="col-span-12 font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-5 lg:w-[calc(100%+3rem)]">
             Two luxury dog-friendly converted barns, a private sauna and spa, and 50 acres of your own hillside to explore.
           </p>
           <div className="col-span-12 grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:pl-16">
             {cottages.map((c, i) => (
               <Reveal key={c.slug} delay={i * 150}>
                 <Link href={`/cottages/${c.slug}`} className="group block h-full overflow-hidden rounded-3xl bg-brand-900 text-white transition-colors hover:bg-brand-800">
-                  <Photo photo={c.hero} sizes="(min-width:1024px) 25vw, (min-width:640px) 40vw, 100vw" className="aspect-[4/3]" />
+                  <Photo photo={c.card ?? c.hero} sizes="(min-width:1024px) 25vw, (min-width:640px) 40vw, 100vw" className="aspect-[4/3] [&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-out group-hover:[&_img]:scale-110 motion-reduce:[&_img]:transition-none" />
                   <div className="p-4 sm:p-5">
                     <h3 className="font-display uppercase tracking-[0.005em] text-lg font-semibold">{c.name}</h3>
-                    <span className="mt-4 inline-block rounded-full bg-sand px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink group-hover:bg-white">
-                      View &amp; check dates <Arrow className="ml-1" />
+                    <span className="mt-4 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-sand">
+                      View &amp; check dates
+                      <Arrow className="text-base text-accent transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>
@@ -70,7 +75,10 @@ export default async function Home() {
             A custom-built Finnish sauna for up to four, a lounger room with floor-to-ceiling valley views,
             and local therapists for massage, reflexology, reiki, yoga, dance and pilates.
           </p>
-          <ButtonLink href="/spa" variant="blue" className="mt-8 self-start">See the spa</ButtonLink>
+          <Link href="/spa" className="group mt-8 inline-flex items-center gap-3 self-start font-display text-2xl font-bold">
+            See the spa
+            <Arrow className="text-accent transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </section>
 
@@ -82,7 +90,7 @@ export default async function Home() {
             <p className="mt-6 text-xs font-bold uppercase tracking-[0.24em] text-accent">
               Guest at {featured.property}, {featured.date}
             </p>
-            <ButtonLink href="/reviews" variant="blue" className="mt-10">Read all reviews</ButtonLink>
+            <ButtonLink href="/reviews" className="mt-10">Read all reviews</ButtonLink>
           </Container>
         </section>
       )}
@@ -136,27 +144,32 @@ export default async function Home() {
                 in the country and gastropubs a few miles away.
               </p>
             </div>
-            <ButtonLink href="/experience" variant="blue" className="mt-10">Discover the area</ButtonLink>
+            <ButtonLink href="/experience" className="mt-10">Discover the area</ButtonLink>
           </div>
           {/* On mobile the photo runs edge to edge and sits straight against the full-width photo below it */}
-          <Photo photo={photos.barnExterior} sizes="(min-width:1024px) 50vw, 100vw" className="-mx-4 aspect-[4/5] sm:-mx-8 lg:mx-0" />
+          <Photo photo={photos.cottagesFromCarPark} sizes="(min-width:1024px) 50vw, 100vw" className="-mx-4 aspect-[4/3] sm:-mx-8 lg:mx-0" />
         </Container>
       </section>
 
-      {/* Packages */}
-      <section className="bg-sand py-20 text-ink">
-        <Container className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
-          <div>
+      {/* Packages: the greige "C", washed out towards its curved edge, bleeds off the top, bottom and right of the sand band (right and bottom on mobile) */}
+      <section className="relative bg-sand text-ink">
+        <Container className="py-16 lg:py-24">
+          <div className="lg:w-[58%]">
             <h2 className="font-display text-2xl font-semibold leading-tight sm:text-4xl">Stay packages for special occasions.</h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed">
               Anniversary, Valentine’s, birthday or honeymoon stays, and spa and therapy packages to help you
               revive. Take a look at what’s on offer, or tell us what you have in mind.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 lg:justify-end">
-            <ButtonLink href="/packages" variant="blue">See packages</ButtonLink>
-          </div>
         </Container>
+        <div className="relative ml-12 lg:absolute lg:inset-y-0 lg:right-0 lg:ml-0 lg:w-[36%]">
+          {/* A second, fainter copy of the shape behind, shifted to the left */}
+          <span aria-hidden style={{ clipPath: PACKAGES_C }} className="absolute inset-y-0 -left-8 right-0 bg-linear-to-r from-[#cdc8ba]/30 via-[#cdc8ba]/60 to-[#cdc8ba]/75 lg:-left-20" />
+          <Link href="/packages" style={{ clipPath: PACKAGES_C }} className="group relative flex h-full items-center justify-center gap-3 bg-linear-to-r from-white/20 via-white/70 to-[#f7f5f0] py-12 pl-10 font-display text-xl font-semibold text-ink lg:py-0">
+            See packages
+            <Arrow className="text-accent transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
       </section>
 
       <SplashImage photo={photos.patioView} />

@@ -28,6 +28,8 @@ export type Cottage = {
   bedrooms: string;
   bathrooms: string;
   hero: Photo;
+  /** Photo of the cottage itself for cards and listings, where it differs from the page hero. */
+  card?: Photo;
   /** Hero photo position (CSS object-position) on desktop / mobile. */
   heroPosition?: string;
   heroMobilePosition?: string;

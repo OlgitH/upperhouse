@@ -23,11 +23,11 @@ export default async function ContactPage() {
           <div className="space-y-8 text-brand-900">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent">Email (best first point of contact)</p>
-              <a href={`mailto:${site.email}`} className="mt-2 block whitespace-nowrap font-display text-[clamp(0.8rem,3.6vw,1.25rem)] font-bold hover:text-accent">{site.email}</a>
+              <a href={`mailto:${site.email}`} className="mt-2 block whitespace-nowrap font-display text-lg font-semibold hover:text-accent">{site.email}</a>
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent">Phone</p>
-              <a href={site.phoneHref} className="mt-2 block font-display text-2xl font-semibold hover:text-accent">{site.phone}</a>
+              <a href={site.phoneHref} className="mt-2 block font-display text-lg font-semibold hover:text-accent">{site.phone}</a>
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent">Address</p>
@@ -59,11 +59,11 @@ export default async function ContactPage() {
           <div className="rounded-3xl bg-sand p-4 sm:p-10">
             <h2 className="font-display text-xl font-semibold">Ready to book? Choose your cottage.</h2>
             <p className="mt-2 max-w-2xl">Each cottage has its own live availability calendar and enquiry form.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
               {cottages.map((c) => (
-                <ButtonLink key={c.slug} href={`/cottages/${c.slug}#book`} variant="slate">{c.name}</ButtonLink>
+                <ButtonLink key={c.slug} href={`/cottages/${c.slug}#book`}>{c.name}</ButtonLink>
               ))}
-              <ButtonLink href="/packages" variant="blue">Stay packages</ButtonLink>
+              <ButtonLink href="/packages">Stay packages</ButtonLink>
             </div>
           </div>
         </Container>

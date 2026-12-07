@@ -10,7 +10,7 @@ import { Photo } from "@/components/Photo";
 import { SplashImage } from "@/components/SplashImage";
 import { RatesTable } from "@/components/RatesTable";
 import { OptionalExtras } from "@/components/OptionalExtras";
-import { ButtonLink, Container, Eyebrow } from "@/components/ui";
+import { ButtonLink, buttonClass, Container, ctaArrow, Eyebrow } from "@/components/ui";
 
 export async function generateStaticParams() {
   return (await getCottages()).map((c) => ({ slug: c.slug }));
@@ -33,7 +33,6 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
     getCottages(),
   ]);
   const other = all.find((c) => c.slug !== cottage.slug)!;
-  const [a, b, c] = cottage.gallery;
   const [band, band2] = cottage.splash;
 
   return (
@@ -56,9 +55,9 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
               </div>
             ))}
           </dl>
-          <div className="flex gap-3">
-            <a href="#book" className="rounded-full bg-brand-700 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-white hover:bg-white hover:text-ink">Availability</a>
-            <a href="#rates" className="rounded-full bg-brand-900 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-white hover:bg-white hover:text-ink">Rates</a>
+          <div className="flex gap-x-10">
+            <a href="#book" className={buttonClass()}>Availability{ctaArrow}</a>
+            <a href="#rates" className={buttonClass()}>Rates{ctaArrow}</a>
           </div>
         </Container>
       </section>
@@ -70,10 +69,11 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
             <p className="font-display text-balance text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5]">{cottage.strapline}</p>
             {cottage.intro.map((p) => <p key={p}>{p}</p>)}
           </div>
+          {/* Living space, kitchen, bedroom, bathroom */}
           <div className="grid grid-cols-2 content-start gap-3">
-            <Photo photo={a} sizes="(min-width:1024px) 30vw, 100vw" className="col-span-2 aspect-[16/10] rounded-3xl" />
-            <Photo photo={b} sizes="(min-width:1024px) 15vw, 50vw" className="aspect-square rounded-3xl" />
-            <Photo photo={c} sizes="(min-width:1024px) 15vw, 50vw" className="aspect-square rounded-3xl" />
+            {cottage.gallery.map((p) => (
+              <Photo key={p.src} photo={p} sizes="(min-width:1024px) 26vw, 50vw" className="aspect-square rounded-3xl" />
+            ))}
           </div>
         </Container>
       </section>
@@ -163,7 +163,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
                 </figure>
               ))}
             </div>
-            <ButtonLink href="/reviews" variant="blue" className="mt-10">All reviews</ButtonLink>
+            <ButtonLink href="/reviews" className="mt-10">All reviews</ButtonLink>
           </Container>
         </section>
       )}
@@ -173,7 +173,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
         <Container className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <p className="font-display text-xl font-semibold">Looking for something {other.sleeps > cottage.sleeps ? "bigger" : "more intimate"}?</p>
           <span aria-hidden className="font-display text-xl font-semibold text-sand">|</span>
-          <Link href={`/cottages/${other.slug}`} className="group inline-flex items-center gap-3 font-display text-xl font-semibold hover:text-sand">
+          <Link href={`/cottages/${other.slug}`} className="group inline-flex items-center gap-3 font-display text-2xl font-bold hover:text-sand">
             See {other.name}
             <Arrow className="text-accent transition-transform group-hover:translate-x-1" />
           </Link>
