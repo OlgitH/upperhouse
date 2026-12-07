@@ -11,32 +11,33 @@ function subscribe(cb: () => void) {
   return () => window.removeEventListener("scroll", cb);
 }
 
-/** "waiting": a page's own booking band ([data-book-band]) hasn't scrolled away yet. */
-function scrollState() {
-  const band = document.querySelector("[data-book-band]");
-  if (band && band.getBoundingClientRect().bottom > 0) return "waiting";
-  return window.scrollY > 40 ? "scrolled" : "top";
-}
+const scrolledDown = () => window.scrollY > 40;
 
 /**
- * "Book now", fixed to the page on every page except Cottages.
- * On a single cottage page it stays hidden until the booking band has scrolled out of view.
- * Desktop/tablet: a white pill at the bottom-right.
- * Mobile: hidden at the very top of the page (the hero has its own links); as soon as you start scrolling it appears as a full-width white band along the bottom of the screen.
+ * The booking button fixed to the page. Desktop/tablet: a white pill at the bottom-right. Mobile: a full-width white band along the bottom.
+ * Single cottage pages: "Check availability & rates", jumping to the calendar, visible straight away.
+ * Elsewhere (not the Cottages page): "Book now"; on mobile it waits for the first scroll, as the hero has its own links.
  */
 export function FloatingBookButton() {
   const pathname = usePathname();
-  // The inline snapshot makes React re-read the page after each navigation
-  const state = useSyncExternalStore(subscribe, () => scrollState(), () => (pathname.startsWith("/cottages/") ? "waiting" : "top"));
-  if (pathname === "/cottages" || state === "waiting") return null;
+  const past = useSyncExternalStore(subscribe, scrolledDown, () => false);
+  if (pathname === "/cottages") return null;
+  const cottage = pathname.startsWith("/cottages/");
   return (
     <Link
-      href="/cottages"
+      href={cottage ? "#book" : "/cottages"}
+      // Scrolled here rather than left to the router, as in AnchorButton
+      onClick={(e) => {
+        const target = cottage && document.getElementById("book");
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }}
       className={`group fixed z-40 inline-flex items-center gap-3 font-display text-xl font-bold underline decoration-transparent decoration-2 underline-offset-[8px] transition-colors hover:decoration-accent sm:inset-x-auto sm:bottom-8 sm:right-8 sm:rounded-full sm:bg-white sm:px-5 sm:py-3 sm:text-brand-900 ${
-        state === "scrolled" ? "inset-x-0 bottom-0 justify-center bg-white py-4 text-brand-900 max-sm:shadow-[0_-4px_16px_rgba(11,26,43,0.08)]" : "max-sm:hidden"
+        cottage || past ? "inset-x-0 bottom-0 justify-center bg-white py-4 text-brand-900 max-sm:shadow-[0_-4px_16px_rgba(11,26,43,0.08)]" : "max-sm:hidden"
       }`}
     >
-      Book now
+      {cottage ? "Check availability & rates" : "Book now"}
       <Arrow className="text-accent transition-transform group-hover:translate-x-1" />
     </Link>
   );
