@@ -17,9 +17,9 @@ export function Footer() {
         {/* Top padding lines "Email" up with the first line of the address (logo h-16 + mt-6) */}
         <div className="md:pt-[5.5rem]">
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent">Email</p>
-          <p className="mt-1"><a href={`mailto:${site.email}`} className="break-all font-display text-xl font-bold hover:bg-accent hover:text-white">{site.email}</a></p>
+          <p className="mt-1"><a href={`mailto:${site.email}`} className="whitespace-nowrap font-display text-lg font-semibold hover:bg-accent hover:text-white">{site.email}</a></p>
           <p className="mt-5 text-xs font-bold uppercase tracking-[0.24em] text-accent">Phone</p>
-          <p className="mt-1"><a href={site.phoneHref} className="font-display text-2xl font-semibold hover:bg-accent hover:text-white">{site.phone}</a></p>
+          <p className="mt-1"><a href={site.phoneHref} className="font-display text-lg font-semibold hover:bg-accent hover:text-white">{site.phone}</a></p>
           <p className="mt-6 text-sm text-brand-200">Well behaved dogs welcome.</p>
         </div>
       </Container>

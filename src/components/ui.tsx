@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full not-italic px-7 py-4 text-sm font-bold uppercase tracking-[0.14em] transition-colors";
+  "inline-flex items-center justify-center gap-2 rounded-full not-italic px-6 py-3 text-sm font-bold uppercase tracking-[0.14em] transition-colors";
 
 const variants = {
   sand: "bg-sand text-ink hover:bg-accent hover:text-white",
@@ -35,7 +35,7 @@ export function Eyebrow({ children, className = "" }: { children: ReactNode; cla
 }
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-7xl px-4 sm:px-8 ${className}`}>{children}</div>;
 }
 
 /** Desktop nav link styling, shared by the plain links and the dropdown trigger. */

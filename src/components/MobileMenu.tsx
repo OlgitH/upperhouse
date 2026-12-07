@@ -41,7 +41,7 @@ export function MobileMenu({ items, email }: { items: readonly Item[]; email: st
         </span>
       </summary>
       <nav aria-label="Mobile" className="absolute inset-x-0 top-full bg-brand-950">
-        <ul className="mx-auto max-w-7xl px-5 py-4 text-center sm:px-8">
+        <ul className="mx-auto max-w-7xl px-4 py-4 text-center sm:px-8">
           {items.map((item) => (
             <li key={item.href}>
               <Link href={item.href} onClick={close} className="block py-3 text-lg font-medium uppercase tracking-[0.16em]">

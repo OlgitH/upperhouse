@@ -56,7 +56,7 @@ export default async function ContactPage() {
       </section>
       <section className="pb-20">
         <Container>
-          <div className="rounded-3xl bg-sand p-10">
+          <div className="rounded-3xl bg-sand p-4 sm:p-10">
             <h2 className="font-display text-xl font-semibold">Ready to book? Choose your cottage.</h2>
             <p className="mt-2 max-w-2xl">Each cottage has its own live availability calendar and enquiry form.</p>
             <div className="mt-6 flex flex-wrap gap-3">

@@ -38,7 +38,7 @@ export default async function Home() {
 
       {/* Cottages and intro in one white section: intro text on the left (columns 1-5), two thumbnail cards on the right (columns 6-12), in a wider container */}
       <section id="cottages" className="bg-haze py-10 sm:py-14">
-        <div className="mx-auto grid w-full max-w-[96rem] grid-cols-12 items-center gap-x-8 gap-y-10 px-5 sm:px-8">
+        <div className="mx-auto grid w-full max-w-[96rem] grid-cols-12 items-center gap-x-8 gap-y-10 px-4 sm:px-8">
           <p className="col-span-12 font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-5 lg:w-[calc(100%+3rem)] lg:text-center">
             Two luxury dog-friendly converted barns, a private sauna and spa, and 50 acres of your own hillside to explore.
           </p>
@@ -47,7 +47,7 @@ export default async function Home() {
               <Reveal key={c.slug} delay={i * 150}>
                 <Link href={`/cottages/${c.slug}`} className="group block h-full overflow-hidden rounded-3xl bg-brand-900 text-white transition-colors hover:bg-brand-800">
                   <Photo photo={c.hero} sizes="(min-width:1024px) 25vw, (min-width:640px) 40vw, 100vw" className="aspect-[4/3]" />
-                  <div className="p-5">
+                  <div className="p-4 sm:p-5">
                     <h3 className="font-display uppercase tracking-[0.005em] text-lg font-semibold">{c.name}</h3>
                     <span className="mt-4 inline-block rounded-full bg-sand px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink group-hover:bg-white">
                       View &amp; check dates <Arrow className="ml-1" />
@@ -63,7 +63,7 @@ export default async function Home() {
       {/* Spa */}
       <section className="grid lg:grid-cols-2">
         <Photo photo={photos.spa} sizes="(min-width:1024px) 50vw, 100vw" className="min-h-[420px]" />
-        <div className="flex flex-col justify-center bg-sand p-10 text-ink sm:p-16">
+        <div className="flex flex-col justify-center bg-sand p-8 text-ink sm:p-16">
           <Eyebrow>Sauna &amp; spa</Eyebrow>
           <h2 className="font-display text-2xl font-semibold leading-tight sm:text-4xl">Slow. Gaze. Breathe. Steam.</h2>
           <p className="mt-6 max-w-lg text-base leading-relaxed">
@@ -139,7 +139,7 @@ export default async function Home() {
             <ButtonLink href="/experience" variant="blue" className="mt-10">Discover the area</ButtonLink>
           </div>
           {/* On mobile the photo runs edge to edge and sits straight against the full-width photo below it */}
-          <Photo photo={photos.barnExterior} sizes="(min-width:1024px) 50vw, 100vw" className="-mx-5 aspect-[4/5] sm:-mx-8 lg:mx-0" />
+          <Photo photo={photos.barnExterior} sizes="(min-width:1024px) 50vw, 100vw" className="-mx-4 aspect-[4/5] sm:-mx-8 lg:mx-0" />
         </Container>
       </section>
 

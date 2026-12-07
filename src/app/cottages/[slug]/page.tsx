@@ -57,8 +57,8 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
             ))}
           </dl>
           <div className="flex gap-3">
-            <a href="#book" className="rounded-full bg-brand-700 px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white hover:bg-white hover:text-ink">Availability</a>
-            <a href="#rates" className="rounded-full bg-brand-900 px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white hover:bg-white hover:text-ink">Rates</a>
+            <a href="#book" className="rounded-full bg-brand-700 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-white hover:bg-white hover:text-ink">Availability</a>
+            <a href="#rates" className="rounded-full bg-brand-900 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-white hover:bg-white hover:text-ink">Rates</a>
           </div>
         </Container>
       </section>
@@ -91,7 +91,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
             const item = (it: string) => (
               <li key={it} className="flex gap-3"><ListIcon text={it} className="mt-px h-5 w-5 shrink-0" />{it}</li>
             );
-            const box = "rounded-3xl bg-white p-8 sm:p-10";
+            const box = "rounded-3xl bg-white p-4 sm:p-10";
             const heading = (t: string) => (
               <>
                 <span aria-hidden className="mb-4 block h-1 w-4 bg-accent" />
@@ -157,7 +157,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
             <h2 className="mb-12 font-display text-2xl font-semibold text-brand-900">What guests say about {cottage.name}</h2>
             <div className="grid gap-4 md:grid-cols-3">
               {reviews.slice(0, 3).map((r) => (
-                <figure key={r.date + r.quote.slice(0, 10)} className="rounded-3xl bg-white p-8">
+                <figure key={r.date + r.quote.slice(0, 10)} className="rounded-3xl bg-white p-4 sm:p-8">
                   <blockquote className="font-display text-xl font-normal leading-[1.55]">“{r.quote}”</blockquote>
                   <figcaption className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-brand-700">{r.date}</figcaption>
                 </figure>

@@ -33,7 +33,7 @@ export default function SpaPage() {
 
       <section className="pb-24">
         <Container className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-3xl bg-brand-500 p-10 text-white">
+          <div className="rounded-3xl bg-brand-500 p-4 sm:p-10 text-white">
             <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">Sauna</h2>
             <p className="mt-2 text-brand-100">Open by appointment only.</p>
             <dl className="mt-8 space-y-6">
@@ -43,13 +43,13 @@ export default function SpaPage() {
             <p className="mt-6 text-sm text-brand-100">Includes towels, slippers, Nespresso coffee, tea and snacks.</p>
             <p className="mt-4 text-sm font-bold text-sand">Stays of 3 to 7 nights include one complimentary 2-hour spa session. The sauna and studio are booked directly with us.</p>
           </div>
-          <div className="rounded-3xl bg-brand-500 p-10 text-white">
+          <div className="rounded-3xl bg-brand-500 p-4 sm:p-10 text-white">
             <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">Treatments</h2>
             <p className="mt-5 leading-relaxed text-brand-100">Kelly Watkins is our local holistic therapist, offering reflexology, facial reflexology, a wide range of massages and reiki, alone or combined, including group bookings.</p>
             <p className="mt-4 leading-relaxed text-brand-100">Treatments are booked directly with Kelly, who will reserve the studio for you.</p>
             <a href="https://www.kellywatkinsholistic.com/" target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-3 font-bold underline decoration-white decoration-2 underline-offset-[6px] hover:decoration-accent">Kelly Watkins Holistic <Arrow className="text-2xl text-accent" /></a>
           </div>
-          <div className="rounded-3xl bg-sand p-10 text-ink">
+          <div className="rounded-3xl bg-sand p-4 sm:p-10 text-ink">
             <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">Yoga, movement &amp; pilates</h2>
             <p className="mt-5 leading-relaxed">Seren Berry offers yoga. Jill Hollingsworth offers ballet and movement sessions including pilates; she trained in classical ballet with the Royal Ballet School and has taught dance and choreography.</p>
             <p className="mt-4 leading-relaxed">Yoga, pilates and ballet sessions are booked directly with the teacher.</p>

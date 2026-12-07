@@ -30,7 +30,7 @@ export default async function ExperiencePage() {
             <Container>
               <article id={x.id} className={`grid overflow-hidden lg:grid-cols-2 ${i === 0 ? "rounded-t-3xl" : ""} ${i === items.length - 1 ? "rounded-b-3xl" : ""}`}>
                 <Photo photo={x.photo} sizes="(min-width:1024px) 50vw, 100vw" className={`min-h-[340px] ${i % 2 ? "lg:order-2" : ""}`} />
-                <div className={`flex flex-col justify-center p-8 sm:p-14 ${["bg-brand-500 text-white", "bg-sand", "bg-brand-500 text-white", "bg-brand-100"][i % 4]}`}>
+                <div className={`flex flex-col justify-center p-4 sm:p-14 ${["bg-brand-500 text-white", "bg-sand", "bg-brand-500 text-white", "bg-brand-100"][i % 4]}`}>
                   <p className={`mb-3 text-base italic ${i % 4 === 1 || i % 4 === 3 ? "text-accent" : "text-sand"}`}>{x.summary}</p>
                   <h2 className="font-display uppercase tracking-[0.005em] text-2xl font-semibold">{x.title}</h2>
                   <div className="mt-5 max-w-xl space-y-4 text-[1.125rem] leading-relaxed opacity-90">

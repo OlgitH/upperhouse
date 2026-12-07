@@ -35,7 +35,7 @@ export default function PackagesPage() {
       <section className="pb-20">
         <Container className="grid gap-4 md:grid-cols-2">
           {groups.map((g) => (
-            <div key={g.title} className={`rounded-3xl p-10 ${g.tone}`}>
+            <div key={g.title} className={`rounded-3xl p-4 sm:p-10 ${g.tone}`}>
               <h2 className="font-display text-2xl font-semibold uppercase tracking-[0.005em]">{g.title}</h2>
               <p className="mt-4 leading-relaxed opacity-90">{g.text}</p>
               <ul className="mt-6 space-y-2 text-lg font-semibold">
@@ -47,7 +47,7 @@ export default function PackagesPage() {
       </section>
 
       <section className="bg-cream pb-20">
-        <Container className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-white p-10">
+        <Container className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-white p-4 sm:p-10">
           <div>
             <h2 className="font-display text-xl font-semibold text-brand-900 sm:text-2xl">Current packages &amp; prices</h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed">

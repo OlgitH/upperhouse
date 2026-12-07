@@ -66,7 +66,7 @@ export function ReviewsGrid({ reviews }: { reviews: Review[] }) {
           <Reveal key={i} once delay={(n % 3) * 100} className="break-inside-avoid">
           <figure
             ref={(el) => { if (el) cards.current.set(i, el); else cards.current.delete(i); }}
-            className={`rounded-3xl p-8 transition-[opacity,transform] duration-200 ${pending && !matches(r, pending) ? "scale-95 opacity-0" : ""} ${r.property === "Starlight Cottage" ? "bg-brand-500 text-white" : "bg-sand"}`}>
+            className={`rounded-3xl p-4 sm:p-8 transition-[opacity,transform] duration-200 ${pending && !matches(r, pending) ? "scale-95 opacity-0" : ""} ${r.property === "Starlight Cottage" ? "bg-brand-500 text-white" : "bg-sand"}`}>
             <figcaption className={`mb-4 text-xs font-bold uppercase tracking-[0.2em] ${r.property === "Starlight Cottage" ? "text-sand" : "text-brand-700"}`}>
               {r.property} · {r.date}
             </figcaption>
