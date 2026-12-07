@@ -35,12 +35,12 @@ function DesktopLinks({ items, align }: { items: readonly Item[]; align: "end" |
 export function Header() {
   return (
     <HeaderShell>
-      <Container className="grid h-20 grid-cols-[1fr_auto_1fr] items-center lg:h-24">
-        <div className="flex h-full items-center justify-end">
+      <Container className="flex h-20 items-center justify-between lg:grid lg:h-24 lg:grid-cols-[1fr_auto_1fr]">
+        <div className="hidden h-full items-center justify-end lg:flex">
           <DesktopLinks items={left} align="end" />
         </div>
 
-        <Link href="/" aria-label={`${site.name} home`} className="flex px-6 lg:px-10">
+        <Link href="/" aria-label={`${site.name} home`} className="flex lg:px-10">
           <Logo className="h-11 lg:h-14" />
         </Link>
 

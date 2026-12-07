@@ -18,7 +18,7 @@ export default function SpaPage() {
 
       <section className="pb-14 sm:pb-24 pt-10 sm:pt-24">
         <Container className="grid gap-14 lg:grid-cols-2">
-          <p className="max-w-4xl text-balance font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-2">
+          <p className="max-w-4xl text-pretty sm:text-balance font-display text-lg font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-2">
             A chic, contemporary space overlooking the Monnow Valley to help you unwind, relax and revive.
           </p>
           <div className="space-y-5 text-[0.9375rem] sm:text-[1.125rem] leading-relaxed text-ink/85">

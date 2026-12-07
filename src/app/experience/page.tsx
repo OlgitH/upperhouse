@@ -19,7 +19,7 @@ export default async function ExperiencePage() {
       <PageHero photo={photos.cabinView} position="50% 50%" mobilePosition="50% 50%" title="The great outdoors, at your feet." mobileFit={14.4} />
       <section className="pb-8 pt-10 sm:pb-10 sm:pt-24">
         <Container>
-          <p className="max-w-4xl text-balance font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5]">
+          <p className="max-w-4xl text-pretty sm:text-balance font-display text-lg font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5]">
             Stargazing, walking, mountain biking, kayaking and canoeing, to name but a few. The Black Mountains and Brecon Beacons lie right on the doorstep.
           </p>
         </Container>

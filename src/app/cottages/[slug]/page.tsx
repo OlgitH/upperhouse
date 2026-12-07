@@ -74,7 +74,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
       <section className="py-14 sm:py-24">
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.1fr]">
           <div className="space-y-5 text-[0.9375rem] sm:text-[1.125rem] leading-relaxed text-ink/85">
-            <p className="font-display text-balance text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5]">{cottage.strapline}</p>
+            <p className="font-display text-pretty sm:text-balance text-lg font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5]">{cottage.strapline}</p>
             {cottage.intro.map((p) => <p key={p}>{p}</p>)}
           </div>
           {/* Living space, kitchen, bedroom, bathroom */}
@@ -166,7 +166,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
             <div className="grid gap-4 md:grid-cols-3">
               {reviews.slice(0, 3).map((r) => (
                 <figure key={r.date + r.quote.slice(0, 10)} className="rounded-3xl bg-white p-4 sm:p-8">
-                  <blockquote className="font-display text-xl font-normal leading-[1.55]">“{r.quote}”</blockquote>
+                  <blockquote className="font-display text-[1.0625rem] sm:text-xl font-normal leading-[1.55]">“{r.quote}”</blockquote>
                   <figcaption className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-brand-700">{r.date}</figcaption>
                 </figure>
               ))}

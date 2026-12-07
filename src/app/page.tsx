@@ -45,7 +45,7 @@ export default async function Home() {
       {/* Cottages and intro in one white section: intro text on the left (columns 1-5), two thumbnail cards on the right (columns 6-12), in a wider container */}
       <section id="cottages" className="bg-haze py-10 sm:py-14">
         <div className="mx-auto grid w-full max-w-[96rem] grid-cols-12 items-center gap-x-8 gap-y-10 px-4 sm:px-8">
-          <p className="col-span-12 font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-5 lg:w-[calc(100%+3rem)]">
+          <p className="col-span-12 font-display text-lg font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-5 lg:w-[calc(100%+3rem)]">
             Two luxury dog-friendly converted barns, a private sauna and spa, and 50 acres of your own hillside to explore.
           </p>
           <div className="col-span-12 grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:pl-16">
@@ -84,8 +84,8 @@ export default async function Home() {
       {/* Quote */}
       {featured && (
         <section className="bg-cream py-14 sm:py-24">
-          <Container className="max-w-4xl text-left sm:text-center">
-            <p className="font-display text-pretty text-xl font-bold leading-[1.6] text-brand-900 sm:text-balance sm:text-3xl sm:leading-[1.6]">“{featured.quote}”</p>
+          <Container>
+            <p className="max-w-4xl font-display text-pretty text-lg font-bold leading-[1.6] text-brand-900 sm:text-3xl sm:leading-[1.6]">“{featured.quote}”</p>
             <p className="mt-6 text-xs font-bold uppercase tracking-[0.24em] text-accent">
               Guest at {featured.property}, {featured.date}
             </p>
