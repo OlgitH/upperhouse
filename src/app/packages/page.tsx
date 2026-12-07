@@ -58,7 +58,7 @@ export default function PackagesPage() {
             {site.packagesDocUrl && (
               <ButtonLink href={site.packagesDocUrl} target="_blank" rel="noreferrer">View packages</ButtonLink>
             )}
-            <ButtonLink href={`mailto:${site.email}?subject=Stay%20packages`} variant="pill" className="!bg-sand">Email us</ButtonLink>
+            <ButtonLink href={`mailto:${site.email}?subject=Stay%20packages`} variant="pill" className="!bg-ink !text-white">Email us</ButtonLink>
           </div>
         </Container>
       </section>

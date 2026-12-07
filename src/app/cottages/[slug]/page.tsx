@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBookedRanges, getCottage, getCottages, getReviews } from "@/content";
+import { AnchorButton } from "@/components/AnchorButton";
 import { Arrow } from "@/components/Arrow";
 import { BookingPanel } from "@/components/BookingPanel";
 import { PageHero } from "@/components/PageHero";
@@ -10,7 +11,7 @@ import { Photo } from "@/components/Photo";
 import { SplashImage } from "@/components/SplashImage";
 import { RatesTable } from "@/components/RatesTable";
 import { OptionalExtras } from "@/components/OptionalExtras";
-import { ButtonLink, buttonClass, Container, ctaArrow, Eyebrow } from "@/components/ui";
+import { ButtonLink, Container, ctaArrow, Eyebrow } from "@/components/ui";
 
 export async function generateStaticParams() {
   return (await getCottages()).map((c) => ({ slug: c.slug }));
@@ -37,12 +38,18 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
 
   return (
     <>
-      <PageHero photo={cottage.hero} position={cottage.heroPosition} mobilePosition={cottage.heroMobilePosition} title={cottage.name} tall />
+      <PageHero
+        photo={cottage.hero}
+        position={cottage.heroPosition}
+        mobilePosition={cottage.heroMobilePosition}
+        title={cottage.name}
+        tall
+      />
 
-      {/* Facts + jump links */}
-      <section className="bg-sand text-ink">
-        <Container className="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-6">
-          <dl className="flex flex-wrap gap-x-10 gap-y-3">
+      {/* Facts + booking actions. The floating "Book now" waits until this has scrolled away. */}
+      <section data-book-band className="bg-sand text-ink">
+        <Container className="flex flex-col gap-6 py-6 xl:flex-row xl:items-center xl:gap-10">
+          <dl className="flex flex-1 flex-wrap gap-x-8 gap-y-3 xl:flex-nowrap xl:justify-between">
             {[
               ["Sleeps", `${cottage.sleeps} (+${cottage.sleepsExtra} by arrangement)`],
               ["Bedrooms", cottage.bedrooms],
@@ -55,9 +62,9 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
               </div>
             ))}
           </dl>
-          <div className="flex gap-x-10">
-            <a href="#book" className={buttonClass()}>Availability{ctaArrow}</a>
-            <a href="#rates" className={buttonClass()}>Rates{ctaArrow}</a>
+          <div className="flex shrink-0 flex-col items-center gap-4 sm:flex-row sm:gap-8">
+            <AnchorButton href="#book" variant="pill" className="!bg-ink !text-white max-sm:w-full max-sm:justify-center">Check availability{ctaArrow}</AnchorButton>
+            <AnchorButton href="#rates" className="!text-xl">Rates</AnchorButton>
           </div>
         </Container>
       </section>

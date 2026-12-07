@@ -3,7 +3,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import type { BookedRange, Cottage } from "@/content";
 import { Arrow } from "./Arrow";
-import { buttonClass, Container, ctaArrow, Eyebrow } from "./ui";
+import { buttonClass, Container, ctaArrow } from "./ui";
 
 /* ---------- date helpers (all ISO "YYYY-MM-DD", UTC-safe) ---------- */
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -83,7 +83,7 @@ export function BookingPanel({ cottage, booked }: { cottage: Cottage; booked: Bo
   return (
     <section id="book" className="bg-brand-100 py-20">
       <Container>
-        <Eyebrow className="text-accent">Availability &amp; enquiry</Eyebrow>
+        <span aria-hidden className="mb-6 block h-1 w-14 bg-accent" />
         <h2 className="max-w-2xl font-display text-2xl font-semibold text-brand-900 sm:text-4xl">
           Check {cottage.name} and request your dates
         </h2>

@@ -44,7 +44,7 @@ export function PageHero({
           {title}
         </h1>
         <span aria-hidden className="mt-6 block h-1 w-14 bg-accent sm:mx-auto" />
-        {actions && <div className={`mt-16 flex-wrap justify-center gap-3 ${mobileActions ? "hidden sm:flex" : "flex"}`}>{actions}</div>}
+        {actions && <div className={`mt-6 flex-wrap justify-start sm:justify-center gap-3 ${mobileActions ? "hidden sm:flex" : "flex"}`}>{actions}</div>}
       </Container>
       {mobileActions && <div className="absolute inset-x-0 bottom-0 z-10 flex gap-px bg-brand-100 sm:hidden">{mobileActions}</div>}
       </section>

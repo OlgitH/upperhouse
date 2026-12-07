@@ -59,11 +59,11 @@ export default async function ContactPage() {
           <div className="rounded-3xl bg-sand p-4 sm:p-10">
             <h2 className="font-display text-xl font-semibold">Ready to book? Choose your cottage.</h2>
             <p className="mt-2 max-w-2xl">Each cottage has its own live availability calendar and enquiry form.</p>
-            <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+            <div className="mt-6 flex flex-wrap gap-3">
               {cottages.map((c) => (
-                <ButtonLink key={c.slug} href={`/cottages/${c.slug}#book`}>{c.name}</ButtonLink>
+                <ButtonLink key={c.slug} href={`/cottages/${c.slug}#book`} variant="pill">{c.name}</ButtonLink>
               ))}
-              <ButtonLink href="/packages">Stay packages</ButtonLink>
+              <ButtonLink href="/packages" variant="pill">Stay packages</ButtonLink>
             </div>
           </div>
         </Container>
