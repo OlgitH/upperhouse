@@ -33,6 +33,8 @@ export type Cottage = {
   /** Hero photo position (CSS object-position) on desktop / mobile. */
   heroPosition?: string;
   heroMobilePosition?: string;
+  /** Phone heading size, see PageHero `mobileFit`. */
+  heroTitleFit?: number;
   gallery: Photo[];
   /** Full-bleed splash photos placed down the page (availability sits after the first). */
   splash: Photo[];

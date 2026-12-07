@@ -87,7 +87,7 @@ export function BookingPanel({ cottage, booked }: { cottage: Cottage; booked: Bo
         <h2 className="max-w-2xl font-display text-2xl font-semibold text-brand-900 sm:text-4xl">
           Check {cottage.name} and request your dates
         </h2>
-        <p className="mt-5 max-w-2xl text-base text-brand-900/80">
+        <p className="mt-5 max-w-2xl text-[0.9375rem] sm:text-base text-brand-900/80">
           Pick your arrival and departure days to see what’s free. Nothing is charged online — send
           us a request and we’ll confirm availability, price and payment personally.
         </p>
@@ -251,7 +251,7 @@ function EnquiryForm({
     return (
       <div className="flex flex-col justify-center rounded-3xl bg-slate-blue p-4 text-white sm:p-10">
         <p className="font-display text-2xl font-semibold">Thank you.</p>
-        <p className="mt-4 text-base text-brand-100">
+        <p className="mt-4 text-[0.9375rem] sm:text-base text-brand-100">
           Your request for {cottage.name}, {start && fmt(start)} to {end && fmt(end)}, is with us.
           We’ll be in touch shortly to confirm availability and arrange payment.
         </p>

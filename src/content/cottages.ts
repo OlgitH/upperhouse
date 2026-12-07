@@ -14,6 +14,7 @@ export const cottages: Cottage[] = [
     hero: photos.bedroom,
     heroPosition: "40% 50%",
     heroMobilePosition: "40% 50%",
+    heroTitleFit: 13.1,
     card: photos.starlightExterior,
     gallery: [photos.starlightLiving, photos.starlightKitchen, photos.starlightBedroom, photos.starlightBathroom],
     splash: [photos.starsWide],
@@ -83,6 +84,7 @@ export const cottages: Cottage[] = [
     hero: photos.barnExterior,
     heroPosition: "50% 55%",
     heroMobilePosition: "50% 55%",
+    heroTitleFit: 11,
     gallery: [photos.living, photos.kitchen, photos.bedroomBlue, photos.barnBathroom],
     splash: [photos.gardenView, photos.snowBarn],
     intro: [

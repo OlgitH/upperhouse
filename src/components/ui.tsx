@@ -3,20 +3,27 @@ import type { ComponentProps, ReactNode } from "react";
 import { Arrow } from "./Arrow";
 
 /** Site call-to-action: a serif text link with a red arrow. It takes the colour of the surrounding text. */
-const link = "group inline-flex items-center gap-3 not-italic font-display text-2xl font-bold";
+const link = "group inline-flex items-center gap-3 not-italic font-display text-lg font-bold sm:text-2xl";
 
 /** Half of the white bar that sits flush along the bottom of the hero on mobile. */
 const heroBar =
   "flex flex-1 items-center justify-center gap-2 bg-white py-5 text-xs font-bold uppercase tracking-[0.14em] text-brand-900 transition-colors hover:bg-brand-100";
+
+/** Small beige capitals with a red arrow, for dark panels (matches the home cottage cards). */
+const sandLink = "group inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-sand";
+
+/** Solid dark pill. */
+const dark =
+  "inline-flex items-center justify-center gap-2 rounded-full not-italic bg-brand-700 px-6 py-3 text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-accent";
 
 /** White pill, used only for the hero buttons from sm up. */
 const heroPill =
   "inline-flex items-center justify-center gap-2 rounded-full not-italic bg-white px-6 py-3 text-sm font-bold uppercase tracking-[0.14em] text-brand-900 transition-colors hover:bg-accent hover:text-white";
 
 /** Matches the floating "Book now": white pill, serif text, red arrow. */
-const pill = "group inline-flex items-center gap-3 rounded-full not-italic bg-white px-5 py-3 font-display text-xl font-bold text-brand-900";
+const pill = "group inline-flex items-center gap-3 rounded-full not-italic bg-white px-5 py-3 font-display text-lg font-bold text-brand-900 sm:text-xl";
 
-const classes = { link, heroBar, heroPill, pill };
+const classes = { link, sandLink, dark, heroBar, heroPill, pill };
 type Variant = keyof typeof classes;
 
 export const buttonClass = (variant: Variant = "link") => classes[variant];
@@ -32,7 +39,7 @@ export function ButtonLink({
   return (
     <Link className={`${buttonClass(variant)} ${className}`} {...props}>
       {children}
-      {(variant === "link" || variant === "pill") && ctaArrow}
+      {(variant === "link" || variant === "sandLink" || variant === "pill") && ctaArrow}
     </Link>
   );
 }

@@ -21,7 +21,7 @@ export default function SpaPage() {
           <p className="max-w-4xl text-balance font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-2">
             A chic, contemporary space overlooking the Monnow Valley to help you unwind, relax and revive.
           </p>
-          <div className="space-y-5 text-[1.125rem] leading-relaxed text-ink/85">
+          <div className="space-y-5 text-[0.9375rem] sm:text-[1.125rem] leading-relaxed text-ink/85">
             <span aria-hidden className="mb-4 block h-1 w-14 bg-accent" />
             <p>The sauna is in our studio building, a small peaceful multi-purpose space which you are welcome to use to relax, for your own movement exercises or for a personalised movement or pilates session.</p>
             <p>Our Finnish sauna has been custom built and accommodates up to four people. After your sauna, rest in a lounger facing the beautiful Monnow Valley. In summer, enjoy the large wooden deck with 360 degree views of the rolling Herefordshire hills and Black Mountains.</p>

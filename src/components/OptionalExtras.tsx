@@ -17,14 +17,14 @@ export function OptionalExtras({ className = "", hideEyebrow = false }: { classN
         <div>
           {!hideEyebrow && <Eyebrow className="text-accent">Optional extras</Eyebrow>}
           <h2 className="font-display text-2xl font-semibold text-brand-900 sm:text-4xl">Make your stay extra special.</h2>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-ink/85">
+          <p className="mt-6 max-w-md text-[0.9375rem] sm:text-base leading-relaxed text-ink/85">
             Beyond the spa and treatments, we can arrange a few thoughtful additions for your arrival.
             Just <Link href="/contact" className="font-bold underline decoration-accent decoration-2 underline-offset-4 hover:bg-accent hover:text-white">ask us</Link> when you book.
           </p>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2">
           {extras.map((x) => (
-            <li key={x} className="rounded-3xl bg-white px-6 py-5 text-lg font-semibold">{x}</li>
+            <li key={x} className="rounded-3xl bg-white px-6 py-5 text-[0.9375rem] sm:text-lg font-semibold">{x}</li>
           ))}
         </ul>
       </Container>

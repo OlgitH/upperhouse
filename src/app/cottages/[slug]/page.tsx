@@ -43,6 +43,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
         position={cottage.heroPosition}
         mobilePosition={cottage.heroMobilePosition}
         title={cottage.name}
+        mobileFit={cottage.heroTitleFit}
         tall
       />
 
@@ -64,7 +65,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
           </dl>
           <div className="flex shrink-0 flex-col items-center gap-4 sm:flex-row sm:gap-8">
             <AnchorButton href="#book" variant="pill" className="!bg-ink !text-white max-sm:w-full max-sm:justify-center">Check availability{ctaArrow}</AnchorButton>
-            <AnchorButton href="#rates" className="!text-xl">Rates</AnchorButton>
+            <AnchorButton href="#rates" className="sm:!text-xl">Rates</AnchorButton>
           </div>
         </Container>
       </section>
@@ -72,7 +73,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
       {/* Story + gallery */}
       <section className="py-24">
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.1fr]">
-          <div className="space-y-5 text-[1.125rem] leading-relaxed text-ink/85">
+          <div className="space-y-5 text-[0.9375rem] sm:text-[1.125rem] leading-relaxed text-ink/85">
             <p className="font-display text-balance text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5]">{cottage.strapline}</p>
             {cottage.intro.map((p) => <p key={p}>{p}</p>)}
           </div>
@@ -134,7 +135,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
             <div>
               <Eyebrow className="text-accent">Floor plan</Eyebrow>
               <h2 className="font-display text-2xl font-semibold text-brand-900 sm:text-3xl">Find your way around the barn.</h2>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-ink/85">
+              <p className="mt-5 max-w-md text-[0.9375rem] sm:text-base leading-relaxed text-ink/85">
                 A light, open kitchen and reception room sits at the heart of the barn, with bedrooms and bathrooms either side and a short flight of stairs down to the lower ground floor.
               </p>
             </div>
@@ -170,7 +171,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
                 </figure>
               ))}
             </div>
-            <ButtonLink href="/reviews" className="mt-10">All reviews</ButtonLink>
+            <ButtonLink href="/reviews" variant="dark" className="mt-10">All reviews</ButtonLink>
           </Container>
         </section>
       )}
@@ -180,7 +181,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
         <Container className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <p className="font-display text-xl font-semibold">Looking for something {other.sleeps > cottage.sleeps ? "bigger" : "more intimate"}?</p>
           <span aria-hidden className="font-display text-xl font-semibold text-sand">|</span>
-          <Link href={`/cottages/${other.slug}`} className="group inline-flex items-center gap-3 font-display text-2xl font-bold hover:text-sand">
+          <Link href={`/cottages/${other.slug}`} className="group inline-flex items-center gap-3 font-display text-lg font-bold hover:text-sand sm:text-2xl">
             See {other.name}
             <Arrow className="text-accent transition-transform group-hover:translate-x-1" />
           </Link>

@@ -18,6 +18,7 @@ export default async function ContactPage() {
         photo={photos.cabinView}
         position="50% 50%"
         mobilePosition="50% 50%"
+        mobileFit={10.4}
         title="We’d love to hear from you."
         aside={
           <div className="space-y-8 text-brand-900">

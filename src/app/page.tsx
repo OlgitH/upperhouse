@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { getCottages, getReviews, photos, site } from "@/content";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
@@ -23,6 +24,7 @@ export default async function Home() {
         position="50% 0%"
         mobilePosition="50% 0%"
         title="Tranquility & Revival on a Mountainside Retreat"
+        mobileFit={9.8}
         tall
         lowered
         heightClass="min-h-[90vh]"
@@ -71,14 +73,11 @@ export default async function Home() {
         <div className="flex flex-col justify-center bg-sand p-8 text-ink sm:p-16">
           <Eyebrow>Sauna &amp; spa</Eyebrow>
           <h2 className="font-display text-2xl font-semibold leading-tight sm:text-4xl">Slow. Gaze. Breathe. Steam.</h2>
-          <p className="mt-6 max-w-lg text-base leading-relaxed">
+          <p className="mt-6 max-w-lg text-[0.9375rem] sm:text-base leading-relaxed">
             A custom-built Finnish sauna for up to four, a lounger room with floor-to-ceiling valley views,
             and local therapists for massage, reflexology, reiki, yoga, dance and pilates.
           </p>
-          <Link href="/spa" className="group mt-8 inline-flex items-center gap-3 self-start font-display text-2xl font-bold">
-            See the spa
-            <Arrow className="text-accent transition-transform group-hover:translate-x-1" />
-          </Link>
+          <ButtonLink href="/spa" className="mt-8 self-start text-slate-blue">See the spa</ButtonLink>
         </div>
       </section>
 
@@ -86,11 +85,11 @@ export default async function Home() {
       {featured && (
         <section className="bg-cream py-24">
           <Container className="max-w-4xl text-center">
-            <p className="font-display text-balance text-2xl font-bold leading-[1.6] text-brand-900 sm:text-3xl sm:leading-[1.6]">“{featured.quote}”</p>
+            <p className="font-display text-pretty text-xl font-bold leading-[1.6] text-brand-900 sm:text-balance sm:text-3xl sm:leading-[1.6]">“{featured.quote}”</p>
             <p className="mt-6 text-xs font-bold uppercase tracking-[0.24em] text-accent">
               Guest at {featured.property}, {featured.date}
             </p>
-            <ButtonLink href="/reviews" className="mt-10">Read all reviews</ButtonLink>
+            <ButtonLink href="/reviews" className="mt-10 text-slate-blue">Read all reviews</ButtonLink>
           </Container>
         </section>
       )}
@@ -119,7 +118,7 @@ export default async function Home() {
             <h2 className="font-display text-xl font-semibold leading-snug text-brand-900 sm:text-3xl">
               {site.tagline}
             </h2>
-            <div className="mt-8 space-y-5 text-[1.125rem] leading-relaxed text-ink/85">
+            <div className="mt-8 space-y-5 text-[0.9375rem] sm:text-[1.125rem] leading-relaxed text-ink/85">
               <p>
                 Arriving at Upper House Cottages, the spirit of this unique location transports you into a
                 different world, where the past meets the present. The views take your breath away. You
@@ -151,21 +150,21 @@ export default async function Home() {
         </Container>
       </section>
 
-      {/* Packages: the greige "C", washed out towards its curved edge, bleeds off the top, bottom and right of the sand band (right and bottom on mobile) */}
+      {/* Packages: the greige "C", washed out towards its curved edge, bleeds off the top, bottom and right of the sand band. On mobile there is no shape, just a light sand pill button under the text. */}
       <section className="relative bg-sand text-ink">
-        <Container className="py-16 lg:py-24">
+        <Container className="pb-8 pt-16 lg:py-24">
           <div className="lg:w-[58%]">
             <h2 className="font-display text-2xl font-semibold leading-tight sm:text-4xl">Stay packages for special occasions.</h2>
-            <p className="mt-6 max-w-xl text-base leading-relaxed">
+            <p className="mt-6 max-w-xl text-[0.9375rem] sm:text-base leading-relaxed">
               Anniversary, Valentine’s, birthday or honeymoon stays, and spa and therapy packages to help you
               revive. Take a look at what’s on offer, or tell us what you have in mind.
             </p>
           </div>
         </Container>
-        <div className="relative ml-12 lg:absolute lg:inset-y-0 lg:right-0 lg:ml-0 lg:w-[36%]">
+        <div className="relative px-4 pb-16 sm:px-8 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[36%] lg:p-0">
           {/* A second, fainter copy of the shape behind, shifted to the left */}
-          <span aria-hidden style={{ clipPath: PACKAGES_C }} className="absolute inset-y-0 -left-8 right-0 bg-linear-to-r from-[#cdc8ba]/30 via-[#cdc8ba]/60 to-[#cdc8ba]/75 lg:-left-20" />
-          <Link href="/packages" style={{ clipPath: PACKAGES_C }} className="group relative flex h-full items-center justify-center gap-3 bg-linear-to-r from-white/20 via-white/70 to-[#f7f5f0] py-12 pl-10 font-display text-xl font-semibold text-ink lg:py-0">
+          <span aria-hidden style={{ clipPath: PACKAGES_C }} className="absolute inset-y-0 -left-20 right-0 hidden bg-linear-to-r from-[#cdc8ba]/30 via-[#cdc8ba]/60 to-[#cdc8ba]/75 lg:block" />
+          <Link href="/packages" style={{ "--packages-c": PACKAGES_C } as CSSProperties} className="group relative inline-flex items-center justify-center gap-3 rounded-full bg-sand-light px-5 py-3 font-display text-lg font-semibold text-ink sm:text-xl lg:bg-transparent lg:bg-linear-to-r lg:from-white/20 lg:via-white/70 lg:to-[#f7f5f0] lg:flex lg:h-full lg:rounded-none lg:py-0 lg:pl-10 lg:pr-0 lg:[clip-path:var(--packages-c)]">
             See packages
             <Arrow className="text-accent transition-transform group-hover:translate-x-1" />
           </Link>

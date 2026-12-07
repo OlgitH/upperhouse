@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Photo as PhotoT } from "@/content";
 import { Photo } from "./Photo";
 import { Container } from "./ui";
 
 /** Full-bleed photograph with centred text sitting straight on it (flat light wash for legibility, no box). */
 export function PageHero({
-  photo, title, children, actions, mobileActions, aside, tall = true, lowered = true, heightClass = "min-h-[78vh]", introLeft = false, position, mobilePosition,
+  photo, title, children, actions, mobileActions, aside, tall = true, lowered = true, heightClass = "min-h-[78vh]", introLeft = false, position, mobilePosition, mobileFit = 13,
 }: {
   photo: PhotoT;
   title: ReactNode;
@@ -26,6 +26,8 @@ export function PageHero({
   position?: string;
   /** Same, below md. Defaults to `position`. */
   mobilePosition?: string;
+  /** Phone heading size: the screen's text width divided by this. Smaller is bigger. Set it to just over the longest line's width in ems, so lines break the same on every phone. */
+  mobileFit?: number;
 }) {
   return (
     <>
@@ -37,9 +39,8 @@ export function PageHero({
       <div aria-hidden className="header-fade pointer-events-none absolute inset-x-0 top-0 z-20 h-20 lg:h-24" />
       <Container className={`relative ${lowered ? "pb-16 pt-60" : "pb-20 pt-36"}`}>
         <h1
-          className={`font-display mx-auto max-w-5xl text-left sm:text-center text-balance font-bold uppercase leading-[1.15] tracking-[0em] ${
-            tall ? "text-2xl sm:text-4xl lg:text-5xl" : "text-3xl sm:text-4xl lg:text-5xl"
-          }`}
+          style={{ "--fit": mobileFit } as CSSProperties}
+          className={`font-display mx-auto max-w-5xl text-left sm:text-center text-balance font-bold uppercase leading-[1.15] tracking-[0em] sm:text-4xl lg:text-5xl max-sm:text-[length:calc((100vw-2rem)/var(--fit))]`}
         >
           {title}
         </h1>
@@ -54,7 +55,7 @@ export function PageHero({
         <section className={introLeft ? "pb-8 pt-16 sm:pb-10 sm:pt-24" : "py-16 sm:py-24"}>
           <Container className={aside ? "grid items-start gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20" : introLeft ? "" : "text-center"}>
             <p
-              className={`font-display text-balance text-2xl font-bold leading-[1.6] text-brand-900 sm:text-3xl sm:leading-[1.6] ${
+              className={`font-display text-balance text-lg font-bold leading-[1.6] text-brand-900 sm:text-3xl sm:leading-[1.6] ${
                 aside ? "" : introLeft ? "max-w-[68rem]" : "mx-auto max-w-5xl"
               }`}
             >

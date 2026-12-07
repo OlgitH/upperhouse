@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function LocationPage() {
   return (
     <>
-      <PageHero photo={photos.craswallSign} title="How to find us." />
+      <PageHero photo={photos.craswallSign} title="How to find us." mobileFit={10.6} />
       <section className="bg-sand-light py-20">
         <Container className="grid gap-4 lg:grid-cols-3">
           <p className="mb-8 max-w-4xl text-balance font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-3">
@@ -30,9 +30,9 @@ export default function LocationPage() {
           </div>
           <div className="rounded-3xl bg-white p-4 sm:p-10 lg:col-span-2">
             <h2 className="flex items-center gap-3 font-display uppercase tracking-[0.005em] text-xl font-semibold text-brand-900"><NamedIcon name="car" className="h-7 w-7 shrink-0" />Driving from London (3½ hours)</h2>
-            <p className="mt-4 text-[1.125rem] leading-relaxed">Take the M4 west to Newport (junction 24). At the roundabout, pass under the M4 and take the A449 towards the Midlands and Monmouth. Exit towards Raglan and Abergavenny onto the A40. At the double roundabout on the outskirts of Abergavenny, follow the A465 towards Hereford. After approximately 6 miles, turn left at the Old Pandy Inn, signposted “Longtown”. Continue along the Monnow Valley. In Longtown take the left lane at the fork. After several miles you enter Craswall, the longest village in England. After White Haywood Farm, look for the sign and left turn to Upper House &amp; Spa.</p>
+            <p className="mt-4 text-[0.9375rem] sm:text-[1.125rem] leading-relaxed">Take the M4 west to Newport (junction 24). At the roundabout, pass under the M4 and take the A449 towards the Midlands and Monmouth. Exit towards Raglan and Abergavenny onto the A40. At the double roundabout on the outskirts of Abergavenny, follow the A465 towards Hereford. After approximately 6 miles, turn left at the Old Pandy Inn, signposted “Longtown”. Continue along the Monnow Valley. In Longtown take the left lane at the fork. After several miles you enter Craswall, the longest village in England. After White Haywood Farm, look for the sign and left turn to Upper House &amp; Spa.</p>
             <h2 className="mt-10 flex items-center gap-3 font-display uppercase tracking-[0.005em] text-xl font-semibold text-brand-900"><NamedIcon name="car" className="h-7 w-7 shrink-0" />From Hay-on-Wye (20 minutes)</h2>
-            <p className="mt-4 text-[1.125rem] leading-relaxed">Go up Forest Road towards Capel-y-Ffin. At the Y-junction turn left towards Craswall. Once you pass the Bull’s Head pub you will find Hill Road, a right turn and dead-end lane, after about a mile. Follow the signs.</p>
+            <p className="mt-4 text-[0.9375rem] sm:text-[1.125rem] leading-relaxed">Go up Forest Road towards Capel-y-Ffin. At the Y-junction turn left towards Craswall. Once you pass the Bull’s Head pub you will find Hill Road, a right turn and dead-end lane, after about a mile. Follow the signs.</p>
           </div>
           <div className="rounded-3xl bg-white p-4 sm:p-10 text-ink lg:col-span-3">
             <h2 className="flex items-center gap-3 font-display uppercase tracking-[0.005em] text-xl font-semibold"><NamedIcon name="train" className="h-7 w-7 shrink-0" />By train</h2>

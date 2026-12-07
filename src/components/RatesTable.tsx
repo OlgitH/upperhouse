@@ -14,7 +14,7 @@ export function RatesTable({ cottage }: { cottage: Cottage }) {
             <h2 className="font-display text-2xl font-semibold sm:text-4xl">
               {cottage.name} prices
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-ink/85">
+            <p className="mt-6 max-w-md text-[0.9375rem] sm:text-base leading-relaxed text-ink/85">
               Prices are per stay for up to {cottage.sleeps} guests ({cottage.sleepsExtra} more by
               arrangement) and are guidelines. Rates vary according to dates and number of nights, so
               please contact us to find your exact price. Different dates are available by request.

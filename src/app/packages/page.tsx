@@ -28,7 +28,7 @@ const groups = [
 export default function PackagesPage() {
   return (
     <>
-      <PageHero photo={photos.spaTerrace} title="Stay packages." introLeft>
+      <PageHero photo={photos.spaTerrace} title="Stay packages." mobileFit={9.8} introLeft>
         Special occasions, spa days and therapy breaks, arranged around your stay.
       </PageHero>
 
@@ -38,7 +38,7 @@ export default function PackagesPage() {
             <div key={g.title} className={`rounded-3xl p-4 sm:p-10 ${g.tone}`}>
               <h2 className="font-display text-2xl font-semibold uppercase tracking-[0.005em]">{g.title}</h2>
               <p className="mt-4 leading-relaxed opacity-90">{g.text}</p>
-              <ul className="mt-6 space-y-2 text-lg font-semibold">
+              <ul className="mt-6 space-y-2 text-[0.9375rem] sm:text-lg font-semibold">
                 {g.items.map((x) => <li key={x}>{x}</li>)}
               </ul>
             </div>
@@ -50,7 +50,7 @@ export default function PackagesPage() {
         <Container className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-white p-4 sm:p-10">
           <div>
             <h2 className="font-display text-xl font-semibold text-brand-900 sm:text-2xl">Current packages &amp; prices</h2>
-            <p className="mt-3 max-w-xl text-base leading-relaxed">
+            <p className="mt-3 max-w-xl text-[0.9375rem] sm:text-base leading-relaxed">
               Full details are kept in one document so they are always up to date. Or email us and we’ll tailor a package to your stay.
             </p>
           </div>

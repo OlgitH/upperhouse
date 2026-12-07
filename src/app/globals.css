@@ -41,6 +41,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Smaller body copy on phones (text with its own size class sets this itself) */
+@media (width < 40rem) {
+  body {
+    font-size: 15px;
+  }
+}
+
 /* No outlines or shadows anywhere; keep a bold, solid keyboard focus state. */
 *:focus {
   outline: none;
