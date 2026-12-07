@@ -14,7 +14,7 @@ export default function LocationPage() {
   return (
     <>
       <PageHero photo={photos.craswallSign} title="How to find us." mobileFit={10.6} />
-      <section className="bg-sand-light py-20">
+      <section className="bg-sand-light py-12 sm:py-20">
         <Container className="grid gap-4 lg:grid-cols-3">
           <p className="mb-8 max-w-4xl text-balance font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-3">
             Located on Black Hill in Craswall, where Herefordshire meets Wales. Hay-on-Wye is 20 minutes away.

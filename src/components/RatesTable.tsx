@@ -6,7 +6,7 @@ const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;
 /** Rates are deliberately separate from availability: see it in its own block. */
 export function RatesTable({ cottage }: { cottage: Cottage }) {
   return (
-    <section id="rates" className="bg-white py-20 text-ink">
+    <section id="rates" className="bg-white py-12 sm:py-20 text-ink">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div>

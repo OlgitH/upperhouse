@@ -71,7 +71,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
       </section>
 
       {/* Story + gallery */}
-      <section className="py-24">
+      <section className="py-14 sm:py-24">
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.1fr]">
           <div className="space-y-5 text-[0.9375rem] sm:text-[1.125rem] leading-relaxed text-ink/85">
             <p className="font-display text-balance text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5]">{cottage.strapline}</p>
@@ -87,7 +87,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
       </section>
 
       {/* Details: sand band. Facilities & features and every other list share one style: white rounded boxes. */}
-      <section className="bg-sand-light py-20 text-ink">
+      <section className="bg-sand-light py-12 sm:py-20 text-ink">
         <Container>
           {(() => {
             const groups = [
@@ -130,7 +130,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
       </section>
 
       {cottage.slug === "black-hill-barn" && (
-        <section className="pb-24">
+        <section className="pb-14 sm:pb-24">
           <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
             <div>
               <Eyebrow className="text-accent">Floor plan</Eyebrow>
@@ -159,7 +159,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
 
       {/* Reviews */}
       {reviews.length > 0 && (
-        <section className="py-24">
+        <section className="py-14 sm:py-24">
           <Container>
             <Eyebrow className="text-accent">Guest reviews</Eyebrow>
             <h2 className="mb-12 font-display text-2xl font-semibold text-brand-900">What guests say about {cottage.name}</h2>
@@ -177,7 +177,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
       )}
 
       {/* Cross-sell */}
-      <section className="bg-brand-900 py-16 text-white">
+      <section className="bg-brand-900 py-10 sm:py-16 text-white">
         <Container className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <p className="font-display text-xl font-semibold">Looking for something {other.sleeps > cottage.sleeps ? "bigger" : "more intimate"}?</p>
           <span aria-hidden className="font-display text-xl font-semibold text-sand">|</span>

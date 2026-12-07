@@ -5,7 +5,7 @@ import { Container } from "./ui";
 export function Footer() {
   return (
     <footer className="bg-brand-950 text-white">
-      <Container className="grid gap-12 py-16 md:grid-cols-2">
+      <Container className="grid gap-12 py-10 sm:py-16 md:grid-cols-2">
         <div>
           <Logo className="h-16" />
           <address className="mt-6 not-italic leading-relaxed text-brand-200">

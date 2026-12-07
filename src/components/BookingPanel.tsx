@@ -81,7 +81,7 @@ export function BookingPanel({ cottage, booked }: { cottage: Cottage; booked: Bo
   const stayNights = start && end ? nightsBetween(start, end) : 0;
 
   return (
-    <section id="book" className="bg-brand-100 py-20">
+    <section id="book" className="bg-brand-100 py-12 sm:py-20">
       <Container>
         <span aria-hidden className="mb-6 block h-1 w-14 bg-accent" />
         <h2 className="max-w-2xl font-display text-2xl font-semibold text-brand-900 sm:text-4xl">

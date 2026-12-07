@@ -17,7 +17,7 @@ export default async function ExperiencePage() {
   return (
     <>
       <PageHero photo={photos.cabinView} position="50% 50%" mobilePosition="50% 50%" title="The great outdoors, at your feet." mobileFit={14.4} />
-      <section className="pb-8 pt-16 sm:pb-10 sm:pt-24">
+      <section className="pb-8 pt-10 sm:pb-10 sm:pt-24">
         <Container>
           <p className="max-w-4xl text-balance font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5]">
             Stargazing, walking, mountain biking, kayaking and canoeing, to name but a few. The Black Mountains and Brecon Beacons lie right on the doorstep.
@@ -26,7 +26,7 @@ export default async function ExperiencePage() {
       </section>
       {items.map((x, i) => (
         <Fragment key={x.id}>
-          <section className={`${i === items.length - 1 ? "pb-20" : ""}`}>
+          <section className={`${i === items.length - 1 ? "pb-12 sm:pb-20" : ""}`}>
             <Container>
               <article id={x.id} className={`grid overflow-hidden lg:grid-cols-2 ${i === 0 ? "rounded-t-3xl" : ""} ${i === items.length - 1 ? "rounded-b-3xl" : ""}`}>
                 <Photo photo={x.photo} sizes="(min-width:1024px) 50vw, 100vw" className={`min-h-[340px] ${i % 2 ? "lg:order-2" : ""}`} />

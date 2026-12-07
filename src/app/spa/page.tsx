@@ -16,7 +16,7 @@ export default function SpaPage() {
     <>
       <PageHero photo={photos.spa} position="50% 55%" mobilePosition="50% 55%" title="Sauna, treatments & studio." tall />
 
-      <section className="pb-24 pt-16 sm:pt-24">
+      <section className="pb-14 sm:pb-24 pt-10 sm:pt-24">
         <Container className="grid gap-14 lg:grid-cols-2">
           <p className="max-w-4xl text-balance font-display text-2xl font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5] lg:col-span-2">
             A chic, contemporary space overlooking the Monnow Valley to help you unwind, relax and revive.
@@ -31,7 +31,7 @@ export default function SpaPage() {
         </Container>
       </section>
 
-      <section className="pb-24">
+      <section className="pb-14 sm:pb-24">
         <Container className="grid gap-4 md:grid-cols-3">
           <div className="rounded-3xl bg-brand-500 p-4 sm:p-10 text-white">
             <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">Sauna</h2>
@@ -62,7 +62,7 @@ export default function SpaPage() {
       <SplashImage photo={photos.spaSauna} position="50% 88%" mobilePosition="40% 88%" className="mt-2" />
 
       {/* Booking banner, last thing before the footer */}
-      <section className="bg-sand py-16 text-brand-900">
+      <section className="bg-sand py-10 sm:py-16 text-brand-900">
         <Container className="flex flex-wrap items-center justify-between gap-6">
           <p className="font-display text-xl font-semibold">To book the sauna or studio, just ask. Treatments and classes are booked with the provider.</p>
           <div className="flex flex-wrap gap-3">

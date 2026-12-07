@@ -50,21 +50,21 @@ export default async function ContactPage() {
       >
         All the details you need to reach us, and a quick way in to check dates.
       </PageHero>
-      <section className="pb-16">
+      <section className="pb-10 sm:pb-16">
         <Container>
           <LocationMap />
         </Container>
       </section>
-      <section className="pb-20">
+      <section className="pb-12 sm:pb-20">
         <Container>
           <div className="rounded-3xl bg-sand p-4 sm:p-10">
             <h2 className="font-display text-xl font-semibold">Ready to book? Choose your cottage.</h2>
             <p className="mt-2 max-w-2xl">Each cottage has its own live availability calendar and enquiry form.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               {cottages.map((c) => (
-                <ButtonLink key={c.slug} href={`/cottages/${c.slug}#book`} variant="pill">{c.name}</ButtonLink>
+                <ButtonLink key={c.slug} href={`/cottages/${c.slug}#book`} variant="pill" className="!px-4 !py-2 !text-base">{c.name}</ButtonLink>
               ))}
-              <ButtonLink href="/packages" variant="pill">Stay packages</ButtonLink>
+              <ButtonLink href="/packages" variant="pill" className="!px-4 !py-2 !text-base">Stay packages</ButtonLink>
             </div>
           </div>
         </Container>

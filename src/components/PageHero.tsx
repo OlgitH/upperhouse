@@ -52,7 +52,7 @@ export function PageHero({
 
       {/* The hero's sub text lives in its own intro section, below the image */}
       {children && (
-        <section className={introLeft ? "pb-8 pt-16 sm:pb-10 sm:pt-24" : "py-16 sm:py-24"}>
+        <section className={introLeft ? "pb-8 pt-10 sm:pb-10 sm:pt-24" : "py-10 sm:py-24"}>
           <Container className={aside ? "grid items-start gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20" : introLeft ? "" : "text-center"}>
             <p
               className={`font-display text-balance text-lg font-bold leading-[1.6] text-brand-900 sm:text-3xl sm:leading-[1.6] ${

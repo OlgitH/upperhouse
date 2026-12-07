@@ -12,7 +12,7 @@ export const extras = [
 
 export function OptionalExtras({ className = "", hideEyebrow = false }: { className?: string; hideEyebrow?: boolean }) {
   return (
-    <section className={`bg-sand-light py-20 text-ink ${className}`}>
+    <section className={`bg-sand-light py-12 sm:py-20 text-ink ${className}`}>
       <Container className="grid items-start gap-10 lg:grid-cols-[1fr_1.4fr]">
         <div>
           {!hideEyebrow && <Eyebrow className="text-accent">Optional extras</Eyebrow>}

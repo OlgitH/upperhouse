@@ -32,7 +32,7 @@ export default function PackagesPage() {
         Special occasions, spa days and therapy breaks, arranged around your stay.
       </PageHero>
 
-      <section className="pb-20">
+      <section className="pb-12 sm:pb-20">
         <Container className="grid gap-4 md:grid-cols-2">
           {groups.map((g) => (
             <div key={g.title} className={`rounded-3xl p-4 sm:p-10 ${g.tone}`}>
@@ -46,7 +46,7 @@ export default function PackagesPage() {
         </Container>
       </section>
 
-      <section className="bg-cream pb-20">
+      <section className="bg-cream pb-12 sm:pb-20">
         <Container className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-white p-4 sm:p-10">
           <div>
             <h2 className="font-display text-xl font-semibold text-brand-900 sm:text-2xl">Current packages &amp; prices</h2>

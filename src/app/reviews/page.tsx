@@ -13,7 +13,7 @@ export default async function ReviewsPage() {
   return (
     <>
       <PageHero photo={photos.barnInterior} position="50% 50%" mobilePosition="50% 50%" title="In our guests’ words." mobileFit={10.1} />
-      <section className="pb-20 pt-16 sm:pt-24">
+      <section className="pb-12 sm:pb-20 pt-10 sm:pt-24">
         <ReviewsGrid reviews={reviews} />
       </section>
     </>

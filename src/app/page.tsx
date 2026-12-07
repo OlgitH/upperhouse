@@ -83,7 +83,7 @@ export default async function Home() {
 
       {/* Quote */}
       {featured && (
-        <section className="bg-cream py-24">
+        <section className="bg-cream py-14 sm:py-24">
           <Container className="max-w-4xl text-center">
             <p className="font-display text-pretty text-xl font-bold leading-[1.6] text-brand-900 sm:text-balance sm:text-3xl sm:leading-[1.6]">“{featured.quote}”</p>
             <p className="mt-6 text-xs font-bold uppercase tracking-[0.24em] text-accent">
@@ -112,7 +112,7 @@ export default async function Home() {
       </section>
 
       {/* Intro */}
-      <section className="pb-0 pt-24 lg:pb-24">
+      <section className="pb-0 pt-14 sm:pt-24 lg:pb-24">
         <Container className="grid items-center gap-14 lg:grid-cols-2">
           <div>
             <h2 className="font-display text-xl font-semibold leading-snug text-brand-900 sm:text-3xl">
@@ -152,7 +152,7 @@ export default async function Home() {
 
       {/* Packages: the greige "C", washed out towards its curved edge, bleeds off the top, bottom and right of the sand band. On mobile there is no shape, just a light sand pill button under the text. */}
       <section className="relative bg-sand text-ink">
-        <Container className="pb-8 pt-16 lg:py-24">
+        <Container className="pb-8 pt-10 sm:pt-16 lg:py-24">
           <div className="lg:w-[58%]">
             <h2 className="font-display text-2xl font-semibold leading-tight sm:text-4xl">Stay packages for special occasions.</h2>
             <p className="mt-6 max-w-xl text-[0.9375rem] sm:text-base leading-relaxed">
@@ -161,7 +161,7 @@ export default async function Home() {
             </p>
           </div>
         </Container>
-        <div className="relative px-4 pb-16 sm:px-8 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[36%] lg:p-0">
+        <div className="relative px-4 pb-10 sm:pb-16 sm:px-8 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[36%] lg:p-0">
           {/* A second, fainter copy of the shape behind, shifted to the left */}
           <span aria-hidden style={{ clipPath: PACKAGES_C }} className="absolute inset-y-0 -left-20 right-0 hidden bg-linear-to-r from-[#cdc8ba]/30 via-[#cdc8ba]/60 to-[#cdc8ba]/75 lg:block" />
           <Link href="/packages" style={{ "--packages-c": PACKAGES_C } as CSSProperties} className="group relative inline-flex items-center justify-center gap-3 rounded-full bg-sand-light px-5 py-3 font-display text-lg font-semibold text-ink sm:text-xl lg:bg-transparent lg:bg-linear-to-r lg:from-white/20 lg:via-white/70 lg:to-[#f7f5f0] lg:flex lg:h-full lg:rounded-none lg:py-0 lg:pl-10 lg:pr-0 lg:[clip-path:var(--packages-c)]">
