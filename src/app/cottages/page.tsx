@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { getCottages, photos } from "@/content";
-import { PageHero } from "@/components/PageHero";
+import { getCottages } from "@/content";
 import { Photo } from "@/components/Photo";
 import { ButtonLink, Container } from "@/components/ui";
 
@@ -13,11 +12,10 @@ export default async function CottagesPage() {
   const cottages = await getCottages();
   return (
     <>
-      <PageHero photo={photos.barnExterior} position="50% 55%" mobilePosition="50% 55%" title="Two beautifully restored mountain barns." mobileFit={11.6} introLeft>
-        Wood burners, wonderfully comfortable beds, designer furniture, original art and WiFi, with the sauna and spa a few steps away.
-      </PageHero>
-      <section className="pb-12 sm:pb-20">
+      {/* No hero: "Book now" lands here, so the cottages come first. The top padding clears the fixed header. */}
+      <section className="pb-12 pt-24 sm:pb-20 lg:pt-32">
         <Container className="space-y-6">
+          <h1 className="sr-only">Our cottages</h1>
           {cottages.map((c, i) => (
             <article key={c.slug} className={`grid overflow-hidden rounded-3xl lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
               <Photo photo={c.card ?? c.hero} sizes="(min-width:1024px) 50vw, 100vw" className="min-h-[360px]" />

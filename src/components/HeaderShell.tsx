@@ -1,10 +1,14 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useSyncExternalStore, type ReactNode } from "react";
 
 /** True once the page hero has scrolled out of view (the header is then fixed and solid). */
 export function usePastHero() {
-  return useSyncExternalStore(subscribe, pastHero, () => false);
+  const pathname = usePathname();
+  // The inline snapshot makes React re-read the page after each navigation.
+  // /cottages has no hero, so it is server-rendered with the solid header.
+  return useSyncExternalStore(subscribe, () => pastHero(), () => pathname === "/cottages");
 }
 
 function subscribe(cb: () => void) {
