@@ -37,7 +37,10 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
 
   return (
     <>
+      {/* Mobile: the hero shrinks so the facts show on the first screen, above the booking button */}
+      <div className="flex min-h-[calc(100svh-4rem)] flex-col sm:min-h-0">
       <PageHero
+        heightClass="flex-1 sm:min-h-[78vh] sm:flex-none"
         photo={cottage.hero}
         position={cottage.heroPosition}
         mobilePosition={cottage.heroMobilePosition}
@@ -48,8 +51,8 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
 
       {/* Facts */}
       <section className="bg-sand text-ink">
-        <Container className="py-6">
-          <dl className="flex flex-wrap gap-x-10 gap-y-3">
+        <Container className="py-4 sm:py-6">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:flex sm:flex-wrap sm:gap-x-10 sm:text-base">
             {[
               ["Sleeps", `${cottage.sleeps} (+${cottage.sleepsExtra} by arrangement)`],
               ["Bedrooms", cottage.bedrooms],
@@ -64,6 +67,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
           </dl>
         </Container>
       </section>
+      </div>
 
       {/* Story + gallery */}
       <section className="py-14 sm:py-24">
