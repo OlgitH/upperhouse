@@ -1,0 +1,207 @@
+import type { GlobalConfig } from "payload";
+import { area, group, hero, image, lines, page, paragraphs, seo, text } from "./fields";
+
+const settings: GlobalConfig = {
+  ...page("settings", "Site settings", []),
+  admin: { group: "Settings" },
+  fields: [
+    {
+      type: "tabs",
+      tabs: [
+        {
+          label: "General",
+          fields: [
+            text("name", "Site name"),
+            text("titleSuffix", "Home page title (after the site name)"),
+            area("description", "Search description"),
+            image("logo", "Logo (optional, replaces the built-in one)", { required: false }),
+          ],
+        },
+        {
+          label: "Contact",
+          fields: [
+            text("email"),
+            text("enquiryEmail", "Send booking requests to (if different)", { required: false }),
+            text("phone"),
+            lines("address"),
+            text("what3words"),
+            { name: "lat", type: "number", required: true, label: "Map latitude" },
+            { name: "lng", type: "number", required: true, label: "Map longitude" },
+          ],
+        },
+        {
+          label: "Menu & footer",
+          fields: [
+            {
+              name: "nav",
+              type: "array",
+              label: "Menu",
+              fields: [text("label"), text("href", "Link"), { name: "showCottages", type: "checkbox", label: "Drop down listing the cottages" }],
+            },
+            text("menuEmailLabel", "Phone menu email button"),
+            text("footerEmailLabel", "Footer email label"),
+            text("footerPhoneLabel", "Footer phone label"),
+            text("footerNote"),
+            text("copyright", "Copyright line (after the site name)"),
+            text("bookNowLabel", "Floating button"),
+            text("checkAvailabilityLabel", "Floating button on cottage pages"),
+          ],
+        },
+        {
+          label: "Optional extras",
+          fields: [
+            group("extras", [
+              text("eyebrow", "Small heading"),
+              text("heading"),
+              area("textBefore", "Text before the contact link"),
+              text("linkText", "Contact link text"),
+              text("textAfter", "Text after the contact link"),
+              lines("items"),
+            ]),
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+const home = page("home", "Home", [
+  group("hero", [
+    image("image"),
+    text("title"),
+    { name: "phoneTitleSize", type: "number", label: "Heading size on phones" },
+    text("cottagesButton"),
+    text("spaButton"),
+  ], "Top of page"),
+  group("cottages", [area("statement"), text("cardLink", "Link text on each cottage card")]),
+  group("spa", [image("image"), text("eyebrow", "Small heading"), text("heading"), area("text"), text("button")]),
+  group("about", [area("heading"), paragraphs("body"), text("button"), image("image")]),
+  { name: "tiles", type: "array", label: "Photo tiles", maxRows: 3, fields: [text("title"), text("text"), image("image"), text("href", "Link")] },
+  group("packages", [text("heading"), area("text"), text("button")]),
+  group("quote", [
+    { name: "review", type: "relationship", relationTo: "reviews", label: "Featured review" },
+    text("attribution", "Words before the cottage name"),
+    text("button"),
+  ]),
+  image("bottomImage"),
+]);
+
+const cottagePages = page("cottage-pages", "Cottage pages", [
+  seo(),
+  {
+    type: "tabs",
+    tabs: [
+      {
+        label: "Listing & page headings",
+        fields: [
+          text("listHeading", "List page heading (screen readers)"),
+          text("exploreLabel", "Explore link"),
+          text("availabilityLabel", "Availability link"),
+          group("facts", [text("sleeps"), text("sleepsExtra", "Words after the extra guest number"), text("bedrooms"), text("bathrooms"), text("dogs")], "Fact bar labels"),
+          text("floorPlanLabel"),
+          text("facilitiesHeading"),
+          text("outdoorHeading"),
+          text("accessibilityHeading"),
+          group("reviews", [text("eyebrow", "Small heading"), text("heading", "Heading (before the cottage name)"), text("button")]),
+          group("crossSell", [text("bigger", "Question when the other cottage is bigger"), text("smaller", "Question when it is smaller"), text("link", "Words before the cottage name")]),
+        ],
+      },
+      {
+        label: "Booking form",
+        fields: [
+          group("booking", [
+            text("heading", "Heading", { admin: { description: "{name} is replaced with the cottage name." } }),
+            area("intro"),
+            lines("extras", "Tick box extras"),
+            text("terms", "Terms tick box"),
+            text("submit", "Send button"),
+            text("reassurance", "Note under the button"),
+            text("thanksTitle"),
+            area("thanksText", "Thank you message", "{name}, {arrival} and {departure} are filled in automatically."),
+          ]),
+        ],
+      },
+      {
+        label: "Rates table",
+        fields: [
+          group("rates", [
+            text("eyebrow", "Small heading"),
+            text("heading", "Heading", { admin: { description: "{name} is replaced with the cottage name." } }),
+            area("intro", "Introduction", "{sleeps} and {extra} are replaced with the guest numbers."),
+            text("nights", "Nights column"),
+            text("low", "Low season column"),
+            text("mid", "Mid season column"),
+            text("high", "High season column"),
+            area("footnote"),
+          ]),
+        ],
+      },
+    ],
+  },
+]);
+
+const experiencePage = page("experience-page", "Experience", [
+  seo(),
+  hero(),
+  area("intro"),
+  text("readMore", "Read more link"),
+  image("bottomImage"),
+  group("detail", [text("moreInfo", "Links box heading"), text("allButton", "Back button"), text("moreHeading", "Other experiences heading")], "Individual experience pages"),
+]);
+
+const spaPage = page("spa-page", "Spa", [
+  seo(),
+  hero(),
+  area("lead", "Large opening line"),
+  paragraphs("body"),
+  image("image"),
+  group("sauna", [
+    text("title"),
+    text("subtitle"),
+    { name: "prices", type: "array", fields: [text("label"), text("price")] },
+    area("included"),
+    area("note"),
+  ], "Sauna box"),
+  group("treatments", [text("title"), paragraphs("body"), text("linkLabel"), text("linkUrl")], "Treatments box"),
+  group("movement", [text("title"), paragraphs("body")], "Yoga & movement box"),
+  image("photos", "Full-width photos", { hasMany: true }),
+  group("banner", [area("text"), text("contactButton"), text("emailButton")], "Booking banner"),
+]);
+
+const packagesPage = page("packages-page", "Packages", [
+  seo(),
+  hero(),
+  area("intro"),
+  { name: "groups", type: "array", label: "Package boxes", fields: [text("title"), area("text"), lines("items")] },
+  group("document", [
+    text("heading"),
+    area("text"),
+    text("url", "Packages document link", { required: false, admin: { description: "Word or Google Doc link. The view button is hidden while empty." } }),
+    text("viewButton"),
+    text("emailButton"),
+  ]),
+  image("bottomImage"),
+]);
+
+const locationPage = page("location-page", "Location", [
+  seo(),
+  hero(),
+  area("lead", "Large opening line"),
+  group("satnav", [text("label"), text("postcode"), text("note"), text("what3wordsLabel")]),
+  { name: "driving", type: "array", label: "Driving directions", fields: [text("title"), area("text")] },
+  group("train", [text("title"), area("text")]),
+  image("bottomImage"),
+]);
+
+const reviewsPage = page("reviews-page", "Reviews", [seo(), hero(), text("allFilter", "Show-all filter label")]);
+
+const contactPage = page("contact-page", "Contact", [
+  seo(),
+  hero(),
+  area("intro"),
+  group("labels", [text("email"), text("phone"), text("address"), text("what3words"), text("googleMaps", "Google Maps link"), text("what3wordsLink", "what3words link")]),
+  group("booking", [text("heading"), area("text"), text("packagesButton")], "Ready to book box"),
+  image("bottomImage"),
+]);
+
+export const globals = [home, cottagePages, experiencePage, spaPage, packagesPage, locationPage, reviewsPage, contactPage, settings];

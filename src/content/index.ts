@@ -1,34 +1,111 @@
-/**
- * Content access layer. Every page reads through these functions.
- * When Payload arrives, re-implement the bodies with `payload.find(...)`
- * (collections: cottages, reviews, experiences) and keep the signatures.
- */
-import { cottages } from "./cottages";
-import { experiences } from "./experiences";
-import { reviews } from "./reviews";
-import type { Cottage } from "./types";
+/** Content access layer. Every page reads from Payload through these functions. */
+import config from "@payload-config";
+import { getPayload } from "payload";
+import { cache } from "react";
+import type { Cottage as CottageDoc, Experience as ExperienceDoc, Media } from "@/payload-types";
+import { lines, paragraphs } from "./text";
+import type { BookedRange, Cottage, Experience, Photo, Review } from "./types";
 
-export { site, nav } from "./site";
-export { photos } from "./photos";
-export { getBookedRanges } from "./availability";
+export * from "./text";
 export type * from "./types";
 
-export async function getCottages() {
-  return cottages;
+const payload = () => getPayload({ config });
+
+export function photo(media: number | Media | null | undefined): Photo {
+  // Only possible if an image in use is deleted in the admin.
+  if (!media || typeof media === "number") return { src: "/api/media/file/missing", alt: "" };
+  return {
+    src: media.url ?? "",
+    alt: media.alt,
+    focus: `${media.focalX ?? 50}% ${media.focalY ?? 50}%`,
+    mobileFocus: media.mobileFocus ?? undefined,
+  };
 }
 
-export async function getCottage(slug: string): Promise<Cottage | undefined> {
-  return cottages.find((c) => c.slug === slug);
-}
+/* ---------- page and settings globals ---------- */
+const global = <S extends Parameters<Awaited<ReturnType<typeof payload>>["findGlobal"]>[0]["slug"]>(slug: S) =>
+  cache(async () => (await payload()).findGlobal({ slug, depth: 2 }));
 
-export async function getReviews(property?: Cottage["name"]) {
-  return property ? reviews.filter((r) => r.property === property) : reviews;
-}
+export const getSettings = global("settings");
+export const getHome = global("home");
+export const getCottagePages = global("cottage-pages");
+export const getExperiencePage = global("experience-page");
+export const getSpaPage = global("spa-page");
+export const getPackagesPage = global("packages-page");
+export const getLocationPage = global("location-page");
+export const getReviewsPage = global("reviews-page");
+export const getContactPage = global("contact-page");
 
-export async function getExperiences() {
-  return experiences;
-}
+/* ---------- collections ---------- */
+const toCottage = (c: CottageDoc): Cottage => ({
+  id: c.id,
+  slug: c.slug,
+  name: c.name,
+  menuNote: c.menuNote,
+  strapline: c.strapline,
+  sleeps: c.sleeps,
+  sleepsExtra: c.sleepsExtra,
+  bedrooms: c.bedrooms,
+  bathrooms: c.bathrooms,
+  dogs: c.dogs,
+  hero: photo(c.hero),
+  card: photo(c.card),
+  phoneTitleSize: c.phoneTitleSize ?? undefined,
+  gallery: c.gallery.map(photo),
+  splash: c.splash.map(photo),
+  intro: paragraphs(c.intro),
+  layout: (c.layout ?? []).map((b) => ({ title: b.title, items: lines(b.items) })),
+  facilities: (c.facilities ?? []).map((col) => lines(col.items)),
+  outdoor: lines(c.outdoor),
+  accessibility: lines(c.accessibility),
+  floorPlan: { image: photo(c.floorPlan.image), heading: c.floorPlan.heading, intro: c.floorPlan.intro },
+  rates: (c.rates ?? []).map(({ nights, low, mid, high }) => ({ nights, low, mid, high })),
+});
 
-export async function getExperience(slug: string) {
-  return experiences.find((x) => x.slug === slug);
+const toExperience = (x: ExperienceDoc): Experience => ({
+  slug: x.slug,
+  title: x.title,
+  summary: x.summary,
+  body: paragraphs(x.body),
+  photo: photo(x.photo),
+  links: (x.links ?? []).map(({ label, href }) => ({ label, href })),
+});
+
+export const getCottages = cache(async () => {
+  const { docs } = await (await payload()).find({ collection: "cottages", sort: "_order", pagination: false, depth: 1 });
+  return docs.map(toCottage);
+});
+
+export const getCottage = async (slug: string) => (await getCottages()).find((c) => c.slug === slug);
+
+export const getExperiences = cache(async () => {
+  const { docs } = await (await payload()).find({ collection: "experiences", sort: "_order", pagination: false, depth: 1 });
+  return docs.map(toExperience);
+});
+
+export const getExperience = async (slug: string) => (await getExperiences()).find((x) => x.slug === slug);
+
+export const getReviews = cache(async (): Promise<Review[]> => {
+  const { docs } = await (await payload()).find({ collection: "reviews", sort: "_order", pagination: false, depth: 1 });
+  return docs.map((r) => {
+    const { comfort, cleanliness, equipment, location } = r.ratings ?? {};
+    return {
+      id: r.id,
+      property: typeof r.cottage === "object" ? r.cottage.name : "",
+      date: r.date,
+      quote: r.quote,
+      ratings: comfort && cleanliness && equipment && location ? { comfort, cleanliness, equipment, location } : undefined,
+    };
+  });
+});
+
+export async function getBookedRanges(cottageId: number): Promise<BookedRange[]> {
+  const { docs } = await (await payload()).find({
+    collection: "bookings",
+    where: { cottage: { equals: cottageId } },
+    pagination: false,
+    depth: 0,
+  });
+  // Only the dates leave the server; guest names stay in the admin.
+  return docs.map((b) => ({ from: b.from.slice(0, 10), to: b.to.slice(0, 10) }));
 }

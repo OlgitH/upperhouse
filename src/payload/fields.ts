@@ -1,0 +1,36 @@
+import type { Field, GlobalConfig, TextField, TextareaField, UploadField } from "payload";
+import { revalidateSite } from "./revalidate";
+
+export const text = (name: string, label?: string, extra: Partial<TextField> = {}) =>
+  ({ name, type: "text", required: true, ...(label && { label }), ...extra }) as TextField;
+
+export const area = (name: string, label?: string, description?: string, extra: Partial<TextareaField> = {}) =>
+  ({ name, type: "textarea", required: true, ...(label && { label }), ...(description && { admin: { description } }), ...extra }) as TextareaField;
+
+export const paragraphs = (name: string, label?: string) => area(name, label, "Leave a blank line between paragraphs.");
+export const lines = (name: string, label?: string) => area(name, label, "One item per line.");
+
+export const image = (name: string, label?: string, extra: Partial<UploadField> = {}) =>
+  ({ name, type: "upload", relationTo: "media", required: true, ...(label && { label }), ...extra }) as UploadField;
+
+export const group = (name: string, fields: Field[], label?: string): Field => ({ name, type: "group", fields, ...(label && { label }) });
+
+const titleSize: Field = {
+  name: "phoneTitleSize",
+  type: "number",
+  label: "Heading size on phones",
+  admin: { description: "Advanced. A smaller number gives bigger text. Usually between 9 and 15." },
+};
+
+export const hero = (): Field => group("hero", [image("image"), text("title"), titleSize], "Top of page");
+
+export const seo = (): Field =>
+  group("seo", [text("title", "Page title"), area("description", "Search description")], "Search engines");
+
+export const page = (slug: string, label: string, fields: Field[]): GlobalConfig => ({
+  slug,
+  label,
+  admin: { group: "Pages" },
+  hooks: { afterChange: [({ context }) => revalidateSite({ context })] },
+  fields,
+});

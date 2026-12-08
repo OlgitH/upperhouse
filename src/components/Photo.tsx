@@ -16,7 +16,7 @@ type Props = {
 
 export function Photo({ photo, className = "", sizes = "100vw", priority, position, mobilePosition }: Props) {
   const desktop = position ?? photo.focus ?? "50% 50%";
-  const mobile = mobilePosition ?? position ?? photo.focus ?? "50% 50%";
+  const mobile = mobilePosition ?? photo.mobileFocus ?? position ?? photo.focus ?? "50% 50%";
   return (
     <div className={`relative overflow-hidden bg-brand-900 ${className}`}>
       <Image

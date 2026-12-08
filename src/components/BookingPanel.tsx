@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
-import type { BookedRange, Cottage } from "@/content";
+import type { BookedRange, Cottage } from "@/content/types";
+import { fill, lines } from "@/content/text";
+import type { CottagePage } from "@/payload-types";
 import { Arrow } from "./Arrow";
 import { buttonClass, Container, ctaArrow } from "./ui";
 
@@ -38,7 +40,10 @@ function expandNights(ranges: BookedRange[]) {
 }
 
 /* ---------- component ---------- */
-export function BookingPanel({ cottage, booked }: { cottage: Cottage; booked: BookedRange[] }) {
+type Stay = Pick<Cottage, "name" | "slug" | "sleeps" | "sleepsExtra">;
+type Copy = CottagePage["booking"];
+
+export function BookingPanel({ cottage, booked, copy }: { cottage: Stay; booked: BookedRange[]; copy: Copy }) {
   const nights = useMemo(() => expandNights(booked), [booked]);
 
   // "Today" is only known on the client; null on the server so the page prerenders statically.
@@ -85,11 +90,10 @@ export function BookingPanel({ cottage, booked }: { cottage: Cottage; booked: Bo
       <Container>
         <span aria-hidden className="mb-6 block h-1 w-14 bg-accent" />
         <h2 className="text-balance font-display text-2xl font-semibold text-brand-900 sm:text-4xl">
-          Check {cottage.name} and request your dates
+          {fill(copy.heading, { name: cottage.name })}
         </h2>
         <p className="mt-5 max-w-2xl text-[0.9375rem] sm:text-base text-brand-900/80">
-          Pick your arrival and departure days to see what’s free. Nothing is charged online — send
-          us a request and we’ll confirm availability, price and payment personally.
+          {copy.intro}
         </p>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.25fr_1fr]">
@@ -147,7 +151,7 @@ export function BookingPanel({ cottage, booked }: { cottage: Cottage; booked: Bo
           </div>
 
           {/* Enquiry */}
-          <EnquiryForm cottage={cottage} start={start} end={end} nights={stayNights} onClear={clear} />
+          <EnquiryForm cottage={cottage} copy={copy} start={start} end={end} nights={stayNights} onClear={clear} />
         </div>
       </Container>
     </section>
@@ -219,8 +223,8 @@ function Month({
 
 /* ---------- enquiry form ---------- */
 function EnquiryForm({
-  cottage, start, end, nights, onClear,
-}: { cottage: Cottage; start: string | null; end: string | null; nights: number; onClear: () => void }) {
+  cottage, copy, start, end, nights, onClear,
+}: { cottage: Stay; copy: Copy; start: string | null; end: string | null; nights: number; onClear: () => void }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -252,10 +256,9 @@ function EnquiryForm({
   if (status === "sent") {
     return (
       <div className="flex flex-col justify-center rounded-3xl bg-slate-blue p-4 text-white sm:p-10">
-        <p className="font-display text-2xl font-semibold">Thank you.</p>
+        <p className="font-display text-2xl font-semibold">{copy.thanksTitle}</p>
         <p className="mt-4 text-[0.9375rem] sm:text-base text-brand-100">
-          Your request for {cottage.name}, {start && fmt(start)} to {end && fmt(end)}, is with us.
-          We’ll be in touch shortly to confirm availability and arrange payment.
+          {fill(copy.thanksText, { name: cottage.name, arrival: start ? fmt(start) : "", departure: end ? fmt(end) : "" })}
         </p>
       </div>
     );
@@ -296,7 +299,7 @@ function EnquiryForm({
 
       <fieldset className="flex flex-wrap gap-x-6 gap-y-2">
         <legend className={label}>Extras</legend>
-        {["Cot", "Highchair", "Sauna session"].map((x) => (
+        {lines(copy.extras).map((x) => (
           <label key={x} className="flex items-center gap-2"><input type="checkbox" name="extras" value={x} className="h-5 w-5 accent-accent" /> {x}</label>
         ))}
       </fieldset>
@@ -310,7 +313,7 @@ function EnquiryForm({
 
       <label className="flex items-start gap-3 text-sm text-brand-100">
         <input type="checkbox" name="terms" required className="mt-1 h-5 w-5 shrink-0 accent-accent" />
-        I have read and agree to the terms and conditions.
+        {copy.terms}
       </label>
 
       {status === "error" && <p role="alert" className="bg-accent p-3 font-semibold text-white">{error}</p>}
@@ -320,10 +323,10 @@ function EnquiryForm({
         disabled={status === "sending"}
         className={`${buttonClass()} disabled:opacity-60`}
       >
-        {status === "sending" ? "Sending…" : "Send reservation request"}
+        {status === "sending" ? "Sending…" : copy.submit}
         {ctaArrow}
       </button>
-      <p className="text-center text-xs text-brand-200">No payment taken online. We reply personally.</p>
+      <p className="text-center text-xs text-brand-200">{copy.reassurance}</p>
     </form>
   );
 }

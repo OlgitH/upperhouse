@@ -1,23 +1,22 @@
-import type { Cottage } from "@/content";
+import { fill, type Cottage } from "@/content";
+import type { CottagePage } from "@/payload-types";
 import { Container, Eyebrow } from "./ui";
 
 const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;
 
 /** Rates are deliberately separate from availability: see it in its own block. */
-export function RatesTable({ cottage }: { cottage: Cottage }) {
+export function RatesTable({ cottage, copy }: { cottage: Cottage; copy: CottagePage["rates"] }) {
   return (
     <section id="rates" className="bg-white py-12 sm:py-20 text-ink">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <Eyebrow className="text-accent">Rates</Eyebrow>
+            <Eyebrow className="text-accent">{copy.eyebrow}</Eyebrow>
             <h2 className="font-display text-2xl font-semibold sm:text-4xl">
-              {cottage.name} prices
+              {fill(copy.heading, { name: cottage.name })}
             </h2>
             <p className="mt-6 max-w-md text-[0.9375rem] sm:text-base leading-relaxed text-ink/85">
-              Prices are per stay for up to {cottage.sleeps} guests ({cottage.sleepsExtra} more by
-              arrangement) and are guidelines. Rates vary according to dates and number of nights, so
-              please contact us to find your exact price. Different dates are available by request.
+              {fill(copy.intro, { sleeps: cottage.sleeps, extra: cottage.sleepsExtra })}
             </p>
           </div>
 
@@ -25,10 +24,10 @@ export function RatesTable({ cottage }: { cottage: Cottage }) {
             <table className="w-full min-w-[460px] border-separate border-spacing-y-1 text-left">
               <thead>
                 <tr className="text-xs font-bold uppercase tracking-[0.2em] text-brand-500">
-                  <th className="px-5 py-3">Nights</th>
-                  <th className="px-5 py-3">Low season</th>
-                  <th className="px-5 py-3">Mid season</th>
-                  <th className="px-5 py-3">High season</th>
+                  <th className="px-5 py-3">{copy.nights}</th>
+                  <th className="px-5 py-3">{copy.low}</th>
+                  <th className="px-5 py-3">{copy.mid}</th>
+                  <th className="px-5 py-3">{copy.high}</th>
                 </tr>
               </thead>
               <tbody>
@@ -42,9 +41,8 @@ export function RatesTable({ cottage }: { cottage: Cottage }) {
                 ))}
               </tbody>
             </table>
-            {/* TODO: add season date ranges once confirmed with the owners. */}
             <p className="mt-4 text-sm text-brand-500">
-              Season dates available on request. Stays of 3 to 7 nights include one complimentary 2-hour sauna and spa session.
+              {copy.footnote}
             </p>
           </div>
         </div>

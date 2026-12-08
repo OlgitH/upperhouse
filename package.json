@@ -6,13 +6,24 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "payload": "payload",
+    "seed": "payload run src/seed/index.ts",
+    "generate": "payload generate:types && payload generate:importmap",
+    "vercel-build": "payload migrate && payload run src/seed/index.ts && next build",
+    "db": "docker start upperhouse-db || docker run -d --name upperhouse-db -e POSTGRES_USER=upperhouse -e POSTGRES_PASSWORD=upperhouse -e POSTGRES_DB=upperhouse -p 127.0.0.1:5433:5432 -v upperhouse-db:/var/lib/postgresql/data postgres:17-alpine"
   },
   "dependencies": {
+    "@payloadcms/db-postgres": "^3.94.2",
+    "@payloadcms/next": "^3.94.2",
+    "@payloadcms/storage-vercel-blob": "^3.94.2",
+    "graphql": "^16.15.0",
     "next": "16.4.5",
     "nodemailer": "^10.6.4",
+    "payload": "^3.94.2",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
@@ -24,5 +35,6 @@
     "eslint-config-next": "16.4.5",
     "tailwindcss": "^4",
     "typescript": "^5"
-  }
+  },
+  "type": "module"
 }

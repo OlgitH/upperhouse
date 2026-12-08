@@ -18,7 +18,7 @@ const scrolledDown = () => window.scrollY > 40;
  * Single cottage pages: "Check availability & rates", jumping to the calendar, visible straight away.
  * Elsewhere (not the Cottages page): "Book now"; on mobile it waits for the first scroll, as the hero has its own links.
  */
-export function FloatingBookButton() {
+export function FloatingBookButton({ bookNow, checkAvailability }: { bookNow: string; checkAvailability: string }) {
   const pathname = usePathname();
   const past = useSyncExternalStore(subscribe, scrolledDown, () => false);
   if (pathname === "/cottages") return null;
@@ -37,7 +37,7 @@ export function FloatingBookButton() {
         cottage || past ? "inset-x-0 bottom-0 justify-center bg-white py-4 text-brand-900 max-sm:shadow-[0_-4px_16px_rgba(11,26,43,0.08)]" : "max-sm:hidden"
       }`}
     >
-      {cottage ? "Check availability & rates" : "Book now"}
+      {cottage ? checkAvailability : bookNow}
       <Arrow className="text-accent transition-transform group-hover:translate-x-1" />
     </Link>
   );

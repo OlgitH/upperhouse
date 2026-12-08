@@ -1,35 +1,53 @@
 # Upper House & Spa
 
-Next.js (App Router, Tailwind v4) site for upperhouseandspa.co.uk. Static first, structured to move to Payload CMS later.
+Next.js (App Router, Tailwind v4) site for upperhouseandspa.co.uk, with all content managed in Payload CMS.
+
+## Run locally
+
+Needs Node 24 and Docker.
 
 ```bash
-npm run dev      # http://localhost:3000
-npm run build && npm start
+cp .env.example .env.local   # then set PAYLOAD_SECRET
+npm install
+npm run db                   # Postgres in Docker
+npm run payload migrate      # create tables
+npm run seed                 # starting content (does nothing if content exists)
+npm run dev                  # site on http://localhost:3000, admin on /admin
 ```
 
-## Structure
+## Where things are
 
 | Path | Purpose |
 | --- | --- |
-| `src/content/` | **All site content + async getters.** Pages only read via `src/content/index.ts`. |
-| `src/content/availability.ts` | Booked date ranges (currently DEMO data). |
-| `src/components/BookingPanel.tsx` | Availability calendar + enquiry form (client). |
-| `src/components/RatesTable.tsx` | Pricing, deliberately separate from availability. |
-| `src/app/api/enquiry/route.ts` | Receives enquiries. Currently logs only — wire up email. |
+| `/admin` | Page text and photos, cottages, rates, experiences, reviews, menu, contact details, booked dates, enquiries. |
+| `src/payload/` | Collections (`collections.ts`) and page fields (`globals.ts`). |
+| `src/content/index.ts` | Reads Payload for the pages. |
+| `src/seed/` | Starting content only. Editing these files does not change a site that already has content. |
+| `src/app/(frontend)/` | The website. `src/app/(payload)/` is the admin. |
 | `next.config.ts` | Redirects from the old `.html` URLs. |
-| `public/images/` | Photography; referenced from `src/content/photos.ts`. |
 
-## Moving to Payload later
+## Changing fields
 
-1. Add Payload collections mirroring `src/content/types.ts`: `cottages`, `reviews`, `experiences`, `enquiries`, `bookings` (or an iCal source).
-2. Re-implement the getters in `src/content/index.ts` / `availability.ts` with `payload.find()`. Signatures stay the same, so no page or component changes.
-3. Add the media host to `images.remotePatterns` in `next.config.ts`.
+After editing anything in `src/payload/`:
 
-## TODO before launch
+```bash
+npm run generate                        # types and admin import map
+npm run payload migrate:create <name>   # commit the new file in src/migrations
+npm run payload migrate
+```
 
-- Replace demo availability in `src/content/availability.ts` (or connect an iCal feed).
-- Wire `/api/enquiry` to email (Resend/Postmark/SMTP) and set `NEXT_PUBLIC_SITE_URL`.
+## Hosting (Vercel)
+
+1. Push to GitHub and import the repository at vercel.com/new. The first build fails until steps 2 and 3 are done.
+2. In the project's Storage tab add **Neon** (Postgres) and a **public Blob** store. For Blob, tick **Add a read-write token env var**.
+3. Add environment variables: `PAYLOAD_SECRET` (`openssl rand -hex 32`), `SMTP_USER`, `SMTP_PASS`, `NEXT_PUBLIC_SITE_URL`.
+4. Redeploy. The build creates the tables and loads the starting content.
+5. Open `/admin` straight away and create the first user: until then anyone could.
+6. Add the domain under Settings > Domains.
+
+## Before launch
+
+- Enter real bookings under **Booked dates** in the admin (the calendar starts empty).
+- Confirm the 5-night rates (currently the old 4-night prices).
 - Add season date ranges to the rates table once confirmed.
-- Replace/add photography (hero images are in `src/content/photos.ts`).
 - Legacy pages not yet migrated/redirected: history, packing tips, terms & conditions.
-# upperhouse

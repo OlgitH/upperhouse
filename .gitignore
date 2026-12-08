@@ -42,3 +42,9 @@ next-env.d.ts
 
 # private client notes and to-do lists
 /docs/
+
+# Payload local uploads
+/media/
+
+# keep the example env file
+!.env.example

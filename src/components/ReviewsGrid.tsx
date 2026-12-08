@@ -5,15 +5,14 @@ import type { Review } from "@/content";
 import { Reveal } from "@/components/Reveal";
 import { Container } from "@/components/ui";
 
-const FILTERS = ["All reviews", "Starlight Cottage", "Black Hill Barn"] as const;
-
-export function ReviewsGrid({ reviews }: { reviews: Review[] }) {
-  type Filter = (typeof FILTERS)[number];
-  const [filter, setFilter] = useState<Filter>("All reviews");
+export function ReviewsGrid({ reviews, allLabel, cottages }: { reviews: Review[]; allLabel: string; cottages: string[] }) {
+  type Filter = string;
+  const FILTERS = [allLabel, ...cottages];
+  const [filter, setFilter] = useState<Filter>(allLabel);
   const [pending, setPending] = useState<Filter | null>(null);
   const cards = useRef(new Map<number, HTMLElement>());
   const before = useRef<Map<number, DOMRect> | null>(null);
-  const matches = (r: Review, f: Filter) => f === "All reviews" || r.property === f;
+  const matches = (r: Review, f: Filter) => f === allLabel || r.property === f;
   const shown = reviews.map((r, i) => ({ r, i })).filter(({ r }) => matches(r, filter));
 
   const choose = (f: Filter) => {
@@ -66,8 +65,8 @@ export function ReviewsGrid({ reviews }: { reviews: Review[] }) {
           <Reveal key={i} once delay={(n % 3) * 100} className="break-inside-avoid">
           <figure
             ref={(el) => { if (el) cards.current.set(i, el); else cards.current.delete(i); }}
-            className={`rounded-3xl p-4 sm:p-8 transition-[opacity,transform] duration-200 ${pending && !matches(r, pending) ? "scale-95 opacity-0" : ""} ${r.property === "Starlight Cottage" ? "bg-brand-500 text-white" : "bg-sand"}`}>
-            <figcaption className={`mb-4 text-xs font-bold uppercase tracking-[0.2em] ${r.property === "Starlight Cottage" ? "text-sand" : "text-brand-700"}`}>
+            className={`rounded-3xl p-4 sm:p-8 transition-[opacity,transform] duration-200 ${pending && !matches(r, pending) ? "scale-95 opacity-0" : ""} ${r.property === cottages[0] ? "bg-brand-500 text-white" : "bg-sand"}`}>
+            <figcaption className={`mb-4 text-xs font-bold uppercase tracking-[0.2em] ${r.property === cottages[0] ? "text-sand" : "text-brand-700"}`}>
               {r.property} · {r.date}
             </figcaption>
             <blockquote className="font-display text-[1.0625rem] sm:text-xl font-normal leading-[1.55]">“{r.quote}”</blockquote>

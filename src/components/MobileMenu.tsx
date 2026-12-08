@@ -8,7 +8,7 @@ import { NamedIcon } from "./ListIcon";
 type Item = { label: string; href: string; children?: readonly { label: string; href: string }[] };
 
 /** Burger toggle + overlay for small screens. Closes on outside tap, Escape or choosing a link. */
-export function MobileMenu({ items, email }: { items: readonly Item[]; email: string }) {
+export function MobileMenu({ items, email, emailLabel }: { items: readonly Item[]; email: string; emailLabel: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const close = () => ref.current?.removeAttribute("open");
 
@@ -68,7 +68,7 @@ export function MobileMenu({ items, email }: { items: readonly Item[]; email: st
           <li className="pt-3">
             <a href={`mailto:${email}`} className="inline-flex items-center gap-2 py-2 text-lg font-medium uppercase tracking-[0.16em] text-sand">
               <NamedIcon name="mail" className="h-5 w-5 text-accent" />
-              Email us
+              {emailLabel}
             </a>
           </li>
         </ul>

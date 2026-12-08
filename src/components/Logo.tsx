@@ -6,7 +6,10 @@
 const name = { fontFamily: "var(--font-logo), 'Bebas Neue', Impact, sans-serif", fontSize: "101.11px" };
 const sub = { fontFamily: "var(--font-montserrat), 'Helvetica Neue', Arial, sans-serif", fontSize: "26.54px", fontWeight: 400 };
 
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({ className = "", src }: { className?: string; src?: string }) {
+  // An uploaded logo replaces the built-in one.
+  // eslint-disable-next-line @next/next/no-img-element
+  if (src) return <img src={src} alt="" className={`w-auto ${className}`} />;
   return (
     <svg
       role="img"

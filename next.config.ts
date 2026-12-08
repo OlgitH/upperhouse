@@ -1,3 +1,4 @@
+import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 
 /**
@@ -26,19 +27,19 @@ const legacyRedirects = [
 ] as const;
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
+        // Only our own CSS: the Payload admin ships its CSS ready built.
+        condition: { not: "foreign" },
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
     },
   },
   images: {
-    // Add remote hosts here (e.g. Payload media / CDN) when you move to a CMS.
-    remotePatterns: [],
+    localPatterns: [{ pathname: "/api/media/file/**" }],
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
   },
   async redirects() {
     return legacyRedirects.map(([source, destination]) => ({
@@ -49,4 +50,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withPayload(nextConfig, { devBundleServerPackages: false });
