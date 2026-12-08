@@ -1,4 +1,4 @@
-import type { CollectionConfig } from "payload";
+import type { Access, CollectionConfig } from "payload";
 import path from "path";
 import { fileURLToPath } from "url";
 import { area, group, image, lines, paragraphs, text, titleSize } from "./fields";
@@ -21,11 +21,50 @@ const slug = text("slug", "Web address", {
   admin: { position: "sidebar", description: "Lower case with hyphens. Changing it breaks existing links to this page." },
 });
 
+const isAdmin = (user: unknown) => (user as { role?: string } | null)?.role === "admin";
+
+/** Admins manage everyone. Editors can only see and change their own account. */
+const adminOrSelf: Access = ({ req: { user } }) => (!user ? false : isAdmin(user) || { id: { equals: user.id } });
+
 export const Users: CollectionConfig = {
   slug: "users",
   auth: true,
-  admin: { useAsTitle: "email", group: "Admin" },
-  fields: [],
+  admin: { useAsTitle: "email", group: "Admin", defaultColumns: ["email", "role"] },
+  access: {
+    create: ({ req }) => isAdmin(req.user),
+    read: adminOrSelf,
+    update: adminOrSelf,
+    unlock: ({ req }) => isAdmin(req.user),
+    // Not your own account, so there is always an admin left.
+    delete: ({ req }) => isAdmin(req.user) && { id: { not_equals: req.user!.id } },
+  },
+  hooks: {
+    beforeChange: [
+      // The very first account, made on the "create first user" screen, is an admin.
+      async ({ data, operation, req }) => {
+        if (operation === "create" && (await req.payload.count({ collection: "users", req })).totalDocs === 0) data.role = "admin";
+        return data;
+      },
+    ],
+  },
+  fields: [
+    {
+      name: "role",
+      type: "select",
+      required: true,
+      defaultValue: "editor",
+      saveToJWT: true,
+      options: [
+        { label: "Admin: everything, including users", value: "admin" },
+        { label: "Editor: the website and bookings, and their own password", value: "editor" },
+      ],
+      // Only an admin sets roles, and not their own.
+      access: {
+        create: ({ req }) => isAdmin(req.user),
+        update: ({ req, id }) => isAdmin(req.user) && id !== req.user?.id,
+      },
+    },
+  ],
 };
 
 export const Media: CollectionConfig = {
