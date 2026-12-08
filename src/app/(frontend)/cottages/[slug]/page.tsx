@@ -28,7 +28,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
   if (!cottage) notFound();
 
   const [booked, allReviews, all, copy] = await Promise.all([
-    getBookedRanges(cottage.id),
+    getBookedRanges(cottage),
     getReviews(),
     getCottages(),
     getCottagePages(),

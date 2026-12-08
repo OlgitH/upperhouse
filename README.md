@@ -26,6 +26,12 @@ npm run dev                  # site on http://localhost:3000, admin on /admin
 | `src/app/(frontend)/` | The website. `src/app/(payload)/` is the admin. |
 | `next.config.ts` | Redirects from the old `.html` URLs. |
 
+## Availability
+
+Each cottage's calendar shows the events in its Google Calendar, plus anything under **Booked dates** in the admin. Set `GOOGLE_ICAL_STARLIGHT_COTTAGE` and `GOOGLE_ICAL_BLACK_HILL_BARN` (locally and on Vercel) to each calendar's secret iCal address.
+
+Every event counts as a booking, and **its last day is the departure day** (Friday to the following Friday is seven nights). The site re-reads the calendars every five minutes.
+
 ## Changing fields
 
 After editing anything in `src/payload/`:
@@ -47,7 +53,6 @@ npm run payload migrate
 
 ## Before launch
 
-- Enter real bookings under **Booked dates** in the admin (the calendar starts empty).
 - Confirm the 5-night rates (currently the old 4-night prices).
 - Add season date ranges to the rates table once confirmed.
 - Legacy pages not yet migrated/redirected: history, packing tips, terms & conditions.

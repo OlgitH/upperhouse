@@ -12,6 +12,8 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 export default buildConfig({
   admin: {
     user: Users.slug,
+    // One fixed theme: the brand colours in app/(payload)/custom.css are built on it.
+    theme: "dark",
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: " | Upper House admin" },
   },

@@ -1,0 +1,124 @@
+/*
+ * Admin colours, matching the website (see (frontend)/globals.css).
+ * Blue background, sand and slate cards by section, red only as small touches.
+ * Payload's own styles sit in a CSS layer, so these win without !important.
+ */
+
+html[data-theme="dark"] {
+  --brand-sky: #1d5fe0;
+  --brand-sand: #e4d9c3;
+  --brand-sand-light: #faf8f3;
+  --brand-slate: #3f566b;
+  --brand-slate-dark: #2c3e50;
+  --brand-ink: #0b1a2b;
+  --brand-red: #c3412b;
+
+  /* Payload's greys, retinted: 0 is the page, 1000 is the text. */
+  --theme-elevation-0: var(--brand-sky);
+  --theme-elevation-50: #1a56cc;
+  --theme-elevation-100: #2c6ae2;
+  --theme-elevation-150: #4b81e7;
+  --theme-elevation-200: #5f8fea;
+  --theme-elevation-250: #709bec;
+  --theme-elevation-300: #83a8ee;
+  --theme-elevation-350: #96b5f1;
+  --theme-elevation-400: #b7cdf6;
+  --theme-elevation-450: #c1d4f7;
+  --theme-elevation-500: #cbdaf8;
+  --theme-elevation-550: #d3e0f9;
+  --theme-elevation-600: #dae5fa;
+  --theme-elevation-650: #e1eafb;
+  --theme-elevation-700: #e7eefc;
+  --theme-elevation-750: #edf2fd;
+  --theme-elevation-800: #f3f6fe;
+  --theme-elevation-850: #f6f9fe;
+  --theme-elevation-900: #f9fbff;
+  --theme-elevation-950: #fcfdff;
+  --theme-elevation-1000: #ffffff;
+  --theme-input-bg: var(--theme-elevation-50);
+}
+
+/* ---------- Dashboard cards, colour coded by section ---------- */
+
+/* Pages: sand */
+html[data-theme="dark"] :is(#card-home, #card-cottage-pages, #card-experience-page, #card-spa-page, #card-packages-page, #card-location-page, #card-reviews-page, #card-contact-page) {
+  --card-bg: var(--brand-sand);
+  --card-text: var(--brand-ink);
+}
+
+/* Content: slate */
+html[data-theme="dark"] :is(#card-cottages, #card-experiences, #card-reviews, #card-media) {
+  --card-bg: var(--brand-slate);
+  --card-text: #fff;
+}
+
+/* Bookings: pale sand */
+html[data-theme="dark"] :is(#card-bookings, #card-enquiries) {
+  --card-bg: var(--brand-sand-light);
+  --card-text: var(--brand-ink);
+}
+
+/* Settings and users: dark slate */
+html[data-theme="dark"] :is(#card-settings, #card-users) {
+  --card-bg: var(--brand-slate-dark);
+  --card-text: #fff;
+}
+
+html[data-theme="dark"] .card[id] {
+  background: var(--card-bg);
+  border-color: transparent;
+  border-radius: 12px;
+  color: var(--card-text);
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .card[id] .card__title {
+  color: var(--card-text);
+}
+
+/* The "add new" plus: red */
+html[data-theme="dark"] .card[id] .btn__icon {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: #fff;
+}
+
+html[data-theme="dark"] .card[id] .btn__icon :is(.stroke, path, line) {
+  stroke: #fff;
+}
+
+/* A short red rule, as above the headings on the website */
+html[data-theme="dark"] .card[id]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15px;
+  width: 20px;
+  height: 4px;
+  background: var(--brand-red);
+}
+
+/* ---------- Other red touches ---------- */
+
+html[data-theme="dark"] .nav__link-indicator {
+  background: var(--brand-red);
+}
+
+html[data-theme="dark"] :is(a, button, input, textarea):focus-visible {
+  outline-color: var(--brand-red);
+}
+
+/* "Add row" plus buttons inside forms, and the current tab */
+html[data-theme="dark"] .array-field__add-row .btn__icon {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  border-radius: 50%;
+}
+
+html[data-theme="dark"] .array-field__add-row .btn__icon :is(.stroke, path, line) {
+  stroke: #fff;
+}
+
+html[data-theme="dark"] .tabs-field__tab-button--active::after {
+  background: var(--brand-red);
+}

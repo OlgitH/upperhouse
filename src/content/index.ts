@@ -3,6 +3,7 @@ import config from "@payload-config";
 import { getPayload } from "payload";
 import { cache } from "react";
 import type { Cottage as CottageDoc, Experience as ExperienceDoc, Media } from "@/payload-types";
+import { getGoogleBookedRanges } from "./google-calendar";
 import { lines, paragraphs } from "./text";
 import type { BookedRange, Cottage, Experience, Photo, Review } from "./types";
 
@@ -99,13 +100,15 @@ export const getReviews = cache(async (): Promise<Review[]> => {
   });
 });
 
-export async function getBookedRanges(cottageId: number): Promise<BookedRange[]> {
+/** Dates booked in the cottage's Google Calendar, plus any added under Booked dates in the admin. */
+export async function getBookedRanges({ id, slug }: Pick<Cottage, "id" | "slug">): Promise<BookedRange[]> {
+  const google = getGoogleBookedRanges(slug);
   const { docs } = await (await payload()).find({
     collection: "bookings",
-    where: { cottage: { equals: cottageId } },
+    where: { cottage: { equals: id } },
     pagination: false,
     depth: 0,
   });
   // Only the dates leave the server; guest names stay in the admin.
-  return docs.map((b) => ({ from: b.from.slice(0, 10), to: b.to.slice(0, 10) }));
+  return [...(await google), ...docs.map((b) => ({ from: b.from.slice(0, 10), to: b.to.slice(0, 10) }))];
 }

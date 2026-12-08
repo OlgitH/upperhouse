@@ -150,7 +150,7 @@ export const Bookings: CollectionConfig = {
     useAsTitle: "guest",
     defaultColumns: ["guest", "cottage", "from", "to"],
     group: "Bookings",
-    description: "Dates added here show as booked on the website calendar. Guest names are never shown publicly.",
+    description: "Google Calendar bookings show on the website automatically. Only add dates here that are not in Google Calendar. Guest names are never shown publicly.",
   },
   hooks: revalidating,
   fields: [

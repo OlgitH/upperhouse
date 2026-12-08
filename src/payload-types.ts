@@ -301,7 +301,7 @@ export interface Review {
   createdAt: string;
 }
 /**
- * Dates added here show as booked on the website calendar. Guest names are never shown publicly.
+ * Google Calendar bookings show on the website automatically. Only add dates here that are not in Google Calendar. Guest names are never shown publicly.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "bookings".
