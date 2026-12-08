@@ -41,6 +41,20 @@ const nextConfig: NextConfig = {
     localPatterns: [{ pathname: "/api/media/file/**" }],
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
   },
+  /**
+   * Search engines may only index the real domain. Everywhere else (staging, previews, local) says "noindex",
+   * and this lifts by itself once the domain points here. Deliberately a header rather than a robots.txt block:
+   * a crawler has to be able to fetch a page to be told not to list it.
+   */
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        missing: [{ type: "host", value: "(www\\.)?upperhouseandspa\\.co\\.uk" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
   async redirects() {
     return legacyRedirects.map(([source, destination]) => ({
       source,
