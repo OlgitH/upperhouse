@@ -30,6 +30,8 @@ export default buildConfig({
     // Vercel has no permanent disk, so images go to Blob storage there. Locally they are saved in /media.
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      // Same database columns with or without a token, so migrations made locally match the live site.
+      alwaysInsertFields: true,
       collections: { media: { disablePayloadAccessControl: true } },
       token: process.env.BLOB_READ_WRITE_TOKEN,
       // Uploads go straight from the browser, avoiding Vercel's 4.5MB request limit.

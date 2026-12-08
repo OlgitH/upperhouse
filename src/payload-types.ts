@@ -236,6 +236,8 @@ export interface Media {
    * Optional, e.g. 15% 80%. Leave empty to use the focal point.
    */
   mobileFocus?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -554,6 +556,8 @@ export interface ReviewsSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   mobileFocus?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
