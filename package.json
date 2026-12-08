@@ -17,12 +17,13 @@
     "@payloadcms/db-postgres": "^3.94.2",
     "@payloadcms/next": "^3.94.2",
     "@payloadcms/storage-vercel-blob": "^3.94.2",
+    "@payloadcms/ui": "3.94.2",
     "graphql": "^16.15.0",
     "next": "16.4.5",
     "nodemailer": "^10.6.4",
     "payload": "^3.94.2",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
