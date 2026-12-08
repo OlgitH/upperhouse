@@ -122,3 +122,62 @@ html[data-theme="dark"] .array-field__add-row .btn__icon :is(.stroke, path, line
 html[data-theme="dark"] .tabs-field__tab-button--active::after {
   background: var(--brand-red);
 }
+
+/* ---------- Sidebar ---------- */
+
+/* A shade deeper than the working area */
+html[data-theme="dark"] .nav {
+  background: var(--theme-elevation-50);
+}
+
+/* Pages first, as the thing edited most. */
+html[data-theme="dark"] .nav__wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+html[data-theme="dark"] #nav-group-Pages { order: 1; }
+html[data-theme="dark"] #nav-group-Content { order: 2; }
+html[data-theme="dark"] #nav-group-Bookings { order: 3; }
+html[data-theme="dark"] #nav-group-Settings { order: 4; }
+html[data-theme="dark"] #nav-group-Admin { order: 5; }
+html[data-theme="dark"] .nav__controls { order: 6; }
+
+html[data-theme="dark"] .nav-group {
+  margin-bottom: 18px;
+}
+
+/* Headings: small sand capitals with a line under them, so they don't read as links */
+html[data-theme="dark"] .nav-group__toggle {
+  align-items: center;
+  border-bottom: 1px solid rgb(228 217 195 / 0.3);
+  color: var(--brand-sand);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  text-transform: uppercase;
+}
+
+html[data-theme="dark"] .nav-group__toggle:is(:hover, :focus-visible) {
+  color: #fff;
+}
+
+html[data-theme="dark"] .nav-group__toggle:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+}
+
+html[data-theme="dark"] .nav-group__toggle svg {
+  margin-top: 0;
+}
+
+html[data-theme="dark"] .nav-group__toggle .stroke {
+  stroke: var(--brand-sand);
+}
+
+/* The pages under each heading, indented */
+html[data-theme="dark"] .nav-group__content {
+  padding-left: 12px;
+}
