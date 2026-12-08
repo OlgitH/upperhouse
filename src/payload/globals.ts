@@ -76,7 +76,16 @@ const home = page("home", "Home", "/", [
   ], "Top of page"),
   group("cottages", [area("statement"), text("cardLink", "Link text on each cottage card")]),
   group("spa", [image("image"), text("eyebrow", "Small heading"), text("heading"), area("text"), text("button")]),
-  group("about", [area("heading"), paragraphs("body"), text("button"), image("image")]),
+  group("about", [
+    area("heading"),
+    paragraphs("body"),
+    text("button"),
+    image("images", "Photos (up to 3)", {
+      hasMany: true,
+      maxRows: 3,
+      admin: { description: "Stacked in the right-hand column, in this order. Phones and tablets show only the first." },
+    }),
+  ]),
   { name: "tiles", type: "array", label: "Photo tiles", maxRows: 3, fields: [text("title"), text("text"), image("image"), text("href", "Link")] },
   group("packages", [text("heading"), area("text"), text("button")]),
   group("quote", [

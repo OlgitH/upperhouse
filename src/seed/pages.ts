@@ -56,7 +56,7 @@ export const pages = (img: (p: object) => number, featuredReview?: number) => ({
         "A 20-minute drive away, the world famous book town of Hay-on-Wye awaits, renowned for its independent bookshops, artisan crafts and vibrant markets; discover local culinary delights in the country and gastropubs a few miles away.",
       ].join("\n\n"),
       button: "Discover the area",
-      image: img(photos.cottagesFromCarPark),
+      images: [img(photos.cottagesFromCarPark)],
     },
     tiles: [
       { title: "Walk", text: "Black Mountains & Offa’s Dyke from the door", image: img(photos.walkBlackMountains), href: "/experience/walking" },

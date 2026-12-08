@@ -18,6 +18,8 @@ export default async function Home() {
   const featuredId = typeof home.quote.review === "object" ? home.quote.review?.id : home.quote.review;
   const featured = reviews.find((r) => r.id === featuredId) ?? reviews[0];
 
+  const aboutPhotos = (home.about.images ?? []).slice(0, 3).map(photo);
+
   return (
     <>
       <PageHero
@@ -91,8 +93,20 @@ export default async function Home() {
             </div>
             <ButtonLink href="/experience" variant="pill" className="mt-10 !bg-sand">{home.about.button}</ButtonLink>
           </div>
-          {/* On mobile the photo runs edge to edge and sits straight against the full-width photo below it */}
-          <Photo photo={photo(home.about.image)} sizes="(min-width:1024px) 50vw, 100vw" className="-mx-4 aspect-[4/3] sm:-mx-8 lg:mx-0" />
+          {/*
+            Up to three photos. Side by side with the text (lg and up), two or three stack to share the text's height.
+            Below that only the first shows, edge to edge, sitting straight against the full-width photo below it.
+          */}
+          <div className={`-mx-4 flex flex-col gap-3 sm:-mx-8 lg:mx-0 ${aboutPhotos.length > 1 ? "lg:self-stretch" : ""}`}>
+            {aboutPhotos.map((p, i) => (
+              <Photo
+                key={`${p.src}-${i}`}
+                photo={p}
+                sizes="(min-width:1024px) 50vw, 100vw"
+                className={`aspect-[4/3] ${i ? "hidden lg:block" : ""} ${aboutPhotos.length > 1 ? "lg:aspect-auto lg:min-h-48 lg:flex-1" : ""}`}
+              />
+            ))}
+          </div>
         </Container>
       </section>
 

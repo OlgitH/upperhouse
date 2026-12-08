@@ -699,7 +699,10 @@ export interface Home {
      */
     body: string;
     button: string;
-    image: number | Media;
+    /**
+     * Stacked in the right-hand column, in this order. Phones and tablets show only the first.
+     */
+    images: (number | Media)[];
   };
   tiles?:
     | {
@@ -1122,7 +1125,7 @@ export interface HomeSelect<T extends boolean = true> {
         heading?: T;
         body?: T;
         button?: T;
-        image?: T;
+        images?: T;
       };
   tiles?:
     | T
