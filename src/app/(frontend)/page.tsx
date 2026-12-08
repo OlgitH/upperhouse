@@ -82,8 +82,8 @@ export default async function Home() {
       </section>
 
       {/* Intro */}
-      <section className="pb-0 pt-14 sm:pt-24 lg:pb-24">
-        <Container className="grid items-center gap-14 lg:grid-cols-2">
+      <section className={`pb-14 sm:pb-24 lg:pt-24 ${aboutPhotos.length ? "" : "pt-14 sm:pt-24"}`}>
+        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
             <h2 className="font-display text-xl font-semibold leading-snug text-brand-900 sm:text-3xl">
               {home.about.heading}
@@ -95,9 +95,9 @@ export default async function Home() {
           </div>
           {/*
             Up to three photos. Side by side with the text (lg and up), two or three stack to share the text's height.
-            Below that only the first shows, edge to edge, sitting straight against the full-width photo below it.
+            Below that only the first shows, edge to edge, above the heading.
           */}
-          <div className={`-mx-4 flex flex-col gap-3 sm:-mx-8 lg:mx-0 ${aboutPhotos.length > 1 ? "lg:self-stretch" : ""}`}>
+          <div className={`order-first -mx-4 flex flex-col gap-3 sm:-mx-8 lg:order-none lg:mx-0${aboutPhotos.length > 1 ? "lg:self-stretch" : ""}`}>
             {aboutPhotos.map((p, i) => (
               <Photo
                 key={`${p.src}-${i}`}
