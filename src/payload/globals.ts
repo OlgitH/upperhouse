@@ -1,9 +1,10 @@
 import type { GlobalConfig } from "payload";
+import { previewUrl } from "./drafts";
 import { area, group, hero, image, lines, page, paragraphs, seo, text } from "./fields";
 
 const settings: GlobalConfig = {
-  ...page("settings", "Site settings", []),
-  admin: { group: "Settings" },
+  ...page("settings", "Site settings", "/", []),
+  admin: { group: "Settings", preview: () => previewUrl("/") },
   fields: [
     {
       type: "tabs",
@@ -65,7 +66,7 @@ const settings: GlobalConfig = {
   ],
 };
 
-const home = page("home", "Home", [
+const home = page("home", "Home", "/", [
   group("hero", [
     image("image"),
     text("title"),
@@ -86,7 +87,7 @@ const home = page("home", "Home", [
   image("bottomImage"),
 ]);
 
-const cottagePages = page("cottage-pages", "Cottage pages", [
+const cottagePages = page("cottage-pages", "Cottage pages", "/cottages", [
   seo(),
   {
     type: "tabs",
@@ -140,7 +141,7 @@ const cottagePages = page("cottage-pages", "Cottage pages", [
   },
 ]);
 
-const experiencePage = page("experience-page", "Experience", [
+const experiencePage = page("experience-page", "Experience", "/experience", [
   seo(),
   hero(),
   area("intro"),
@@ -149,7 +150,7 @@ const experiencePage = page("experience-page", "Experience", [
   group("detail", [text("moreInfo", "Links box heading"), text("allButton", "Back button"), text("moreHeading", "Other experiences heading")], "Individual experience pages"),
 ]);
 
-const spaPage = page("spa-page", "Spa", [
+const spaPage = page("spa-page", "Spa", "/spa", [
   seo(),
   hero(),
   area("lead", "Large opening line"),
@@ -168,7 +169,7 @@ const spaPage = page("spa-page", "Spa", [
   group("banner", [area("text"), text("contactButton"), text("emailButton")], "Booking banner"),
 ]);
 
-const packagesPage = page("packages-page", "Packages", [
+const packagesPage = page("packages-page", "Packages", "/packages", [
   seo(),
   hero(),
   area("intro"),
@@ -183,7 +184,7 @@ const packagesPage = page("packages-page", "Packages", [
   image("bottomImage"),
 ]);
 
-const locationPage = page("location-page", "Location", [
+const locationPage = page("location-page", "Location", "/location", [
   seo(),
   hero(),
   area("lead", "Large opening line"),
@@ -193,9 +194,9 @@ const locationPage = page("location-page", "Location", [
   image("bottomImage"),
 ]);
 
-const reviewsPage = page("reviews-page", "Reviews", [seo(), hero(), text("allFilter", "Show-all filter label")]);
+const reviewsPage = page("reviews-page", "Reviews", "/reviews", [seo(), hero(), text("allFilter", "Show-all filter label")]);
 
-const contactPage = page("contact-page", "Contact", [
+const contactPage = page("contact-page", "Contact", "/contact", [
   seo(),
   hero(),
   area("intro"),

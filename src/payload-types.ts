@@ -221,8 +221,11 @@ export interface Cottage {
     | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
+ * JPG, PNG, WebP or SVG. Large photos are shrunk automatically. Use JPG for photos.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -277,6 +280,7 @@ export interface Experience {
     | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -299,6 +303,7 @@ export interface Review {
   };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * Google Calendar bookings show on the website automatically. Only add dates here that are not in Google Calendar. Guest names are never shown publicly.
@@ -507,6 +512,7 @@ export interface CottagesSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -528,6 +534,7 @@ export interface ExperiencesSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -548,6 +555,7 @@ export interface ReviewsSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -713,6 +721,7 @@ export interface Home {
     button: string;
   };
   bottomImage: number | Media;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -785,6 +794,7 @@ export interface CottagePage {
     high: string;
     footnote: string;
   };
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -814,6 +824,7 @@ export interface ExperiencePage {
     allButton: string;
     moreHeading: string;
   };
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -876,6 +887,7 @@ export interface SpaPage {
     contactButton: string;
     emailButton: string;
   };
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -920,6 +932,7 @@ export interface PackagesPage {
     emailButton: string;
   };
   bottomImage: number | Media;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -960,6 +973,7 @@ export interface LocationPage {
     text: string;
   };
   bottomImage: number | Media;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -982,6 +996,7 @@ export interface ReviewsPage {
     phoneTitleSize?: number | null;
   };
   allFilter: string;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1018,6 +1033,7 @@ export interface ContactPage {
     packagesButton: string;
   };
   bottomImage: number | Media;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1067,6 +1083,7 @@ export interface Setting {
      */
     items: string;
   };
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1131,6 +1148,7 @@ export interface HomeSelect<T extends boolean = true> {
         button?: T;
       };
   bottomImage?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1200,6 +1218,7 @@ export interface CottagePagesSelect<T extends boolean = true> {
         high?: T;
         footnote?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1232,6 +1251,7 @@ export interface ExperiencePageSelect<T extends boolean = true> {
         allButton?: T;
         moreHeading?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1294,6 +1314,7 @@ export interface SpaPageSelect<T extends boolean = true> {
         contactButton?: T;
         emailButton?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1335,6 +1356,7 @@ export interface PackagesPageSelect<T extends boolean = true> {
         emailButton?: T;
       };
   bottomImage?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1380,6 +1402,7 @@ export interface LocationPageSelect<T extends boolean = true> {
         text?: T;
       };
   bottomImage?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1403,6 +1426,7 @@ export interface ReviewsPageSelect<T extends boolean = true> {
         phoneTitleSize?: T;
       };
   allFilter?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1444,6 +1468,7 @@ export interface ContactPageSelect<T extends boolean = true> {
         packagesButton?: T;
       };
   bottomImage?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1489,6 +1514,7 @@ export interface SettingsSelect<T extends boolean = true> {
         textAfter?: T;
         items?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

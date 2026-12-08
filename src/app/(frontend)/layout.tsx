@@ -3,6 +3,7 @@ import { Bebas_Neue, Libre_Baskerville, Montserrat } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingBookButton } from "@/components/FloatingBookButton";
+import { PreviewBar } from "@/components/PreviewBar";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { getSettings } from "@/content";
 import "./globals.css";
@@ -34,6 +35,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-screen flex-col">
         <ScrollToTop />
+        <PreviewBar />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

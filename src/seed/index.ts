@@ -6,6 +6,7 @@ import config from "@payload-config";
 import { readFile } from "fs/promises";
 import path from "path";
 import { getPayload } from "payload";
+import { addMissingVersions } from "./versions";
 import { cottages } from "./cottages";
 import { experiences } from "./experiences";
 import { pages, settings } from "./pages";
@@ -19,7 +20,11 @@ if (process.env.VERCEL && !process.env.BLOB_READ_WRITE_TOKEN) {
 }
 
 const payload = await getPayload({ config });
-const context = { disableRevalidate: true };
+// A new object for every write: the storage plugin leaves a "skip upload" flag on whatever it is given,
+// so a shared one uploads only the first image.
+const context = () => ({ disableRevalidate: true });
+
+await addMissingVersions(payload);
 
 if ((await payload.findGlobal({ slug: "settings" })).name) {
   console.log("Content already present: nothing to seed.");
@@ -39,7 +44,7 @@ for (const p of Object.values(photos) as { src: string; alt: string; focus?: str
       collection: "media",
       data: { alt: p.alt, mobileFocus: p.mobileFocus, focalX, focalY },
       file: { data, name, size: data.length, mimetype: name.endsWith(".svg") ? "image/svg+xml" : "image/jpeg" },
-      context,
+      context: context(),
     });
     id = doc.id;
   }
@@ -60,9 +65,10 @@ for (const c of cottages) {
     found.docs[0] ??
     (await payload.create({
       collection: "cottages",
-      context,
+      context: context(),
       data: {
         ...c,
+        _status: "published",
         hero: img(c.hero),
         card: img(c.card),
         gallery: c.gallery.map(img),
@@ -81,7 +87,7 @@ for (const c of cottages) {
 for (const x of experiences) {
   const found = await payload.find({ collection: "experiences", where: { slug: { equals: x.slug } }, limit: 1 });
   if (!found.docs[0]) {
-    await payload.create({ collection: "experiences", context, data: { ...x, body: x.body.join("\n\n"), photo: img(x.photo) } });
+    await payload.create({ collection: "experiences", context: context(), data: { ...x, _status: "published", body: x.body.join("\n\n"), photo: img(x.photo) } });
   }
 }
 
@@ -96,8 +102,8 @@ for (const r of reviews) {
     found.docs[0] ??
     (await payload.create({
       collection: "reviews",
-      context,
-      data: { cottage: cottageIds.get(r.property)!, date: r.date, quote: r.quote, ratings: r.ratings },
+      context: context(),
+      data: { _status: "published", cottage: cottageIds.get(r.property)!, date: r.date, quote: r.quote, ratings: r.ratings },
     }));
   if (r.ratings && r.property === "Black Hill Barn") featured ??= doc.id;
 }
@@ -105,9 +111,9 @@ console.log(`Cottages: ${cottages.length}, experiences: ${experiences.length}, r
 
 /* ---------- pages, then settings last (it marks the seed as complete) ---------- */
 for (const [slug, data] of Object.entries(pages(img, featured))) {
-  await payload.updateGlobal({ slug: slug as "home", data: data as never, context });
+  await payload.updateGlobal({ slug: slug as "home", data: { ...data, _status: "published" } as never, context: context() });
 }
-await payload.updateGlobal({ slug: "settings", data: settings, context });
+await payload.updateGlobal({ slug: "settings", data: { ...settings, _status: "published" }, context: context() });
 
 console.log("Seed complete.");
 process.exit(0);

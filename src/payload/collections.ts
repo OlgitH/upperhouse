@@ -2,9 +2,13 @@ import type { CollectionConfig } from "payload";
 import path from "path";
 import { fileURLToPath } from "url";
 import { area, group, image, lines, paragraphs, text } from "./fields";
+import { drafts, previewUrl } from "./drafts";
 import { revalidateSite } from "./revalidate";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
+
+/** Longest side of a stored photo, in pixels: enough for a full-width image on a large screen. */
+const MAX_EDGE = 2400;
 
 const revalidating: CollectionConfig["hooks"] = {
   afterChange: [({ context }) => revalidateSite({ context })],
@@ -28,12 +32,14 @@ export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Image", plural: "Images" },
   access: { read: () => true },
-  admin: { group: "Content" },
+  admin: { group: "Content", description: "JPG, PNG, WebP or SVG. Large photos are shrunk automatically. Use JPG for photos." },
   hooks: revalidating,
   upload: {
     staticDir: path.resolve(dirname, "../../media"),
-    mimeTypes: ["image/*"],
+    mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/svg+xml"],
     focalPoint: true,
+    // Photos are shrunk on upload, and only the smaller copy is kept, to save storage.
+    resizeOptions: { width: MAX_EDGE, height: MAX_EDGE, fit: "inside", withoutEnlargement: true },
   },
   fields: [
     text("alt", "Description", { admin: { description: "Describes the photo for screen readers and search engines." } }),
@@ -47,7 +53,9 @@ export const Media: CollectionConfig = {
 export const Cottages: CollectionConfig = {
   slug: "cottages",
   orderable: true,
-  admin: { useAsTitle: "name", group: "Content" },
+  admin: { useAsTitle: "name", group: "Content", preview: (doc) => previewUrl(`/cottages/${doc.slug}`) },
+  // A few past versions are kept, enough to undo a mistake without filling the database.
+  versions: { ...drafts, maxPerDoc: 10 },
   hooks: revalidating,
   fields: [
     slug,
@@ -111,7 +119,8 @@ export const Cottages: CollectionConfig = {
 export const Experiences: CollectionConfig = {
   slug: "experiences",
   orderable: true,
-  admin: { useAsTitle: "title", group: "Content" },
+  admin: { useAsTitle: "title", group: "Content", preview: (doc) => previewUrl(`/experience/${doc.slug}`) },
+  versions: { ...drafts, maxPerDoc: 10 },
   hooks: revalidating,
   fields: [
     slug,
@@ -126,7 +135,8 @@ export const Experiences: CollectionConfig = {
 export const Reviews: CollectionConfig = {
   slug: "reviews",
   orderable: true,
-  admin: { useAsTitle: "quote", defaultColumns: ["quote", "cottage", "date"], group: "Content" },
+  admin: { useAsTitle: "quote", defaultColumns: ["quote", "cottage", "date", "_status"], group: "Content", preview: () => previewUrl("/reviews") },
+  versions: { ...drafts, maxPerDoc: 10 },
   hooks: revalidating,
   fields: [
     { name: "cottage", type: "relationship", relationTo: "cottages", required: true },

@@ -26,6 +26,12 @@ npm run dev                  # site on http://localhost:3000, admin on /admin
 | `src/app/(frontend)/` | The website. `src/app/(payload)/` is the admin. |
 | `next.config.ts` | Redirects from the old `.html` URLs. |
 
+## Drafts and preview
+
+Pages, site settings, cottages, experiences and reviews use drafts. **Save draft** keeps changes private, **Preview** shows them on the site (logged-in users only), and **Publish changes** makes them public. Booked dates and images take effect straight away.
+
+Uploaded photos are shrunk to at most 2400px on the longest side.
+
 ## Availability
 
 Each cottage's calendar shows the events in its Google Calendar, plus anything under **Booked dates** in the admin. Set `GOOGLE_ICAL_STARLIGHT_COTTAGE` and `GOOGLE_ICAL_BLACK_HILL_BARN` (locally and on Vercel) to each calendar's secret iCal address.

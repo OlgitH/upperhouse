@@ -1,6 +1,7 @@
 /** Content access layer. Every page reads from Payload through these functions. */
 import config from "@payload-config";
-import { getPayload } from "payload";
+import { draftMode } from "next/headers";
+import { getPayload, type Where } from "payload";
 import { cache } from "react";
 import type { Cottage as CottageDoc, Experience as ExperienceDoc, Media } from "@/payload-types";
 import { getGoogleBookedRanges } from "./google-calendar";
@@ -11,6 +12,22 @@ export * from "./text";
 export type * from "./types";
 
 const payload = () => getPayload({ config });
+
+/** True while an editor is previewing. Outside a page request (e.g. at build time) it is always false. */
+const isDraft = async () => {
+  try {
+    return (await draftMode()).isEnabled;
+  } catch {
+    return false;
+  }
+};
+
+/** Everything an editor needs when previewing; only published documents for everyone else. */
+const visible = async () => {
+  const draft = await isDraft();
+  const where: Where = draft ? {} : { _status: { equals: "published" } };
+  return { draft, where };
+};
 
 export function photo(media: number | Media | null | undefined): Photo {
   // Only possible if an image in use is deleted in the admin.
@@ -25,7 +42,7 @@ export function photo(media: number | Media | null | undefined): Photo {
 
 /* ---------- page and settings globals ---------- */
 const global = <S extends Parameters<Awaited<ReturnType<typeof payload>>["findGlobal"]>[0]["slug"]>(slug: S) =>
-  cache(async () => (await payload()).findGlobal({ slug, depth: 2 }));
+  cache(async () => (await payload()).findGlobal({ slug, depth: 2, draft: await isDraft() }));
 
 export const getSettings = global("settings");
 export const getHome = global("home");
@@ -73,21 +90,21 @@ const toExperience = (x: ExperienceDoc): Experience => ({
 });
 
 export const getCottages = cache(async () => {
-  const { docs } = await (await payload()).find({ collection: "cottages", sort: "_order", pagination: false, depth: 1 });
+  const { docs } = await (await payload()).find({ collection: "cottages", sort: "_order", pagination: false, depth: 1, ...(await visible()) });
   return docs.map(toCottage);
 });
 
 export const getCottage = async (slug: string) => (await getCottages()).find((c) => c.slug === slug);
 
 export const getExperiences = cache(async () => {
-  const { docs } = await (await payload()).find({ collection: "experiences", sort: "_order", pagination: false, depth: 1 });
+  const { docs } = await (await payload()).find({ collection: "experiences", sort: "_order", pagination: false, depth: 1, ...(await visible()) });
   return docs.map(toExperience);
 });
 
 export const getExperience = async (slug: string) => (await getExperiences()).find((x) => x.slug === slug);
 
 export const getReviews = cache(async (): Promise<Review[]> => {
-  const { docs } = await (await payload()).find({ collection: "reviews", sort: "_order", pagination: false, depth: 1 });
+  const { docs } = await (await payload()).find({ collection: "reviews", sort: "_order", pagination: false, depth: 1, ...(await visible()) });
   return docs.map((r) => {
     const { comfort, cleanliness, equipment, location } = r.ratings ?? {};
     return {

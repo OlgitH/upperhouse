@@ -1,4 +1,5 @@
 import type { Field, GlobalConfig, TextField, TextareaField, UploadField } from "payload";
+import { drafts, previewUrl } from "./drafts";
 import { revalidateSite } from "./revalidate";
 
 export const text = (name: string, label?: string, extra: Partial<TextField> = {}) =>
@@ -27,10 +28,12 @@ export const hero = (): Field => group("hero", [image("image"), text("title"), t
 export const seo = (): Field =>
   group("seo", [text("title", "Page title"), area("description", "Search description")], "Search engines");
 
-export const page = (slug: string, label: string, fields: Field[]): GlobalConfig => ({
+/** `path` is the page the Preview button opens. */
+export const page = (slug: string, label: string, path: string, fields: Field[]): GlobalConfig => ({
   slug,
   label,
-  admin: { group: "Pages" },
+  admin: { group: "Pages", preview: () => previewUrl(path) },
+  versions: { ...drafts, max: 10 },
   hooks: { afterChange: [({ context }) => revalidateSite({ context })] },
   fields,
 });
