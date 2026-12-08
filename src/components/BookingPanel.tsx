@@ -232,7 +232,9 @@ function EnquiryForm({
       return;
     }
     setStatus("sending");
-    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const form = new FormData(e.currentTarget);
+    // fromEntries keeps only the last of a repeated field, so the ticked extras are read separately
+    const data = { ...Object.fromEntries(form), extras: form.getAll("extras") };
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
