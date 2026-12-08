@@ -84,7 +84,7 @@ export function BookingPanel({ cottage, booked }: { cottage: Cottage; booked: Bo
     <section id="book" className="bg-brand-100 py-12 sm:py-20">
       <Container>
         <span aria-hidden className="mb-6 block h-1 w-14 bg-accent" />
-        <h2 className="max-w-2xl font-display text-2xl font-semibold text-brand-900 sm:text-4xl">
+        <h2 className="text-balance font-display text-2xl font-semibold text-brand-900 sm:text-4xl">
           Check {cottage.name} and request your dates
         </h2>
         <p className="mt-5 max-w-2xl text-[0.9375rem] sm:text-base text-brand-900/80">

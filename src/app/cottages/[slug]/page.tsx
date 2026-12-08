@@ -85,6 +85,18 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
         </Container>
       </section>
 
+      <section className="pb-14 sm:pb-24">
+        <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <Eyebrow className="text-accent">Floor plan</Eyebrow>
+            <h2 className="font-display text-2xl font-semibold text-brand-900 sm:text-3xl">{cottage.floorPlan.heading}</h2>
+            <p className="mt-5 max-w-md text-[0.9375rem] sm:text-base leading-relaxed text-ink/85">{cottage.floorPlan.intro}</p>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={cottage.floorPlan.src} alt={cottage.floorPlan.alt} className="mx-auto h-auto w-full max-w-xl" />
+        </Container>
+      </section>
+
       {/* Details: sand band. Facilities & features and every other list share one style: white rounded boxes. */}
       <section className="bg-sand-light py-12 sm:py-20 text-ink">
         <Container>
@@ -128,22 +140,6 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
         </Container>
       </section>
 
-      {cottage.slug === "black-hill-barn" && (
-        <section className="pb-14 sm:pb-24">
-          <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
-            <div>
-              <Eyebrow className="text-accent">Floor plan</Eyebrow>
-              <h2 className="font-display text-2xl font-semibold text-brand-900 sm:text-3xl">Find your way around the barn.</h2>
-              <p className="mt-5 max-w-md text-[0.9375rem] sm:text-base leading-relaxed text-ink/85">
-                A light, open kitchen and reception room sits at the heart of the barn, with bedrooms and bathrooms either side and a short flight of stairs down to the lower ground floor.
-              </p>
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/black-hill-barn-floorplan.svg" alt="Black Hill Barn floor plan, showing the ground floor and lower ground floor" className="mx-auto h-auto w-full max-w-xl" />
-          </Container>
-        </section>
-      )}
-
       <SplashImage photo={band} />
 
       {/* Availability + enquiry (no prices) */}
@@ -162,7 +158,7 @@ export default async function CottagePage({ params }: PageProps<"/cottages/[slug
           <Container>
             <Eyebrow className="text-accent">Guest reviews</Eyebrow>
             <h2 className="mb-12 font-display text-2xl font-semibold text-brand-900">What guests say about {cottage.name}</h2>
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid items-start gap-4 md:grid-cols-3">
               {reviews.slice(0, 3).map((r) => (
                 <figure key={r.date + r.quote.slice(0, 10)} className="rounded-3xl bg-white p-4 sm:p-8">
                   <blockquote className="font-display text-[1.0625rem] sm:text-xl font-normal leading-[1.55]">“{r.quote}”</blockquote>

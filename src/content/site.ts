@@ -19,7 +19,7 @@ export const site = {
 
 export const nav = [
   { label: "Cottages", href: "/cottages", children: [
-    { label: "Starlight Cottage", href: "/cottages/starlight-cottage", note: "Sleeps 2 · retreat for one or two", photo: photos.bedroom },
+    { label: "Starlight Cottage", href: "/cottages/starlight-cottage", note: "Sleeps 2 · retreat for one or two", photo: photos.starlightExterior },
     { label: "Black Hill Barn", href: "/cottages/black-hill-barn", note: "Sleeps 4 · family barn", photo: photos.barnExterior },
   ] },
   { label: "Experience", href: "/experience" },

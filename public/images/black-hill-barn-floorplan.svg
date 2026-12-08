@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 890" role="img" aria-labelledby="t">
-  <title id="t">Black Hill Barn floor plan: ground floor and lower ground floor</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 0 850 890" role="img" aria-labelledby="t">
+  <title id="t">Black Hill Barn floor plan: ground floor and mezzanine floor</title>
   <style>
     .wall { fill: none; stroke: #1c2b25; stroke-width: 8; stroke-linejoin: miter; }
     .room { fill: #f6f1e7; }
@@ -82,36 +82,31 @@
     <text class="title" x="180" y="876">GROUND FLOOR</text>
   </g>
 
-  <!-- ============ LOWER GROUND FLOOR ============ -->
+  <!-- ============ STEPS ============ -->
+  <path class="thin" d="M130 250 H-100 M150 615 H-100"/>
+  <circle cx="130" cy="250" r="5" fill="#1c2b25"/>
+  <circle cx="150" cy="615" r="5" fill="#1c2b25"/>
+  <text class="name" x="-35" y="240">4 steps up</text>
+  <text class="name" x="-35" y="605">3 steps down</text>
+
+  <!-- ============ MEZZANINE FLOOR ============ -->
   <g transform="translate(490,250)">
     <rect class="room" x="0" y="0" width="210" height="290"/>
-    <path class="wall" d="M0 190 H110 M170 190 H210"/>
     <rect class="wall" x="0" y="0" width="210" height="290"/>
-
-    <path class="door" d="M170 190 V130 M170 130 A60 60 0 0 0 110 190"/>
 
     <rect class="win" x="70" y="-6" width="70" height="12"/>
     <rect class="win" x="70" y="284" width="70" height="12"/>
-
-    <!-- wardrobe -->
-    <rect class="fix" x="10" y="156" width="90" height="26" stroke-dasharray="5 3"/>
-
-    <!-- ensuite -->
-    <rect class="fix" x="14" y="202" width="62" height="74"/>
-    <path class="thin" d="M14 202 L76 276 M76 202 L14 276"/>
-    <rect class="fix" x="98" y="200" width="30" height="12"/>
-    <ellipse class="fix" cx="113" cy="236" rx="13" ry="16"/>
 
     <!-- stairs down -->
     <rect class="fix" x="154" y="212" width="46" height="66"/>
     <path class="thin" d="M154 224 H200 M154 235 H200 M154 246 H200 M154 257 H200"/>
     <text class="small" x="177" y="206">DOWN</text>
 
-    <text class="name" x="105" y="75">Bedroom 8</text>
+    <text class="name" x="105" y="75">Mezzanine</text>
     <text class="size" x="105" y="97">10′8″ × 10′5″</text>
 
     <text class="title" x="105" y="345">BLACK HILL BARN</text>
-    <text class="title" x="105" y="371">LOWER GROUND</text>
+    <text class="title" x="105" y="371">MEZZANINE</text>
     <text class="title" x="105" y="397">FLOOR</text>
   </g>
 </svg>

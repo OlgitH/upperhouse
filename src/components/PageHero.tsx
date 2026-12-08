@@ -37,7 +37,7 @@ export function PageHero({
       </div>
       <div aria-hidden className={`absolute inset-0 ${tall ? "bg-brand-950/15" : "bg-brand-950/35"}`} />
       <div aria-hidden className="header-fade pointer-events-none absolute inset-x-0 top-0 z-20 h-20 lg:h-24" />
-      <Container className={`relative ${lowered ? "pb-16 pt-60" : "pb-20 pt-36"}`}>
+      <Container className={`relative ${lowered ? "pb-16 pt-60" : "pb-20 pt-36"} ${actions ? "sm:pb-44 md:pb-28" : ""}`}>
         <h1
           style={{ "--fit": mobileFit } as CSSProperties}
           className={`font-display mx-auto max-w-5xl text-center text-balance font-bold uppercase leading-[1.15] tracking-[0em] sm:text-4xl lg:text-5xl max-sm:text-[length:calc((100vw-2rem)/var(--fit))]`}
@@ -45,8 +45,9 @@ export function PageHero({
           {title}
         </h1>
         <span aria-hidden className="mt-6 block h-1 w-14 mx-auto bg-accent" />
-        {actions && <div className={`mt-6 flex-wrap justify-center gap-3 ${mobileActions ? "hidden sm:flex" : "flex"}`}>{actions}</div>}
       </Container>
+      {/* Raised between sm and md so the floating "Book now" pill doesn't cover them */}
+      {actions && <div className={`absolute inset-x-0 bottom-8 z-10 flex-wrap justify-center gap-3 px-4 sm:bottom-28 md:bottom-8 ${mobileActions ? "hidden sm:flex" : "flex"}`}>{actions}</div>}
       {mobileActions && <div className="absolute inset-x-0 bottom-0 z-10 flex gap-px bg-brand-100 sm:hidden">{mobileActions}</div>}
       </section>
 

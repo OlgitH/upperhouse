@@ -81,36 +81,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Quote */}
-      {featured && (
-        <section className="bg-cream py-14 sm:py-24">
-          <Container>
-            <p className="max-w-4xl font-display text-pretty text-lg font-bold leading-[1.6] text-brand-900 sm:text-3xl sm:leading-[1.6]">“{featured.quote}”</p>
-            <p className="mt-6 text-xs font-bold uppercase tracking-[0.24em] text-accent">
-              Guest at {featured.property}, {featured.date}
-            </p>
-            <ButtonLink href="/reviews" variant="pill" className="mt-10 !bg-sand">Read all reviews</ButtonLink>
-          </Container>
-        </section>
-      )}
-
-      {/* Experience strip */}
-      <section className="grid md:grid-cols-3">
-        {[
-          { t: "Walk", d: "Black Mountains & Offa’s Dyke from the door", p: photos.walkBlackMountains },
-          { t: "Stargaze", d: "International Dark Sky skies", p: photos.aurora },
-          { t: "Explore", d: "Hay-on-Wye, Abergavenny & the Marches", p: photos.riverWye },
-        ].map((x) => (
-          <Link key={x.t} href="/experience" className="group relative block">
-            <Photo photo={x.p} sizes="(min-width:768px) 33vw, 100vw" className="aspect-square md:aspect-[4/5]" />
-            <div className="absolute inset-x-0 bottom-0 bg-brand-900 p-6 text-white transition-colors group-hover:bg-accent group-hover:text-white">
-              <p className="font-display uppercase tracking-[0.005em] text-xl font-semibold">{x.t}</p>
-              <p className="mt-1 text-sm opacity-80">{x.d}</p>
-            </div>
-          </Link>
-        ))}
-      </section>
-
       {/* Intro */}
       <section className="pb-0 pt-14 sm:pt-24 lg:pb-24">
         <Container className="grid items-center gap-14 lg:grid-cols-2">
@@ -150,6 +120,23 @@ export default async function Home() {
         </Container>
       </section>
 
+      {/* Experience strip */}
+      <section className="grid md:grid-cols-3">
+        {[
+          { t: "Walk", d: "Black Mountains & Offa’s Dyke from the door", p: photos.walkBlackMountains, href: "/experience/walking" },
+          { t: "Stargaze", d: "International Dark Sky skies", p: photos.aurora, href: "/experience/stargazing" },
+          { t: "Explore", d: "Hay-on-Wye, Abergavenny & the Marches", p: photos.riverWye, href: "/experience/craswall" },
+        ].map((x) => (
+          <Link key={x.t} href={x.href} className="group relative block">
+            <Photo photo={x.p} sizes="(min-width:768px) 33vw, 100vw" className="aspect-square md:aspect-[4/5]" />
+            <div className="absolute inset-x-0 bottom-0 bg-brand-900 p-6 text-white transition-colors group-hover:bg-accent group-hover:text-white">
+              <p className="font-display uppercase tracking-[0.005em] text-xl font-semibold">{x.t}</p>
+              <p className="mt-1 text-sm opacity-80">{x.d}</p>
+            </div>
+          </Link>
+        ))}
+      </section>
+
       {/* Packages: the greige "C", washed out towards its curved edge, bleeds off the top, bottom and right of the sand band. On mobile there is no shape, just a light sand pill button under the text. */}
       <section className="relative bg-sand text-ink">
         <Container className="pb-8 pt-10 sm:pt-16 lg:py-24">
@@ -170,6 +157,19 @@ export default async function Home() {
           </Link>
         </div>
       </section>
+
+      {/* Quote */}
+      {featured && (
+        <section className="bg-cream py-14 sm:py-24">
+          <Container className="max-sm:px-8 lg:text-center">
+            <p className="max-w-4xl lg:mx-auto font-display text-pretty text-lg font-bold leading-[1.6] text-brand-900 sm:text-3xl sm:leading-[1.6]">“{featured.quote}”</p>
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.24em] text-accent">
+              Guest at {featured.property}, {featured.date}
+            </p>
+            <ButtonLink href="/reviews" variant="pill" className="mt-10 !bg-sand">Read all reviews</ButtonLink>
+          </Container>
+        </section>
+      )}
 
       <SplashImage photo={photos.patioView} />
     </>

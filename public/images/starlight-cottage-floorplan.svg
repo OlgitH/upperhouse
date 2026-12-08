@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 840" role="img" aria-labelledby="t">
+  <title id="t">Starlight Cottage floor plan: ground floor and first floor</title>
+  <style>
+    .wall { fill: none; stroke: #1c2b25; stroke-width: 10; stroke-linejoin: miter; }
+    .room { fill: #f6f1e7; }
+    .thin { fill: none; stroke: #1c2b25; stroke-width: 2; }
+    .win  { fill: #cfe3ea; stroke: #1c2b25; stroke-width: 2; }
+    .fix  { fill: #fff; stroke: #1c2b25; stroke-width: 2; }
+    .gap  { fill: #f6f1e7; }
+    text  { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1c2b25; text-anchor: middle; }
+    .name { font-size: 20px; font-weight: 700; }
+    .size { font-size: 17px; }
+    .title { font-size: 22px; font-weight: 800; letter-spacing: 0.06em; }
+    .small { font-size: 15px; font-weight: 600; }
+  </style>
+
+  <!-- ============ GROUND FLOOR ============ -->
+  <g transform="translate(-463,-1088)">
+    <rect class="room" x="633" y="1148" width="355" height="634"/>
+    <path class="wall" d="M810 1148 V1305 M707 1305 H862 M928 1305 H988 M747 1515 H988"/>
+    <rect class="wall" x="633" y="1148" width="355" height="634"/>
+
+    <!-- stairs up, with cupboard beneath -->
+    <path class="fix" d="M638 1153 H805 V1217 H707 V1300 H638 Z"/>
+    <path class="thin" d="M707 1153 V1217 H638 M707 1217 L638 1170 M707 1217 L668 1153 M720 1153 V1217 M736 1153 V1217 M752 1153 V1217 M768 1153 V1217 M784 1153 V1217 M638 1233 H707 M638 1249 H707 M638 1265 H707 M638 1281 H707 M707 1217 V1305"/>
+    <path class="thin" d="M735 1310 L765 1336 L776 1310"/>
+    <text class="small" x="673" y="1320">UP</text>
+
+    <!-- kitchen: sink, units, hob -->
+    <rect class="fix" x="862" y="1205" width="66" height="100"/>
+    <rect class="fix" x="875" y="1160" width="40" height="34"/>
+    <rect class="fix" x="933" y="1210" width="38" height="44"/>
+    <path class="thin" d="M933 1210 L971 1254 M971 1210 L933 1254"/>
+
+    <!-- steps down into the sitting room -->
+    <rect class="fix" x="638" y="1510" width="109" height="78"/>
+    <path class="thin" d="M638 1529 H747 M638 1549 H747 M638 1569 H747 M692 1510 V1588"/>
+
+    <!-- exterior doors -->
+    <rect class="gap" x="627" y="1410" width="12" height="54"/>
+    <rect class="gap" x="903" y="1776" width="54" height="12"/>
+    <path class="thin" d="M638 1410 H692 A54 54 0 0 1 638 1464 M957 1777 V1723 A54 54 0 0 0 903 1777"/>
+
+    <!-- windows -->
+    <rect class="win" x="982" y="1415" width="12" height="62"/>
+    <rect class="win" x="982" y="1708" width="12" height="48"/>
+    <rect class="win" x="627" y="1596" width="12" height="48"/>
+    <rect class="win" x="627" y="1702" width="12" height="48"/>
+
+    <!-- labels -->
+    <text class="name" x="820" y="1390">Kitchen /</text>
+    <text class="name" x="820" y="1416">Reception Room</text>
+    <text class="size" x="820" y="1446">27′ × 14′5″ max</text>
+    <text class="name" x="820" y="1660">Sitting Room</text>
+
+    <text class="title" x="810" y="1840">STARLIGHT COTTAGE</text>
+    <text class="title" x="810" y="1870">GROUND FLOOR</text>
+  </g>
+
+  <!-- ============ STEPS ============ -->
+  <path class="thin" d="M222 461 H20"/>
+  <circle cx="222" cy="461" r="6" fill="#1c2b25"/>
+  <text class="name" x="80" y="449">3 steps</text>
+
+  <!-- ============ FIRST FLOOR ============ -->
+  <g transform="translate(28,-277)">
+    <rect class="room" x="612" y="337" width="371" height="681"/>
+    <path class="wall" d="M798 337 V530 M798 530 H830 M884 530 H983 M612 737 H718 M772 737 H983"/>
+    <rect class="wall" x="612" y="337" width="371" height="681"/>
+
+    <!-- stairs down -->
+    <rect class="fix" x="618" y="343" width="175" height="187"/>
+    <path class="thin" d="M692 415 H727 V530 M692 415 V530 M618 415 H692 M727 415 H793 M692 415 L630 343 M692 415 L670 343 M727 415 L745 343 M727 415 L785 343 M709 343 V415 M618 434 H692 M618 453 H692 M618 472 H692 M618 491 H692 M618 510 H692 M727 434 H793 M727 453 H793 M727 472 H793 M727 491 H793 M727 510 H793"/>
+    <text class="small" x="760" y="556">DOWN</text>
+
+    <!-- bathroom: bath, basin, toilet -->
+    <rect class="fix" x="805" y="345" width="170" height="64"/>
+    <rect class="thin" x="812" y="352" width="155" height="50" rx="22"/>
+    <ellipse class="fix" cx="822" cy="472" rx="15" ry="25"/>
+    <rect class="fix" x="958" y="482" width="14" height="36"/>
+    <ellipse class="fix" cx="940" cy="500" rx="18" ry="14"/>
+
+    <!-- doors -->
+    <path class="thin" d="M884 530 V584 A54 54 0 0 1 830 530 M772 737 V791 A54 54 0 0 1 718 737"/>
+
+    <!-- wardrobe -->
+    <path class="thin" d="M618 828 H683 V860 L700 888 L683 916 L700 944 L683 972 L688 1012"/>
+
+    <!-- windows -->
+    <rect class="win" x="977" y="628" width="12" height="62"/>
+    <rect class="win" x="755" y="1012" width="98" height="12"/>
+
+    <!-- labels -->
+    <text class="name" x="797" y="640">Landing</text>
+    <text class="size" x="797" y="668">14′4″ × 8′2″</text>
+    <text class="name" x="815" y="870">Bedroom 1</text>
+    <text class="size" x="815" y="898">14′4″ × 11′4″</text>
+
+    <text class="title" x="797" y="1067">STARLIGHT COTTAGE</text>
+    <text class="title" x="797" y="1097">FIRST FLOOR</text>
+  </g>
+</svg>

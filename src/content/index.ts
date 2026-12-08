@@ -28,3 +28,7 @@ export async function getReviews(property?: Cottage["name"]) {
 export async function getExperiences() {
   return experiences;
 }
+
+export async function getExperience(slug: string) {
+  return experiences.find((x) => x.slug === slug);
+}

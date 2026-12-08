@@ -45,6 +45,7 @@ export type Cottage = {
   outdoor: string[];
   /** Access notes (steps, paths) shown on the cottage page. */
   accessibility: string[];
+  floorPlan: { src: string; alt: string; heading: string; intro: string };
   /** Price per stay (GBP), keyed by length of stay. */
   rates: RateRow[];
 };
@@ -57,13 +58,14 @@ export type Review = {
 };
 
 export type Experience = {
-  id: string;
+  /** URL segment: /experience/[slug] */
+  slug: string;
   title: string;
   summary: string;
   body: string[];
   photo: Photo;
-  /** Optional onward link shown beneath the text. */
-  link?: { label: string; href: string };
+  /** Outside websites listed on the experience’s own page. */
+  links?: { label: string; href: string }[];
 };
 
 export type BookedRange = {
