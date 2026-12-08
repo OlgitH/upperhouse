@@ -174,9 +174,6 @@ export interface Cottage {
   card: number | Media;
   gallery: (number | Media)[];
   splash: (number | Media)[];
-  /**
-   * Advanced. A smaller number gives bigger text.
-   */
   phoneTitleSize?: number | null;
   layout?:
     | {
@@ -235,9 +232,6 @@ export interface Media {
    * Describes the photo for screen readers and search engines.
    */
   alt: string;
-  /**
-   * Optional, e.g. 15% 80%. Leave empty to use the focal point.
-   */
   mobileFocus?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
@@ -814,9 +808,6 @@ export interface ExperiencePage {
   hero: {
     image: number | Media;
     title: string;
-    /**
-     * Advanced. A smaller number gives bigger text. Usually between 9 and 15.
-     */
     phoneTitleSize?: number | null;
   };
   intro: string;
@@ -844,9 +835,6 @@ export interface SpaPage {
   hero: {
     image: number | Media;
     title: string;
-    /**
-     * Advanced. A smaller number gives bigger text. Usually between 9 and 15.
-     */
     phoneTitleSize?: number | null;
   };
   lead: string;
@@ -907,9 +895,6 @@ export interface PackagesPage {
   hero: {
     image: number | Media;
     title: string;
-    /**
-     * Advanced. A smaller number gives bigger text. Usually between 9 and 15.
-     */
     phoneTitleSize?: number | null;
   };
   intro: string;
@@ -952,9 +937,6 @@ export interface LocationPage {
   hero: {
     image: number | Media;
     title: string;
-    /**
-     * Advanced. A smaller number gives bigger text. Usually between 9 and 15.
-     */
     phoneTitleSize?: number | null;
   };
   lead: string;
@@ -993,9 +975,6 @@ export interface ReviewsPage {
   hero: {
     image: number | Media;
     title: string;
-    /**
-     * Advanced. A smaller number gives bigger text. Usually between 9 and 15.
-     */
     phoneTitleSize?: number | null;
   };
   allFilter: string;
@@ -1016,9 +995,6 @@ export interface ContactPage {
   hero: {
     image: number | Media;
     title: string;
-    /**
-     * Advanced. A smaller number gives bigger text. Usually between 9 and 15.
-     */
     phoneTitleSize?: number | null;
   };
   intro: string;

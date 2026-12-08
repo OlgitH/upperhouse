@@ -16,12 +16,13 @@ export const image = (name: string, label?: string, extra: Partial<UploadField> 
 
 export const group = (name: string, fields: Field[], label?: string): Field => ({ name, type: "group", fields, ...(label && { label }) });
 
-const titleSize: Field = {
-  name: "phoneTitleSize",
-  type: "number",
-  label: "Heading size on phones",
-  admin: { description: "Advanced. A smaller number gives bigger text. Usually between 9 and 15." },
-};
+/*
+ * Settings that tune the design are hidden from the admin, so editing content cannot upset the layout.
+ * Their saved values are still used by the site.
+ */
+
+/** Phone heading size: a smaller number gives bigger text. */
+export const titleSize: Field = { name: "phoneTitleSize", type: "number", admin: { hidden: true } };
 
 export const hero = (): Field => group("hero", [image("image"), text("title"), titleSize], "Top of page");
 

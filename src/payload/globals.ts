@@ -1,6 +1,6 @@
 import type { GlobalConfig } from "payload";
 import { previewUrl } from "./drafts";
-import { area, group, hero, image, lines, page, paragraphs, seo, text } from "./fields";
+import { area, group, hero, image, lines, page, paragraphs, seo, text, titleSize } from "./fields";
 
 const settings: GlobalConfig = {
   ...page("settings", "Site settings", "/", []),
@@ -15,7 +15,7 @@ const settings: GlobalConfig = {
             text("name", "Site name"),
             text("titleSuffix", "Home page title (after the site name)"),
             area("description", "Search description"),
-            image("logo", "Logo (optional, replaces the built-in one)", { required: false }),
+            image("logo", "Logo (replaces the built-in one)", { required: false, admin: { hidden: true } }),
           ],
         },
         {
@@ -70,7 +70,7 @@ const home = page("home", "Home", "/", [
   group("hero", [
     image("image"),
     text("title"),
-    { name: "phoneTitleSize", type: "number", label: "Heading size on phones" },
+    titleSize,
     text("cottagesButton"),
     text("spaButton"),
   ], "Top of page"),

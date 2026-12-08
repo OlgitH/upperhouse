@@ -1,7 +1,7 @@
 import type { CollectionConfig } from "payload";
 import path from "path";
 import { fileURLToPath } from "url";
-import { area, group, image, lines, paragraphs, text } from "./fields";
+import { area, group, image, lines, paragraphs, text, titleSize } from "./fields";
 import { drafts, previewUrl } from "./drafts";
 import { revalidateSite } from "./revalidate";
 
@@ -43,10 +43,8 @@ export const Media: CollectionConfig = {
   },
   fields: [
     text("alt", "Description", { admin: { description: "Describes the photo for screen readers and search engines." } }),
-    text("mobileFocus", "Phone crop position", {
-      required: false,
-      admin: { description: "Optional, e.g. 15% 80%. Leave empty to use the focal point." },
-    }),
+    // Phone crop, as a CSS position such as "15% 80%". Empty means the focal point is used.
+    text("mobileFocus", "Phone crop position", { required: false, admin: { hidden: true } }),
   ],
 };
 
@@ -83,7 +81,7 @@ export const Cottages: CollectionConfig = {
             image("card", "Photo for cards and menu"),
             image("gallery", "Gallery (living, kitchen, bedroom, bathroom)", { hasMany: true }),
             image("splash", "Full-width photos (first sits above the calendar)", { hasMany: true }),
-            { name: "phoneTitleSize", type: "number", label: "Heading size on phones", admin: { description: "Advanced. A smaller number gives bigger text." } },
+            titleSize,
           ],
         },
         {
