@@ -7,6 +7,8 @@ export type Photo = {
   focus?: string;
   /** CSS object-position on phones, if it differs. */
   mobileFocus?: string;
+  /** A different image to show on phones, if one is set. */
+  mobileSrc?: string;
 };
 
 export type RateRow = { nights: number; low: number; mid: number; high: number };

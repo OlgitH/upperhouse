@@ -8,13 +8,6 @@ import { createPortal } from "react-dom";
 import { usePastHero } from "./HeaderShell";
 import { navLinkBase } from "./ui";
 
-/**
- * The panel's bottom edge follows the skyline of Black Hill in the hero photo: high on the left,
- * a long gentle slope, then dropping away to the right. Offsets are measured up from the panel's bottom.
- */
-const RIDGE =
-  "polygon(0 0, 100% 0, 100% 100%, 85% calc(100% - 9px), 79% calc(100% - 24px), 73% calc(100% - 44px), 67% calc(100% - 59px), 61% calc(100% - 64px), 42% calc(100% - 70px), 20% calc(100% - 77px), 0 calc(100% - 90px))";
-
 type Child = {
   label: string;
   href: string;
@@ -138,7 +131,6 @@ export function NavDropdown({ label, items }: { label: string; items: readonly C
       <div
         id={panelId}
         ref={panel}
-        style={{ clipPath: RIDGE }}
         className={`absolute inset-0 z-[15] pt-20 lg:pt-24 transition-[opacity,visibility] duration-700 ease-in-out motion-reduce:transition-none ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}

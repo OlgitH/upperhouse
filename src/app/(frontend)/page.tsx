@@ -23,7 +23,7 @@ export default async function Home() {
   return (
     <>
       <PageHero
-        photo={photo(home.hero.image)}
+        photo={photo(home.hero.image, home.hero.mobileImage)}
         title={home.hero.title}
         mobileFit={home.hero.phoneTitleSize ?? undefined}
         tall

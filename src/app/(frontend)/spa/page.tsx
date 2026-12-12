@@ -18,7 +18,7 @@ export default async function SpaPage() {
 
   return (
     <>
-      <PageHero photo={photo(spa.hero.image)} title={spa.hero.title} mobileFit={spa.hero.phoneTitleSize ?? undefined} tall />
+      <PageHero photo={photo(spa.hero.image, spa.hero.mobileImage)} title={spa.hero.title} mobileFit={spa.hero.phoneTitleSize ?? undefined} tall />
 
       <section className="pb-14 sm:pb-24 pt-10 sm:pt-24">
         <Container className="grid gap-14 lg:grid-cols-2">

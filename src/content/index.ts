@@ -29,7 +29,7 @@ const visible = async () => {
   return { draft, where };
 };
 
-export function photo(media: number | Media | null | undefined): Photo {
+export function photo(media: number | Media | null | undefined, mobile?: number | Media | null): Photo {
   // Only possible if an image in use is deleted in the admin.
   if (!media || typeof media === "number") return { src: "/api/media/file/missing", alt: "" };
   return {
@@ -37,6 +37,7 @@ export function photo(media: number | Media | null | undefined): Photo {
     alt: media.alt,
     focus: `${media.focalX ?? 50}% ${media.focalY ?? 50}%`,
     mobileFocus: media.mobileFocus ?? undefined,
+    mobileSrc: mobile && typeof mobile !== "number" ? (mobile.url ?? undefined) : undefined,
   };
 }
 
@@ -66,7 +67,7 @@ const toCottage = (c: CottageDoc): Cottage => ({
   bedrooms: c.bedrooms,
   bathrooms: c.bathrooms,
   dogs: c.dogs,
-  hero: photo(c.hero),
+  hero: photo(c.hero, c.heroMobile),
   card: photo(c.card),
   phoneTitleSize: c.phoneTitleSize ?? undefined,
   gallery: c.gallery.map(photo),

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
 import type { Photo as PhotoT } from "@/content";
 
@@ -17,17 +17,20 @@ type Props = {
 export function Photo({ photo, className = "", sizes = "100vw", priority, position, mobilePosition }: Props) {
   const desktop = position ?? photo.focus ?? "50% 50%";
   const mobile = mobilePosition ?? photo.mobileFocus ?? position ?? photo.focus ?? "50% 50%";
+  const common = { alt: photo.alt, fill: true, sizes, priority };
+  const { props: main } = getImageProps({ ...common, src: photo.src });
+  const phone = photo.mobileSrc ? getImageProps({ ...common, src: photo.mobileSrc }).props : null;
   return (
     <div className={`relative overflow-hidden bg-brand-900 ${className}`}>
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        fill
-        sizes={sizes}
-        priority={priority}
-        className="[object-position:var(--pos-m)] object-cover md:[object-position:var(--pos)]"
-        style={{ "--pos": desktop, "--pos-m": mobile } as CSSProperties}
-      />
+      <picture>
+        {phone && <source media="(max-width: 767px)" srcSet={phone.srcSet} sizes={sizes} />}
+        {/* eslint-disable-next-line jsx-a11y/alt-text */}
+        <img
+          {...main}
+          className="[object-position:var(--pos-m)] object-cover md:[object-position:var(--pos)]"
+          style={{ ...main.style, "--pos": desktop, "--pos-m": mobile } as CSSProperties}
+        />
+      </picture>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import type { Access, CollectionConfig } from "payload";
 import path from "path";
 import { fileURLToPath } from "url";
-import { area, group, image, lines, paragraphs, text, titleSize } from "./fields";
+import { area, group, image, lines, mobileImage, paragraphs, text, titleSize } from "./fields";
 import { drafts, previewUrl } from "./drafts";
 import { revalidateSite } from "./revalidate";
 
@@ -117,6 +117,7 @@ export const Cottages: CollectionConfig = {
           label: "Photos",
           fields: [
             image("hero", "Top of page"),
+            mobileImage("heroMobile", "Top of page, for phones (optional)"),
             image("card", "Photo for cards and menu"),
             image("gallery", "Gallery (living, kitchen, bedroom, bathroom)", { hasMany: true }),
             image("splash", "Full-width photos (first sits above the calendar)", { hasMany: true }),

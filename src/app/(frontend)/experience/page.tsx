@@ -17,11 +17,12 @@ export default async function ExperiencePage() {
   const [items, copy] = await Promise.all([getExperiences(), getExperiencePage()]);
   return (
     <>
-      <PageHero photo={photo(copy.hero.image)} title={copy.hero.title} mobileFit={copy.hero.phoneTitleSize ?? undefined} />
-      <section className="pb-8 pt-10 sm:pb-10 sm:pt-24">
+      <PageHero photo={photo(copy.hero.image, copy.hero.mobileImage)} title={copy.hero.title} mobileFit={copy.hero.phoneTitleSize ?? undefined} />
+      <section className="pb-8 pt-10 sm:pb-10 sm:pt-12">
         <Container>
-          <p className="max-w-4xl text-pretty sm:text-balance font-display text-lg font-bold leading-[1.5] text-brand-900 sm:text-3xl sm:leading-[1.5]">
-            {copy.intro}
+          <p className="max-w-[60rem] text-pretty font-display text-lg font-bold leading-[1.5] text-brand-900 sm:text-[1.6rem] sm:leading-[1.5]">
+            {/* Keep the last three words together so "on" never ends a line */}
+            {copy.intro.replace(/(\S+) (\S+) (\S+)$/, "$1\u00a0$2\u00a0$3")}
           </p>
         </Container>
       </section>

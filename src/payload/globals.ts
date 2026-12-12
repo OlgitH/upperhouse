@@ -1,6 +1,6 @@
 import type { GlobalConfig } from "payload";
 import { previewUrl } from "./drafts";
-import { area, group, hero, image, lines, page, paragraphs, seo, text, titleSize } from "./fields";
+import { area, group, hero, image, lines, mobileImage, page, paragraphs, seo, text, titleSize } from "./fields";
 
 const settings: GlobalConfig = {
   ...page("settings", "Site settings", "/", []),
@@ -69,6 +69,7 @@ const settings: GlobalConfig = {
 const home = page("home", "Home", "/", [
   group("hero", [
     image("image"),
+    mobileImage(),
     text("title"),
     titleSize,
     text("cottagesButton"),

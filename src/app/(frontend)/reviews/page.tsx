@@ -12,7 +12,7 @@ export default async function ReviewsPage() {
   const [reviews, cottages, copy] = await Promise.all([getReviews(), getCottages(), getReviewsPage()]);
   return (
     <>
-      <PageHero photo={photo(copy.hero.image)} title={copy.hero.title} mobileFit={copy.hero.phoneTitleSize ?? undefined} />
+      <PageHero photo={photo(copy.hero.image, copy.hero.mobileImage)} title={copy.hero.title} mobileFit={copy.hero.phoneTitleSize ?? undefined} />
       <section className="pb-12 sm:pb-20 pt-10 sm:pt-24">
         <ReviewsGrid reviews={reviews} allLabel={copy.allFilter} cottages={cottages.map((c) => c.name)} />
       </section>

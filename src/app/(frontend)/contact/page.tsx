@@ -15,7 +15,7 @@ export default async function ContactPage() {
   return (
     <>
       <PageHero
-        photo={photo(copy.hero.image)}
+        photo={photo(copy.hero.image, copy.hero.mobileImage)}
         mobileFit={copy.hero.phoneTitleSize ?? undefined}
         title={copy.hero.title}
         aside={

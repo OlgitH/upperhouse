@@ -171,6 +171,10 @@ export interface Cottage {
    */
   intro: string;
   hero: number | Media;
+  /**
+   * Shown on screens narrower than 768px. If left empty, the main image is used.
+   */
+  heroMobile?: (number | null) | Media;
   card: number | Media;
   gallery: (number | Media)[];
   splash: (number | Media)[];
@@ -470,6 +474,7 @@ export interface CottagesSelect<T extends boolean = true> {
   dogs?: T;
   intro?: T;
   hero?: T;
+  heroMobile?: T;
   card?: T;
   gallery?: T;
   splash?: T;
@@ -672,6 +677,10 @@ export interface Home {
   id: number;
   hero: {
     image: number | Media;
+    /**
+     * Shown on screens narrower than 768px. If left empty, the main image is used.
+     */
+    mobileImage?: (number | null) | Media;
     title: string;
     phoneTitleSize?: number | null;
     cottagesButton: string;
@@ -809,6 +818,10 @@ export interface ExperiencePage {
   };
   hero: {
     image: number | Media;
+    /**
+     * Shown on screens narrower than 768px. If left empty, the main image is used.
+     */
+    mobileImage?: (number | null) | Media;
     title: string;
     phoneTitleSize?: number | null;
   };
@@ -836,6 +849,10 @@ export interface SpaPage {
   };
   hero: {
     image: number | Media;
+    /**
+     * Shown on screens narrower than 768px. If left empty, the main image is used.
+     */
+    mobileImage?: (number | null) | Media;
     title: string;
     phoneTitleSize?: number | null;
   };
@@ -896,6 +913,10 @@ export interface PackagesPage {
   };
   hero: {
     image: number | Media;
+    /**
+     * Shown on screens narrower than 768px. If left empty, the main image is used.
+     */
+    mobileImage?: (number | null) | Media;
     title: string;
     phoneTitleSize?: number | null;
   };
@@ -938,6 +959,10 @@ export interface LocationPage {
   };
   hero: {
     image: number | Media;
+    /**
+     * Shown on screens narrower than 768px. If left empty, the main image is used.
+     */
+    mobileImage?: (number | null) | Media;
     title: string;
     phoneTitleSize?: number | null;
   };
@@ -976,6 +1001,10 @@ export interface ReviewsPage {
   };
   hero: {
     image: number | Media;
+    /**
+     * Shown on screens narrower than 768px. If left empty, the main image is used.
+     */
+    mobileImage?: (number | null) | Media;
     title: string;
     phoneTitleSize?: number | null;
   };
@@ -996,6 +1025,10 @@ export interface ContactPage {
   };
   hero: {
     image: number | Media;
+    /**
+     * Shown on screens narrower than 768px. If left empty, the main image is used.
+     */
+    mobileImage?: (number | null) | Media;
     title: string;
     phoneTitleSize?: number | null;
   };
@@ -1077,6 +1110,7 @@ export interface HomeSelect<T extends boolean = true> {
     | T
     | {
         image?: T;
+        mobileImage?: T;
         title?: T;
         phoneTitleSize?: T;
         cottagesButton?: T;
@@ -1219,6 +1253,7 @@ export interface ExperiencePageSelect<T extends boolean = true> {
     | T
     | {
         image?: T;
+        mobileImage?: T;
         title?: T;
         phoneTitleSize?: T;
       };
@@ -1252,6 +1287,7 @@ export interface SpaPageSelect<T extends boolean = true> {
     | T
     | {
         image?: T;
+        mobileImage?: T;
         title?: T;
         phoneTitleSize?: T;
       };
@@ -1315,6 +1351,7 @@ export interface PackagesPageSelect<T extends boolean = true> {
     | T
     | {
         image?: T;
+        mobileImage?: T;
         title?: T;
         phoneTitleSize?: T;
       };
@@ -1357,6 +1394,7 @@ export interface LocationPageSelect<T extends boolean = true> {
     | T
     | {
         image?: T;
+        mobileImage?: T;
         title?: T;
         phoneTitleSize?: T;
       };
@@ -1403,6 +1441,7 @@ export interface ReviewsPageSelect<T extends boolean = true> {
     | T
     | {
         image?: T;
+        mobileImage?: T;
         title?: T;
         phoneTitleSize?: T;
       };
@@ -1427,6 +1466,7 @@ export interface ContactPageSelect<T extends boolean = true> {
     | T
     | {
         image?: T;
+        mobileImage?: T;
         title?: T;
         phoneTitleSize?: T;
       };

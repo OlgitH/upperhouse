@@ -17,7 +17,7 @@ export default async function PackagesPage() {
   const doc = copy.document;
   return (
     <>
-      <PageHero photo={photo(copy.hero.image)} title={copy.hero.title} mobileFit={copy.hero.phoneTitleSize ?? undefined} introLeft>
+      <PageHero photo={photo(copy.hero.image, copy.hero.mobileImage)} title={copy.hero.title} mobileFit={copy.hero.phoneTitleSize ?? undefined} introLeft>
         {copy.intro}
       </PageHero>
 

@@ -24,7 +24,11 @@ export const group = (name: string, fields: Field[], label?: string): Field => (
 /** Phone heading size: a smaller number gives bigger text. */
 export const titleSize: Field = { name: "phoneTitleSize", type: "number", admin: { hidden: true } };
 
-export const hero = (): Field => group("hero", [image("image"), text("title"), titleSize], "Top of page");
+/** Optional phone-sized version of a photo; the main photo is used when none is chosen. */
+export const mobileImage = (name = "mobileImage", label = "Image for phones (optional)"): Field =>
+  image(name, label, { required: false, admin: { description: "Shown on screens narrower than 768px. If left empty, the main image is used." } });
+
+export const hero = (): Field => group("hero", [image("image"), mobileImage(), text("title"), titleSize], "Top of page");
 
 export const seo = (): Field =>
   group("seo", [text("title", "Page title"), area("description", "Search description")], "Search engines");
