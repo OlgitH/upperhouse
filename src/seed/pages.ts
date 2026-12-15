@@ -7,7 +7,7 @@ export const settings = {
   description: "Two luxury converted barns and a private sauna and spa, high on Black Hill in Craswall near Hay-on-Wye, on the Herefordshire and Wales border.",
   email: "upperhousefarmuk@gmail.com",
   phone: "07871 766500",
-  address: "Upper House & Spa\nCraswall\nHerefordshire\nHR2 0PN",
+  address: "Upper House Farm\nCraswall\nHerefordshire\nHR2 0PN",
   what3words: "rigs.bumps.pothole",
   lat: 52.013271,
   lng: -3.041781,
