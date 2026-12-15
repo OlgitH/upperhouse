@@ -70,6 +70,7 @@ export interface Config {
     cottages: Cottage;
     experiences: Experience;
     reviews: Review;
+    downloads: Download;
     media: Media;
     bookings: Booking;
     enquiries: Enquiry;
@@ -84,6 +85,7 @@ export interface Config {
     cottages: CottagesSelect<false> | CottagesSelect<true>;
     experiences: ExperiencesSelect<false> | ExperiencesSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
+    downloads: DownloadsSelect<false> | DownloadsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
@@ -107,6 +109,7 @@ export interface Config {
     'reviews-page': ReviewsPage;
     'contact-page': ContactPage;
     'terms-page': TermsPage;
+    'downloads-page': DownloadsPage;
     settings: Setting;
   };
   globalsSelect: {
@@ -119,6 +122,7 @@ export interface Config {
     'reviews-page': ReviewsPageSelect<false> | ReviewsPageSelect<true>;
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
     'terms-page': TermsPageSelect<false> | TermsPageSelect<true>;
+    'downloads-page': DownloadsPageSelect<false> | DownloadsPageSelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
   };
   locale: null;
@@ -279,6 +283,10 @@ export interface Experience {
    */
   body: string;
   photo: number | Media;
+  /**
+   * Shown as a carousel above the links box on this page. Leave empty for no carousel.
+   */
+  gallery?: (number | Media)[] | null;
   links?:
     | {
         label: string;
@@ -312,6 +320,34 @@ export interface Review {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * PDFs listed on the Downloads page. Drag to change the order.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "downloads".
+ */
+export interface Download {
+  id: number;
+  _order?: string | null;
+  /**
+   * Shown in the list, e.g. Welcome pack.
+   */
+  title: string;
+  description?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * Google Calendar bookings show on the website automatically. Only add dates here that are not in Google Calendar. Guest names are never shown publicly.
@@ -408,6 +444,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'reviews';
         value: number | Review;
+      } | null)
+    | ({
+        relationTo: 'downloads';
+        value: number | Download;
       } | null)
     | ({
         relationTo: 'media';
@@ -537,6 +577,7 @@ export interface ExperiencesSelect<T extends boolean = true> {
   summary?: T;
   body?: T;
   photo?: T;
+  gallery?: T;
   links?:
     | T
     | {
@@ -568,6 +609,28 @@ export interface ReviewsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "downloads_select".
+ */
+export interface DownloadsSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  description?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1170,6 +1233,43 @@ export interface TermsPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "downloads-page".
+ */
+export interface DownloadsPage {
+  id: number;
+  seo: {
+    title: string;
+    description: string;
+  };
+  hero: {
+    image: number | Media;
+    /**
+     * Shown on screens narrower than 768px. If left empty, the main image is used.
+     */
+    mobileImage?: (number | null) | Media;
+    /**
+     * 50 is centred. A lower number moves the picture down (shows more of the top of the photo); a higher number moves it up. Leave empty to use the photo's own focal point.
+     */
+    positionY?: number | null;
+    /**
+     * 50 is centred. A lower number moves the picture right; a higher number moves it left. Leave empty to use the photo's own focal point.
+     */
+    positionX?: number | null;
+    title: string;
+    phoneTitleSize?: number | null;
+  };
+  intro?: string | null;
+  empty: string;
+  viewLabel: string;
+  downloadButton: string;
+  backButton: string;
+  fallback: string;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings".
  */
 export interface Setting {
@@ -1655,6 +1755,38 @@ export interface TermsPageSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "downloads-page_select".
+ */
+export interface DownloadsPageSelect<T extends boolean = true> {
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  hero?:
+    | T
+    | {
+        image?: T;
+        mobileImage?: T;
+        positionY?: T;
+        positionX?: T;
+        title?: T;
+        phoneTitleSize?: T;
+      };
+  intro?: T;
+  empty?: T;
+  viewLabel?: T;
+  downloadButton?: T;
+  backButton?: T;
+  fallback?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

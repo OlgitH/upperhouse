@@ -45,6 +45,7 @@ next-env.d.ts
 
 # Payload local uploads
 /media/
+/downloads/
 
 # keep the example env file
 !.env.example

@@ -87,6 +87,28 @@ export const Media: CollectionConfig = {
   ],
 };
 
+export const Downloads: CollectionConfig = {
+  slug: "downloads",
+  labels: { singular: "Download", plural: "Downloads" },
+  orderable: true,
+  access: { read: () => true },
+  admin: {
+    useAsTitle: "title",
+    group: "Content",
+    defaultColumns: ["title", "filename"],
+    description: "PDFs listed on the Downloads page. Drag to change the order.",
+  },
+  hooks: revalidating,
+  upload: {
+    staticDir: path.resolve(dirname, "../../downloads"),
+    mimeTypes: ["application/pdf"],
+  },
+  fields: [
+    text("title", "Title", { admin: { description: "Shown in the list, e.g. Welcome pack." } }),
+    area("description", "Short description (optional)", undefined, { required: false }),
+  ],
+};
+
 export const Cottages: CollectionConfig = {
   slug: "cottages",
   orderable: true,
@@ -166,7 +188,13 @@ export const Experiences: CollectionConfig = {
     text("title"),
     text("summary"),
     paragraphs("body"),
-    image("photo"),
+    image("photo", "Top of page photo"),
+    image("gallery", "Carousel photos (up to 3)", {
+      hasMany: true,
+      maxRows: 3,
+      required: false,
+      admin: { description: "Shown as a carousel above the links box on this page. Leave empty for no carousel." },
+    }),
     { name: "links", type: "array", label: "Website links", fields: [text("label"), text("href", "Web address")] },
   ],
 };

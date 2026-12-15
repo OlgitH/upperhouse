@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getExperience, getExperiencePage, getExperiences } from "@/content";
 import { Arrow } from "@/components/Arrow";
+import { Carousel } from "@/components/Carousel";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 
@@ -35,19 +36,24 @@ export default async function ExperienceDetailPage({ params }: PageProps<"/exper
             {experience.body.map((p) => <p key={p}>{p}</p>)}
             <ButtonLink href="/experience" variant="pill" className="!mt-10 !bg-sand">{detail.allButton}</ButtonLink>
           </div>
-          {experience.links.length > 0 && (
-            <aside className="self-start rounded-3xl bg-sand p-5 text-ink sm:p-10">
-              <Eyebrow>{detail.moreInfo}</Eyebrow>
-              <ul className="space-y-4">
-                {experience.links.map((l) => (
-                  <li key={l.href}>
-                    <a href={l.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 font-bold underline decoration-transparent decoration-2 underline-offset-[6px] hover:decoration-accent">
-                      {l.label} <Arrow className="shrink-0 text-accent" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </aside>
+          {(experience.gallery.length > 0 || experience.links.length > 0) && (
+            <div className="space-y-6 self-start">
+              {experience.gallery.length > 0 && <Carousel photos={experience.gallery} />}
+              {experience.links.length > 0 && (
+                <aside className="rounded-3xl bg-sand p-5 text-ink sm:p-10">
+                  <Eyebrow>{detail.moreInfo}</Eyebrow>
+                  <ul className="space-y-4">
+                    {experience.links.map((l) => (
+                      <li key={l.href}>
+                        <a href={l.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 font-bold underline decoration-transparent decoration-2 underline-offset-[6px] hover:decoration-accent">
+                          {l.label} <Arrow className="shrink-0 text-accent" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              )}
+            </div>
           )}
         </Container>
       </section>

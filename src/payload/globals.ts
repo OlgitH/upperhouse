@@ -229,6 +229,17 @@ const contactPage = page("contact-page", "Contact", "/contact", [
   image("bottomImage"),
 ]);
 
+const downloadsPage = page("downloads-page", "Downloads", "/downloads", [
+  seo(),
+  hero(),
+  area("intro", "Introduction", undefined, { required: false }),
+  text("empty", "Message when there are no downloads"),
+  text("viewLabel", "Link text on each download"),
+  text("downloadButton", "Download button"),
+  text("backButton", "Back link"),
+  text("fallback", "Message if the PDF cannot be shown"),
+]);
+
 const termsPage = page("terms-page", "Terms & conditions", "/terms", [
   seo(),
   text("title"),
@@ -241,4 +252,4 @@ const termsPage = page("terms-page", "Terms & conditions", "/terms", [
   },
 ]);
 
-export const globals = [home, cottagePages, experiencePage, spaPage, packagesPage, locationPage, reviewsPage, contactPage, termsPage, settings];
+export const globals = [home, cottagePages, experiencePage, spaPage, packagesPage, locationPage, reviewsPage, contactPage, termsPage, downloadsPage, settings];

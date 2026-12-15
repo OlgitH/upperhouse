@@ -1,6 +1,6 @@
 import { fill, type Cottage } from "@/content";
 import type { CottagePage } from "@/payload-types";
-import { Container, Eyebrow } from "./ui";
+import { ButtonLink, Container, Eyebrow } from "./ui";
 
 const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;
 
@@ -18,6 +18,7 @@ export function RatesTable({ cottage, copy }: { cottage: Cottage; copy: CottageP
             <p className="mt-6 max-w-md text-[0.9375rem] sm:text-base leading-relaxed text-ink/85">
               {fill(copy.intro, { sleeps: cottage.sleeps, extra: cottage.sleepsExtra })}
             </p>
+            <ButtonLink href="/terms" variant="pill" className="mt-8 !bg-sand">Terms &amp; conditions</ButtonLink>
           </div>
 
           <div className="overflow-x-auto">
@@ -41,7 +42,7 @@ export function RatesTable({ cottage, copy }: { cottage: Cottage; copy: CottageP
                 ))}
               </tbody>
             </table>
-            <p className="mt-4 text-sm text-brand-500">
+            <p className="mt-4 text-base font-semibold text-accent">
               {copy.footnote}
             </p>
           </div>

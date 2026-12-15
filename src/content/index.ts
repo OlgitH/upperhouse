@@ -57,6 +57,16 @@ export const getLocationPage = global("location-page");
 export const getReviewsPage = global("reviews-page");
 export const getContactPage = global("contact-page");
 export const getTermsPage = global("terms-page");
+export const getDownloadsPage = global("downloads-page");
+
+/** Uploaded PDFs, in the order set in the admin. */
+export const getDownloads = cache(async () => {
+  const { docs } = await (await payload()).find({ collection: "downloads", sort: "_order", pagination: false, depth: 0 });
+  return docs.filter((d) => d.url);
+});
+
+/** The same file address, but asking the browser to save it instead of showing it (Blob storage needs ?download=1). */
+export const downloadHref = (url: string) => (/^https?:\/\//.test(url) ? `${url}${url.includes("?") ? "&" : "?"}download=1` : url);
 
 /* ---------- collections ---------- */
 const toCottage = (c: CottageDoc): Cottage => ({
@@ -90,6 +100,7 @@ const toExperience = (x: ExperienceDoc): Experience => ({
   summary: x.summary,
   body: paragraphs(x.body),
   photo: photo(x.photo),
+  gallery: (x.gallery ?? []).slice(0, 3).map((m) => photo(m)),
   links: (x.links ?? []).map(({ label, href }) => ({ label, href })),
 });
 

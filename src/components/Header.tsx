@@ -44,8 +44,8 @@ export async function Header() {
           <DesktopLinks items={left} align="end" />
         </div>
 
-        <Link href="/" aria-label={`${site.name} home`} className="flex px-6 lg:px-10">
-          <Logo className="h-11 lg:h-14" src={site.logo ? photo(site.logo).src : undefined} />
+        <Link href="/" aria-label={`${site.name} home`} className="flex px-6 lg:px-8 xl:px-10">
+          <Logo className="h-11 lg:h-12 xl:h-14" src={site.logo ? photo(site.logo).src : undefined} />
         </Link>
 
         <div className="flex h-full items-center justify-end lg:justify-start">

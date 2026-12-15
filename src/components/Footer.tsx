@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { getSettings, lines, photo, telHref } from "@/content";
+import { getDownloads, getSettings, lines, photo, telHref } from "@/content";
 import { Container } from "./ui";
 
 export async function Footer() {
-  const site = await getSettings();
+  const [site, downloads] = await Promise.all([getSettings(), getDownloads()]);
   return (
     <footer className="bg-brand-950 text-white">
       <Container className="grid gap-12 py-10 sm:py-16 md:grid-cols-2">
@@ -27,6 +27,11 @@ export async function Footer() {
       </Container>
       <div className="bg-brand-800 py-5 text-center text-xs text-brand-200">
         © {site.name.replace(" & ", " and ")}. {site.copyright} <span aria-hidden>·</span> <Link href="/terms" className="underline underline-offset-2 hover:text-white">Terms &amp; conditions</Link>
+        {downloads.length > 0 && (
+          <>
+            {" "}<span aria-hidden>·</span> <Link href="/downloads" className="underline underline-offset-2 hover:text-white">Downloads</Link>
+          </>
+        )}
       </div>
     </footer>
   );

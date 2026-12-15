@@ -91,7 +91,7 @@ export function NavDropdown({ label, items }: { label: string; items: readonly C
         aria-expanded={open}
         aria-controls={panelId}
         onClick={onTrigger}
-        className={`${navLinkBase} cursor-pointer px-5 ${active}`}
+        className={`${navLinkBase} cursor-pointer px-3 xl:px-5 ${active}`}
       >
         {label}
         <svg
@@ -99,7 +99,7 @@ export function NavDropdown({ label, items }: { label: string; items: readonly C
           width="12"
           height="8"
           viewBox="0 0 12 8"
-          className={`ml-3 text-accent transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+          className={`ml-2 text-accent xl:ml-3 transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
         >
           <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="2.5" />
         </svg>

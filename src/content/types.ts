@@ -54,6 +54,8 @@ export type Experience = {
   summary: string;
   body: string[];
   photo: Photo;
+  /** Up to three photos shown as a carousel on the experience page. */
+  gallery: Photo[];
   links: { label: string; href: string }[];
 };
 

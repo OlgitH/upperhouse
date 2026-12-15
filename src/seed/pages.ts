@@ -1,6 +1,17 @@
 import { photos } from "./photos";
 import { terms } from "./terms";
 
+export const downloadsPage = {
+  seo: { title: "Downloads", description: "Guides, packages and other documents from Upper House & Spa." },
+  title: "Downloads.",
+  intro: "Guides, packages and other documents to read online or save.",
+  empty: "There are no downloads just now.",
+  viewLabel: "View",
+  downloadButton: "Download PDF",
+  backButton: "All downloads",
+  fallback: "Your browser cannot show this PDF here. Open it instead:",
+};
+
 export const settings = {
   name: "Upper House & Spa",
   titleSuffix: "Luxury holiday cottages near Hay-on-Wye",
@@ -80,7 +91,7 @@ export const pages = (img: (p: object) => number, featuredReview?: number) => ({
         "A 20-minute drive away, the world famous book town of Hay-on-Wye awaits, renowned for its independent bookshops, artisan crafts and vibrant markets; discover local culinary delights in the country and gastropubs a few miles away.",
       ].join("\n\n"),
       button: "Discover the area",
-      images: [img(photos.cottagesFromCarPark)],
+      images: [img(photos.cottagesFromCarPark), img(photos.hydrangeaBarn), img(photos.gardenView)],
     },
     tiles: [
       { title: "Walk", text: "Black Mountains & Offa’s Dyke from the door", image: img(photos.walkBlackMountains), href: "/experience/walking" },
@@ -126,7 +137,7 @@ export const pages = (img: (p: object) => number, featuredReview?: number) => ({
       low: "Low season",
       mid: "Mid season",
       high: "High season",
-      footnote: "Season dates available on request. Stays of 3 to 7 nights include one complimentary 2-hour sauna and spa session.",
+      footnote: "Stays of 3 to 7 nights include one complimentary 2-hour sauna and spa session.",
     },
   },
 
@@ -169,6 +180,8 @@ export const pages = (img: (p: object) => number, featuredReview?: number) => ({
   },
 
   "terms-page": terms,
+
+  "downloads-page": (({ title, ...rest }) => ({ ...rest, hero: { image: img(photos.valleyHeather), title } }))(downloadsPage),
 
   "packages-page": {
     seo: { title: "Stay packages", description: "Special occasion, spa and therapy packages at Upper House & Spa, Craswall." },

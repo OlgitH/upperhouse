@@ -56,5 +56,5 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 
 /** Desktop nav link styling, shared by the plain links and the dropdown trigger. */
 export const navLinkBase =
-  "flex h-full items-center text-center text-[15px] font-medium uppercase tracking-[0.2em] text-white underline decoration-transparent decoration-2 underline-offset-[10px] transition-colors hover:decoration-accent group-hover:decoration-accent focus-visible:bg-accent";
-export const navLinkCls = `${navLinkBase} px-5`;
+  "flex h-full items-center text-center text-[13px] font-medium uppercase tracking-[0.12em] text-white xl:text-[15px] xl:tracking-[0.2em] underline decoration-transparent decoration-2 underline-offset-[10px] transition-colors hover:decoration-accent group-hover:decoration-accent focus-visible:bg-accent";
+export const navLinkCls = `${navLinkBase} px-3 xl:px-5`;
