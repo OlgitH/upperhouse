@@ -1,4 +1,5 @@
 import { photos } from "./photos";
+import { terms } from "./terms";
 
 export const settings = {
   name: "Upper House & Spa",
@@ -36,6 +37,28 @@ export const settings = {
 };
 
 /** Every page's starting copy, keyed by global slug. */
+/** Wording changed on the live site by a one-off data migration, kept here so a fresh install matches. */
+export const ratesIntro = {
+  old: "Prices are per stay for up to {sleeps} guests ({extra} more by arrangement) and are guidelines. Rates vary according to dates and number of nights, so please contact us to find your exact price. Different dates are available by request.",
+  next: "Guideline prices per stay for up to {sleeps} guests ({extra} more by arrangement) which vary according to dates and number of nights. Stays outside of 3, 5 or 7 nights are available by request. Please contact us to find your exact price.",
+};
+
+export const spaOffer = "Stays of 3 to 7 nights include one complimentary 2-hour sauna and spa session.";
+
+export const spaBoxes = {
+  yoga: {
+    title: "Yoga",
+    body: "Seren Berry offers yoga.\n\nYoga sessions are booked directly with Seren.",
+    linkLabel: "Seren on Instagram",
+    linkUrl: "https://www.instagram.com/serenberry10/",
+  },
+  movement: {
+    oldTitle: "Yoga, movement & pilates",
+    title: "Dance, pilates & movement",
+    body: "Jill Hollingsworth offers ballet and movement sessions including pilates; she trained in classical ballet with the Royal Ballet School and has taught dance and choreography.\n\nBallet and pilates sessions are booked directly with Jill.",
+  },
+};
+
 export const pages = (img: (p: object) => number, featuredReview?: number) => ({
   home: {
     hero: { image: img(photos.blackHill), title: "Tranquility & Revival on a Mountainside Retreat", phoneTitleSize: 9.8, cottagesButton: "The cottages", spaButton: "The spa" },
@@ -45,6 +68,7 @@ export const pages = (img: (p: object) => number, featuredReview?: number) => ({
       eyebrow: "Sauna & spa",
       heading: "Slow. Gaze. Breathe. Steam.",
       text: "A custom-built Finnish sauna for up to four, a lounger room with floor-to-ceiling valley views, and local therapists for massage, reflexology, reiki, yoga, dance and pilates.",
+      offer: spaOffer,
       button: "See the spa",
     },
     about: {
@@ -97,7 +121,7 @@ export const pages = (img: (p: object) => number, featuredReview?: number) => ({
     rates: {
       eyebrow: "Rates",
       heading: "{name} prices",
-      intro: "Prices are per stay for up to {sleeps} guests ({extra} more by arrangement) and are guidelines. Rates vary according to dates and number of nights, so please contact us to find your exact price. Different dates are available by request.",
+      intro: ratesIntro.next,
       nights: "Nights",
       low: "Low season",
       mid: "Mid season",
@@ -138,13 +162,13 @@ export const pages = (img: (p: object) => number, featuredReview?: number) => ({
       linkLabel: "Kelly Watkins Holistic",
       linkUrl: "https://www.kellywatkinsholistic.com/",
     },
-    movement: {
-      title: "Yoga, movement & pilates",
-      body: "Seren Berry offers yoga. Jill Hollingsworth offers ballet and movement sessions including pilates; she trained in classical ballet with the Royal Ballet School and has taught dance and choreography.\n\nYoga, pilates and ballet sessions are booked directly with the teacher.",
-    },
+    yoga: spaBoxes.yoga,
+    movement: spaBoxes.movement,
     photos: [img(photos.spaTerrace), img(photos.spaSauna)],
     banner: { text: "To book the sauna or studio, just ask. Treatments and classes are booked with the provider.", contactButton: "Contact us", emailButton: "Email us" },
   },
+
+  "terms-page": terms,
 
   "packages-page": {
     seo: { title: "Stay packages", description: "Special occasion, spa and therapy packages at Upper House & Spa, Craswall." },

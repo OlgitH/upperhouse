@@ -13,12 +13,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SpaPage() {
   const [spa, site] = await Promise.all([getSpaPage(), getSettings()]);
-  const { sauna, treatments, movement, banner } = spa;
-  const [first, ...rest] = (spa.photos ?? []).map(photo);
+  const { sauna, treatments, yoga, movement, banner } = spa;
+  const link = (b: { linkLabel?: string | null; linkUrl?: string | null }, cls: string) =>
+    b.linkLabel && b.linkUrl ? (
+      <a href={b.linkUrl} target="_blank" rel="noreferrer" className={`mt-6 inline-flex items-center gap-3 font-bold underline decoration-2 underline-offset-[6px] hover:decoration-accent ${cls}`}>{b.linkLabel} <Arrow className="text-2xl text-accent" /></a>
+    ) : null;
+  const [first, ...rest] = (spa.photos ?? []).map((m) => photo(m));
 
   return (
     <>
-      <PageHero photo={photo(spa.hero.image, spa.hero.mobileImage)} title={spa.hero.title} mobileFit={spa.hero.phoneTitleSize ?? undefined} tall />
+      <PageHero photo={photo(spa.hero.image, spa.hero.mobileImage, spa.hero)} title={spa.hero.title} mobileFit={spa.hero.phoneTitleSize ?? undefined} tall />
 
       <section className="pb-14 sm:pb-24 pt-10 sm:pt-24">
         <Container className="grid gap-14 lg:grid-cols-2">
@@ -34,7 +38,7 @@ export default async function SpaPage() {
       </section>
 
       <section className="pb-14 sm:pb-24">
-        <Container className="grid gap-4 md:grid-cols-3">
+        <Container className="grid gap-4 md:grid-cols-2">
           <div className="rounded-3xl bg-brand-500 p-4 sm:p-10 text-white">
             <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">{sauna.title}</h2>
             <p className="mt-2 text-brand-100">{sauna.subtitle}</p>
@@ -46,14 +50,21 @@ export default async function SpaPage() {
             <p className="mt-6 text-sm text-brand-100">{sauna.included}</p>
             <p className="mt-4 text-sm font-bold text-sand">{sauna.note}</p>
           </div>
-          <div className="rounded-3xl bg-brand-500 p-4 sm:p-10 text-white">
+          {/* Dark and light alternate, in reading order */}
+          <div className="rounded-3xl bg-sand p-4 sm:p-10 text-ink">
             <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">{treatments.title}</h2>
-            {paragraphs(treatments.body).map((p, i) => <p key={p} className={`${i ? "mt-4" : "mt-5"} leading-relaxed text-brand-100`}>{p}</p>)}
-            <a href={treatments.linkUrl} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-3 font-bold underline decoration-white decoration-2 underline-offset-[6px] hover:decoration-accent">{treatments.linkLabel} <Arrow className="text-2xl text-accent" /></a>
+            {paragraphs(treatments.body).map((p, i) => <p key={p} className={`${i ? "mt-4" : "mt-5"} leading-relaxed`}>{p}</p>)}
+            {link(treatments, "decoration-brand-900")}
+          </div>
+          <div className="rounded-3xl bg-brand-500 p-4 sm:p-10 text-white">
+            <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">{yoga.title}</h2>
+            {paragraphs(yoga.body).map((p, i) => <p key={p} className={`${i ? "mt-4" : "mt-5"} leading-relaxed text-brand-100`}>{p}</p>)}
+            {link(yoga, "decoration-white")}
           </div>
           <div className="rounded-3xl bg-sand p-4 sm:p-10 text-ink">
             <h2 className="font-display uppercase tracking-[0.005em] text-xl font-semibold">{movement.title}</h2>
             {paragraphs(movement.body).map((p, i) => <p key={p} className={`${i ? "mt-4" : "mt-5"} leading-relaxed`}>{p}</p>)}
+            {link(movement, "decoration-brand-900")}
           </div>
         </Container>
       </section>

@@ -29,14 +29,16 @@ const visible = async () => {
   return { draft, where };
 };
 
-export function photo(media: number | Media | null | undefined, mobile?: number | Media | null): Photo {
+export function photo(media: number | Media | null | undefined, mobile?: number | Media | null, place?: { positionX?: number | null; positionY?: number | null }): Photo {
   // Only possible if an image in use is deleted in the admin.
   if (!media || typeof media === "number") return { src: "/api/media/file/missing", alt: "" };
+  // A position set on the page overrides the photo's own focal point.
+  const custom = place && (place.positionX != null || place.positionY != null) ? `${place.positionX ?? media.focalX ?? 50}% ${place.positionY ?? media.focalY ?? 50}%` : undefined;
   return {
     src: media.url ?? "",
     alt: media.alt,
-    focus: `${media.focalX ?? 50}% ${media.focalY ?? 50}%`,
-    mobileFocus: media.mobileFocus ?? undefined,
+    focus: custom ?? `${media.focalX ?? 50}% ${media.focalY ?? 50}%`,
+    mobileFocus: custom ?? media.mobileFocus ?? undefined,
     mobileSrc: mobile && typeof mobile !== "number" ? (mobile.url ?? undefined) : undefined,
   };
 }
@@ -54,6 +56,7 @@ export const getPackagesPage = global("packages-page");
 export const getLocationPage = global("location-page");
 export const getReviewsPage = global("reviews-page");
 export const getContactPage = global("contact-page");
+export const getTermsPage = global("terms-page");
 
 /* ---------- collections ---------- */
 const toCottage = (c: CottageDoc): Cottage => ({
@@ -67,11 +70,11 @@ const toCottage = (c: CottageDoc): Cottage => ({
   bedrooms: c.bedrooms,
   bathrooms: c.bathrooms,
   dogs: c.dogs,
-  hero: photo(c.hero, c.heroMobile),
+  hero: photo(c.hero, c.heroMobile, { positionX: c.heroPositionX, positionY: c.heroPositionY }),
   card: photo(c.card),
   phoneTitleSize: c.phoneTitleSize ?? undefined,
-  gallery: c.gallery.map(photo),
-  splash: c.splash.map(photo),
+  gallery: c.gallery.map((m) => photo(m)),
+  splash: c.splash.map((m) => photo(m)),
   intro: paragraphs(c.intro),
   layout: (c.layout ?? []).map((b) => ({ title: b.title, items: lines(b.items) })),
   facilities: (c.facilities ?? []).map((col) => lines(col.items)),

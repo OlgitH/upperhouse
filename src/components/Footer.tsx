@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "./Logo";
 import { getSettings, lines, photo, telHref } from "@/content";
 import { Container } from "./ui";
@@ -25,7 +26,7 @@ export async function Footer() {
         </div>
       </Container>
       <div className="bg-brand-800 py-5 text-center text-xs text-brand-200">
-        © {site.name}. {site.copyright}
+        © {site.name}. {site.copyright} <span aria-hidden>·</span> <Link href="/terms" className="underline underline-offset-2 hover:text-white">Terms &amp; conditions</Link>
       </div>
     </footer>
   );

@@ -313,7 +313,7 @@ function EnquiryForm({
 
       <label className="flex items-start gap-3 text-sm text-brand-100">
         <input type="checkbox" name="terms" required className="mt-1 h-5 w-5 shrink-0 accent-accent" />
-        {copy.terms}
+        <span>{copy.terms} <a href="/terms" target="_blank" rel="noreferrer" className="whitespace-nowrap underline underline-offset-2 hover:text-white">Read the terms</a></span>
       </label>
 
       {status === "error" && <p role="alert" className="bg-accent p-3 font-semibold text-white">{error}</p>}

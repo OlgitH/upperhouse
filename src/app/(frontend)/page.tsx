@@ -18,12 +18,12 @@ export default async function Home() {
   const featuredId = typeof home.quote.review === "object" ? home.quote.review?.id : home.quote.review;
   const featured = reviews.find((r) => r.id === featuredId) ?? reviews[0];
 
-  const aboutPhotos = (home.about.images ?? []).slice(0, 3).map(photo);
+  const aboutPhotos = (home.about.images ?? []).slice(0, 3).map((m) => photo(m));
 
   return (
     <>
       <PageHero
-        photo={photo(home.hero.image, home.hero.mobileImage)}
+        photo={photo(home.hero.image, home.hero.mobileImage, home.hero)}
         title={home.hero.title}
         mobileFit={home.hero.phoneTitleSize ?? undefined}
         tall
@@ -77,6 +77,9 @@ export default async function Home() {
           <p className="mt-6 max-w-lg text-[0.9375rem] sm:text-base leading-relaxed">
             {home.spa.text}
           </p>
+          {home.spa.offer && (
+            <p className="mt-6 max-w-lg border-l-4 border-accent pl-4 font-display text-base font-semibold leading-snug text-brand-900 sm:text-lg">{home.spa.offer}</p>
+          )}
           <ButtonLink href="/spa" variant="pill" className="mt-8 self-start">{home.spa.button}</ButtonLink>
         </div>
       </section>

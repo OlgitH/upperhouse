@@ -28,7 +28,19 @@ export const titleSize: Field = { name: "phoneTitleSize", type: "number", admin:
 export const mobileImage = (name = "mobileImage", label = "Image for phones (optional)"): Field =>
   image(name, label, { required: false, admin: { description: "Shown on screens narrower than 768px. If left empty, the main image is used." } });
 
-export const hero = (): Field => group("hero", [image("image"), mobileImage(), text("title"), titleSize], "Top of page");
+/** Optional per-image placement in the frame. Empty uses the photo's own focal point. */
+export const imagePosition = (prefix = ""): Field[] => {
+  const name = (n: string) => (prefix ? prefix + n[0].toUpperCase() + n.slice(1) : n);
+  const num = (n: string, label: string, description: string): Field => ({
+    name: name(n), type: "number", label, min: 0, max: 100, admin: { description, step: 5 },
+  });
+  return [
+    num("positionY", "Move image up or down (%)", "50 is centred. A lower number moves the picture down (shows more of the top of the photo); a higher number moves it up. Leave empty to use the photo's own focal point."),
+    num("positionX", "Move image left or right (%)", "50 is centred. A lower number moves the picture right; a higher number moves it left. Leave empty to use the photo's own focal point."),
+  ];
+};
+
+export const hero = (): Field => group("hero", [image("image"), mobileImage(), ...imagePosition(), text("title"), titleSize], "Top of page");
 
 export const seo = (): Field =>
   group("seo", [text("title", "Page title"), area("description", "Search description")], "Search engines");

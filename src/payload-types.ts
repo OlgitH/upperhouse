@@ -106,6 +106,7 @@ export interface Config {
     'location-page': LocationPage;
     'reviews-page': ReviewsPage;
     'contact-page': ContactPage;
+    'terms-page': TermsPage;
     settings: Setting;
   };
   globalsSelect: {
@@ -117,6 +118,7 @@ export interface Config {
     'location-page': LocationPageSelect<false> | LocationPageSelect<true>;
     'reviews-page': ReviewsPageSelect<false> | ReviewsPageSelect<true>;
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
+    'terms-page': TermsPageSelect<false> | TermsPageSelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
   };
   locale: null;
@@ -175,6 +177,14 @@ export interface Cottage {
    * Shown on screens narrower than 768px. If left empty, the main image is used.
    */
   heroMobile?: (number | null) | Media;
+  /**
+   * 50 is centred. A lower number moves the picture down (shows more of the top of the photo); a higher number moves it up. Leave empty to use the photo's own focal point.
+   */
+  heroPositionY?: number | null;
+  /**
+   * 50 is centred. A lower number moves the picture right; a higher number moves it left. Leave empty to use the photo's own focal point.
+   */
+  heroPositionX?: number | null;
   card: number | Media;
   gallery: (number | Media)[];
   splash: (number | Media)[];
@@ -475,6 +485,8 @@ export interface CottagesSelect<T extends boolean = true> {
   intro?: T;
   hero?: T;
   heroMobile?: T;
+  heroPositionY?: T;
+  heroPositionX?: T;
   card?: T;
   gallery?: T;
   splash?: T;
@@ -681,6 +693,14 @@ export interface Home {
      * Shown on screens narrower than 768px. If left empty, the main image is used.
      */
     mobileImage?: (number | null) | Media;
+    /**
+     * 50 is centred. A lower number moves the picture down (shows more of the top of the photo); a higher number moves it up. Leave empty to use the photo's own focal point.
+     */
+    positionY?: number | null;
+    /**
+     * 50 is centred. A lower number moves the picture right; a higher number moves it left. Leave empty to use the photo's own focal point.
+     */
+    positionX?: number | null;
     title: string;
     phoneTitleSize?: number | null;
     cottagesButton: string;
@@ -695,6 +715,10 @@ export interface Home {
     eyebrow: string;
     heading: string;
     text: string;
+    /**
+     * A highlighted line under the text, e.g. the free spa session. Leave empty to hide it.
+     */
+    offer?: string | null;
     button: string;
   };
   about: {
@@ -822,6 +846,14 @@ export interface ExperiencePage {
      * Shown on screens narrower than 768px. If left empty, the main image is used.
      */
     mobileImage?: (number | null) | Media;
+    /**
+     * 50 is centred. A lower number moves the picture down (shows more of the top of the photo); a higher number moves it up. Leave empty to use the photo's own focal point.
+     */
+    positionY?: number | null;
+    /**
+     * 50 is centred. A lower number moves the picture right; a higher number moves it left. Leave empty to use the photo's own focal point.
+     */
+    positionX?: number | null;
     title: string;
     phoneTitleSize?: number | null;
   };
@@ -853,6 +885,14 @@ export interface SpaPage {
      * Shown on screens narrower than 768px. If left empty, the main image is used.
      */
     mobileImage?: (number | null) | Media;
+    /**
+     * 50 is centred. A lower number moves the picture down (shows more of the top of the photo); a higher number moves it up. Leave empty to use the photo's own focal point.
+     */
+    positionY?: number | null;
+    /**
+     * 50 is centred. A lower number moves the picture right; a higher number moves it left. Leave empty to use the photo's own focal point.
+     */
+    positionX?: number | null;
     title: string;
     phoneTitleSize?: number | null;
   };
@@ -884,12 +924,29 @@ export interface SpaPage {
     linkLabel: string;
     linkUrl: string;
   };
+  yoga: {
+    title: string;
+    /**
+     * Leave a blank line between paragraphs.
+     */
+    body: string;
+    linkLabel?: string | null;
+    /**
+     * e.g. an Instagram page. The link is hidden while either box is empty.
+     */
+    linkUrl?: string | null;
+  };
   movement: {
     title: string;
     /**
      * Leave a blank line between paragraphs.
      */
     body: string;
+    linkLabel?: string | null;
+    /**
+     * e.g. an Instagram page. The link is hidden while either box is empty.
+     */
+    linkUrl?: string | null;
   };
   photos: (number | Media)[];
   banner: {
@@ -917,6 +974,14 @@ export interface PackagesPage {
      * Shown on screens narrower than 768px. If left empty, the main image is used.
      */
     mobileImage?: (number | null) | Media;
+    /**
+     * 50 is centred. A lower number moves the picture down (shows more of the top of the photo); a higher number moves it up. Leave empty to use the photo's own focal point.
+     */
+    positionY?: number | null;
+    /**
+     * 50 is centred. A lower number moves the picture right; a higher number moves it left. Leave empty to use the photo's own focal point.
+     */
+    positionX?: number | null;
     title: string;
     phoneTitleSize?: number | null;
   };
@@ -963,6 +1028,14 @@ export interface LocationPage {
      * Shown on screens narrower than 768px. If left empty, the main image is used.
      */
     mobileImage?: (number | null) | Media;
+    /**
+     * 50 is centred. A lower number moves the picture down (shows more of the top of the photo); a higher number moves it up. Leave empty to use the photo's own focal point.
+     */
+    positionY?: number | null;
+    /**
+     * 50 is centred. A lower number moves the picture right; a higher number moves it left. Leave empty to use the photo's own focal point.
+     */
+    positionX?: number | null;
     title: string;
     phoneTitleSize?: number | null;
   };
@@ -1005,6 +1078,14 @@ export interface ReviewsPage {
      * Shown on screens narrower than 768px. If left empty, the main image is used.
      */
     mobileImage?: (number | null) | Media;
+    /**
+     * 50 is centred. A lower number moves the picture down (shows more of the top of the photo); a higher number moves it up. Leave empty to use the photo's own focal point.
+     */
+    positionY?: number | null;
+    /**
+     * 50 is centred. A lower number moves the picture right; a higher number moves it left. Leave empty to use the photo's own focal point.
+     */
+    positionX?: number | null;
     title: string;
     phoneTitleSize?: number | null;
   };
@@ -1029,6 +1110,14 @@ export interface ContactPage {
      * Shown on screens narrower than 768px. If left empty, the main image is used.
      */
     mobileImage?: (number | null) | Media;
+    /**
+     * 50 is centred. A lower number moves the picture down (shows more of the top of the photo); a higher number moves it up. Leave empty to use the photo's own focal point.
+     */
+    positionY?: number | null;
+    /**
+     * 50 is centred. A lower number moves the picture right; a higher number moves it left. Leave empty to use the photo's own focal point.
+     */
+    positionX?: number | null;
     title: string;
     phoneTitleSize?: number | null;
   };
@@ -1047,6 +1136,34 @@ export interface ContactPage {
     packagesButton: string;
   };
   bottomImage: number | Media;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "terms-page".
+ */
+export interface TermsPage {
+  id: number;
+  seo: {
+    title: string;
+    description: string;
+  };
+  title: string;
+  /**
+   * Shown in this order. The heading is the bold word or phrase at the start of the clause; leave it empty for plain paragraphs.
+   */
+  clauses?:
+    | {
+        heading?: string | null;
+        /**
+         * Leave a blank line between paragraphs.
+         */
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1111,6 +1228,8 @@ export interface HomeSelect<T extends boolean = true> {
     | {
         image?: T;
         mobileImage?: T;
+        positionY?: T;
+        positionX?: T;
         title?: T;
         phoneTitleSize?: T;
         cottagesButton?: T;
@@ -1129,6 +1248,7 @@ export interface HomeSelect<T extends boolean = true> {
         eyebrow?: T;
         heading?: T;
         text?: T;
+        offer?: T;
         button?: T;
       };
   about?:
@@ -1254,6 +1374,8 @@ export interface ExperiencePageSelect<T extends boolean = true> {
     | {
         image?: T;
         mobileImage?: T;
+        positionY?: T;
+        positionX?: T;
         title?: T;
         phoneTitleSize?: T;
       };
@@ -1288,6 +1410,8 @@ export interface SpaPageSelect<T extends boolean = true> {
     | {
         image?: T;
         mobileImage?: T;
+        positionY?: T;
+        positionX?: T;
         title?: T;
         phoneTitleSize?: T;
       };
@@ -1317,11 +1441,21 @@ export interface SpaPageSelect<T extends boolean = true> {
         linkLabel?: T;
         linkUrl?: T;
       };
+  yoga?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        linkLabel?: T;
+        linkUrl?: T;
+      };
   movement?:
     | T
     | {
         title?: T;
         body?: T;
+        linkLabel?: T;
+        linkUrl?: T;
       };
   photos?: T;
   banner?:
@@ -1352,6 +1486,8 @@ export interface PackagesPageSelect<T extends boolean = true> {
     | {
         image?: T;
         mobileImage?: T;
+        positionY?: T;
+        positionX?: T;
         title?: T;
         phoneTitleSize?: T;
       };
@@ -1395,6 +1531,8 @@ export interface LocationPageSelect<T extends boolean = true> {
     | {
         image?: T;
         mobileImage?: T;
+        positionY?: T;
+        positionX?: T;
         title?: T;
         phoneTitleSize?: T;
       };
@@ -1442,6 +1580,8 @@ export interface ReviewsPageSelect<T extends boolean = true> {
     | {
         image?: T;
         mobileImage?: T;
+        positionY?: T;
+        positionX?: T;
         title?: T;
         phoneTitleSize?: T;
       };
@@ -1467,6 +1607,8 @@ export interface ContactPageSelect<T extends boolean = true> {
     | {
         image?: T;
         mobileImage?: T;
+        positionY?: T;
+        positionX?: T;
         title?: T;
         phoneTitleSize?: T;
       };
@@ -1489,6 +1631,30 @@ export interface ContactPageSelect<T extends boolean = true> {
         packagesButton?: T;
       };
   bottomImage?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "terms-page_select".
+ */
+export interface TermsPageSelect<T extends boolean = true> {
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  title?: T;
+  clauses?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        id?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

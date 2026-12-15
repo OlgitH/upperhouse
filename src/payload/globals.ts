@@ -1,6 +1,6 @@
 import type { GlobalConfig } from "payload";
 import { previewUrl } from "./drafts";
-import { area, group, hero, image, lines, mobileImage, page, paragraphs, seo, text, titleSize } from "./fields";
+import { area, group, hero, image, imagePosition, lines, mobileImage, page, paragraphs, seo, text, titleSize } from "./fields";
 
 const settings: GlobalConfig = {
   ...page("settings", "Site settings", "/", []),
@@ -70,13 +70,21 @@ const home = page("home", "Home", "/", [
   group("hero", [
     image("image"),
     mobileImage(),
+    ...imagePosition(),
     text("title"),
     titleSize,
     text("cottagesButton"),
     text("spaButton"),
   ], "Top of page"),
   group("cottages", [area("statement"), text("cardLink", "Link text on each cottage card")]),
-  group("spa", [image("image"), text("eyebrow", "Small heading"), text("heading"), area("text"), text("button")]),
+  group("spa", [
+    image("image"),
+    text("eyebrow", "Small heading"),
+    text("heading"),
+    area("text"),
+    text("offer", "Offer line (optional)", { required: false, admin: { description: "A highlighted line under the text, e.g. the free spa session. Leave empty to hide it." } }),
+    text("button"),
+  ]),
   group("about", [
     area("heading"),
     paragraphs("body"),
@@ -160,6 +168,11 @@ const experiencePage = page("experience-page", "Experience", "/experience", [
   group("detail", [text("moreInfo", "Links box heading"), text("allButton", "Back button"), text("moreHeading", "Other experiences heading")], "Individual experience pages"),
 ]);
 
+const optionalLink = [
+  text("linkLabel", "Link text", { required: false }),
+  text("linkUrl", "Link address", { required: false, admin: { description: "e.g. an Instagram page. The link is hidden while either box is empty." } }),
+];
+
 const spaPage = page("spa-page", "Spa", "/spa", [
   seo(),
   hero(),
@@ -174,7 +187,8 @@ const spaPage = page("spa-page", "Spa", "/spa", [
     area("note"),
   ], "Sauna box"),
   group("treatments", [text("title"), paragraphs("body"), text("linkLabel"), text("linkUrl")], "Treatments box"),
-  group("movement", [text("title"), paragraphs("body")], "Yoga & movement box"),
+  group("yoga", [text("title"), paragraphs("body"), ...optionalLink], "Yoga box"),
+  group("movement", [text("title"), paragraphs("body"), ...optionalLink], "Dance, pilates & movement box"),
   image("photos", "Full-width photos", { hasMany: true }),
   group("banner", [area("text"), text("contactButton"), text("emailButton")], "Booking banner"),
 ]);
@@ -215,4 +229,16 @@ const contactPage = page("contact-page", "Contact", "/contact", [
   image("bottomImage"),
 ]);
 
-export const globals = [home, cottagePages, experiencePage, spaPage, packagesPage, locationPage, reviewsPage, contactPage, settings];
+const termsPage = page("terms-page", "Terms & conditions", "/terms", [
+  seo(),
+  text("title"),
+  {
+    name: "clauses",
+    type: "array",
+    label: "Clauses",
+    admin: { description: "Shown in this order. The heading is the bold word or phrase at the start of the clause; leave it empty for plain paragraphs." },
+    fields: [text("heading", "Heading", { required: false }), paragraphs("text")],
+  },
+]);
+
+export const globals = [home, cottagePages, experiencePage, spaPage, packagesPage, locationPage, reviewsPage, contactPage, termsPage, settings];

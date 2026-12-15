@@ -17,7 +17,7 @@ export default async function ExperiencePage() {
   const [items, copy] = await Promise.all([getExperiences(), getExperiencePage()]);
   return (
     <>
-      <PageHero photo={photo(copy.hero.image, copy.hero.mobileImage)} title={copy.hero.title} mobileFit={copy.hero.phoneTitleSize ?? undefined} />
+      <PageHero photo={photo(copy.hero.image, copy.hero.mobileImage, copy.hero)} title={copy.hero.title} mobileFit={copy.hero.phoneTitleSize ?? undefined} />
       <section className="pb-8 pt-10 sm:pb-10 sm:pt-12">
         <Container>
           <p className="max-w-[60rem] text-pretty font-display text-lg font-bold leading-[1.5] text-brand-900 sm:text-[1.6rem] sm:leading-[1.5]">

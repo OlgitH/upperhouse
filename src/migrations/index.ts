@@ -4,6 +4,8 @@ import * as migration_20261208_140030_drafts from './20261208_140030_drafts';
 import * as migration_20261208_141309_about_images from './20261208_141309_about_images';
 import * as migration_20261208_145028_user_roles from './20261208_145028_user_roles';
 import * as migration_20261212_101754_hero_mobile_image from './20261212_101754_hero_mobile_image';
+import * as migration_20261215_092259_hero_image_position from './20261215_092259_hero_image_position';
+import * as migration_20261215_092959_client_changes from './20261215_092959_client_changes';
 
 export const migrations = [
   {
@@ -34,6 +36,16 @@ export const migrations = [
   {
     up: migration_20261212_101754_hero_mobile_image.up,
     down: migration_20261212_101754_hero_mobile_image.down,
-    name: '20261212_101754_hero_mobile_image'
+    name: '20261212_101754_hero_mobile_image',
+  },
+  {
+    up: migration_20261215_092259_hero_image_position.up,
+    down: migration_20261215_092259_hero_image_position.down,
+    name: '20261215_092259_hero_image_position',
+  },
+  {
+    up: migration_20261215_092959_client_changes.up,
+    down: migration_20261215_092959_client_changes.down,
+    name: '20261215_092959_client_changes'
   },
 ];
