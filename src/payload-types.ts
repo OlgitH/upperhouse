@@ -1309,7 +1309,15 @@ export interface Setting {
    * Only shown once at least one download has been uploaded.
    */
   footerDownloadsLabel: string;
-  copyright: string;
+  /**
+   * Optional extra words after "© Upper House and Spa." Leave empty for just the name.
+   */
+  copyright?: string | null;
+  /**
+   * e.g. Website by Greencrown Studio. Leave empty to hide it.
+   */
+  footerCredit?: string | null;
+  footerCreditUrl?: string | null;
   bookNowLabel: string;
   checkAvailabilityLabel: string;
   extras: {
@@ -1833,6 +1841,8 @@ export interface SettingsSelect<T extends boolean = true> {
   footerTermsLabel?: T;
   footerDownloadsLabel?: T;
   copyright?: T;
+  footerCredit?: T;
+  footerCreditUrl?: T;
   bookNowLabel?: T;
   checkAvailabilityLabel?: T;
   extras?:

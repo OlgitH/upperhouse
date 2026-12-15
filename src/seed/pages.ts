@@ -35,9 +35,11 @@ export const settings = {
   footerPhoneLabel: "Phone",
   footerManagedBy: "Managed by Marnie Black",
   footerNote: "Well behaved dogs welcome.",
+  footerCredit: "Website by Greencrown Studio",
+  footerCreditUrl: "https://greencrown.studio",
   footerTermsLabel: "Terms & conditions",
   footerDownloadsLabel: "Downloads",
-  copyright: "Craswall, Herefordshire.",
+  copyright: "",
   bookNowLabel: "Book now",
   checkAvailabilityLabel: "Check availability & rates",
   extras: {
