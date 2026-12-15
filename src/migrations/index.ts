@@ -8,9 +8,10 @@ import * as migration_20261215_092259_hero_image_position from './20261215_09225
 import * as migration_20261215_092959_client_changes from './20261215_092959_client_changes';
 import * as migration_20261215_100000_footer_address from './20261215_100000_footer_address';
 import * as migration_20261215_110000_home_about_photos from './20261215_110000_home_about_photos';
-import * as migration_20261215_140000_experience_gallery from './20261215_140000_experience_gallery';
+import * as migration_20261215_150000_footer_lines from './20261215_150000_footer_lines';
 import * as migration_20261215_120000_rates_footnote from './20261215_120000_rates_footnote';
 import * as migration_20261215_130000_downloads from './20261215_130000_downloads';
+import * as migration_20261215_140000_experience_gallery from './20261215_140000_experience_gallery';
 
 export const migrations = [
   {
@@ -71,11 +72,16 @@ export const migrations = [
   {
     up: migration_20261215_130000_downloads.up,
     down: migration_20261215_130000_downloads.down,
-    name: '20261215_130000_downloads'
+    name: '20261215_130000_downloads',
   },
   {
     up: migration_20261215_140000_experience_gallery.up,
     down: migration_20261215_140000_experience_gallery.down,
-    name: '20261215_140000_experience_gallery',
+    name: '20261215_140000_experience_gallery'
+  },
+  {
+    up: migration_20261215_150000_footer_lines.up,
+    down: migration_20261215_150000_footer_lines.down,
+    name: '20261215_150000_footer_lines',
   },
 ];

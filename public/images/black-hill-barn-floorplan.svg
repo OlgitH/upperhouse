@@ -20,7 +20,7 @@
     <rect class="room" x="40" y="60" width="280" height="745"/>
 
     <!-- internal walls (gaps are doorways) -->
-    <path class="wall" d="M100 250 H320 M238 60 V150 M238 210 V250 M40 615 H60 M120 615 H240 M300 615 H320 M210 615 V805"/>
+    <path class="wall" d="M100 250 H320 M238 60 V150 M238 210 V250 M40 615 H150 M210 615 H240 M300 615 H320 M210 615 V805"/>
     <rect class="wall" x="40" y="60" width="280" height="745"/>
 
     <!-- exterior door openings -->
@@ -31,7 +31,7 @@
     <g class="door">
       <path d="M100 250 V190 M100 190 A60 60 0 0 0 40 250"/>
       <path d="M238 210 H178 M178 210 A60 60 0 0 1 238 150"/>
-      <path d="M120 615 V675 M120 675 A60 60 0 0 1 60 615"/>
+      <path d="M210 615 V675 M210 675 A60 60 0 0 0 150 615"/>
       <path d="M300 615 V675 M300 675 A60 60 0 0 1 240 615"/>
       <path d="M40 490 H-20 M-20 490 A60 60 0 0 1 40 430"/>
       <path d="M320 430 H380 M380 430 A60 60 0 0 1 320 490"/>
@@ -52,9 +52,9 @@
     <rect class="fix" x="240" y="262" width="34" height="18"/>
 
     <!-- stairs up -->
-    <rect class="fix" x="130" y="545" width="56" height="66"/>
-    <path class="thin" d="M130 556 H186 M130 567 H186 M130 578 H186 M130 589 H186 M130 600 H186"/>
-    <text class="small" x="158" y="538">UP</text>
+    <rect class="fix" x="90" y="545" width="56" height="66"/>
+    <path class="thin" d="M90 556 H146 M90 567 H146 M90 578 H146 M90 589 H146 M90 600 H146"/>
+    <text class="small" x="118" y="538">UP</text>
 
     <!-- ensuite fixtures -->
     <rect class="fix" x="250" y="70" width="56" height="50"/>
@@ -83,9 +83,9 @@
   </g>
 
   <!-- ============ STEPS ============ -->
-  <path class="thin" d="M130 250 H-100 M150 615 H-100"/>
+  <path class="thin" d="M130 250 H-100 M240 615 H-100"/>
   <circle cx="130" cy="250" r="5" fill="#1c2b25"/>
-  <circle cx="150" cy="615" r="5" fill="#1c2b25"/>
+  <circle cx="240" cy="615" r="5" fill="#1c2b25"/>
   <text class="name" x="-35" y="240">4 steps up</text>
   <text class="name" x="-35" y="605">3 steps down</text>
 

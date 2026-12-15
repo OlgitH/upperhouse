@@ -1299,7 +1299,16 @@ export interface Setting {
   menuEmailLabel: string;
   footerEmailLabel: string;
   footerPhoneLabel: string;
+  /**
+   * e.g. Managed by Marnie Black. Leave empty to hide it.
+   */
+  footerManagedBy?: string | null;
   footerNote: string;
+  footerTermsLabel: string;
+  /**
+   * Only shown once at least one download has been uploaded.
+   */
+  footerDownloadsLabel: string;
   copyright: string;
   bookNowLabel: string;
   checkAvailabilityLabel: string;
@@ -1819,7 +1828,10 @@ export interface SettingsSelect<T extends boolean = true> {
   menuEmailLabel?: T;
   footerEmailLabel?: T;
   footerPhoneLabel?: T;
+  footerManagedBy?: T;
   footerNote?: T;
+  footerTermsLabel?: T;
+  footerDownloadsLabel?: T;
   copyright?: T;
   bookNowLabel?: T;
   checkAvailabilityLabel?: T;
