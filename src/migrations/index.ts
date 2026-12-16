@@ -8,12 +8,14 @@ import * as migration_20261215_092259_hero_image_position from './20261215_09225
 import * as migration_20261215_092959_client_changes from './20261215_092959_client_changes';
 import * as migration_20261215_100000_footer_address from './20261215_100000_footer_address';
 import * as migration_20261215_110000_home_about_photos from './20261215_110000_home_about_photos';
-import * as migration_20261215_160000_footer_credit from './20261215_160000_footer_credit';
-import * as migration_20261215_170000_footer_copyright from './20261215_170000_footer_copyright';
 import * as migration_20261215_120000_rates_footnote from './20261215_120000_rates_footnote';
 import * as migration_20261215_130000_downloads from './20261215_130000_downloads';
 import * as migration_20261215_140000_experience_gallery from './20261215_140000_experience_gallery';
 import * as migration_20261215_150000_footer_lines from './20261215_150000_footer_lines';
+import * as migration_20261215_160000_footer_credit from './20261215_160000_footer_credit';
+import * as migration_20261215_170000_footer_copyright from './20261215_170000_footer_copyright';
+import * as migration_20261215_180000_home_documents_button from './20261215_180000_home_documents_button';
+import * as migration_20261216_095459_footer_owner from './20261216_095459_footer_owner';
 
 export const migrations = [
   {
@@ -84,7 +86,7 @@ export const migrations = [
   {
     up: migration_20261215_150000_footer_lines.up,
     down: migration_20261215_150000_footer_lines.down,
-    name: '20261215_150000_footer_lines'
+    name: '20261215_150000_footer_lines',
   },
   {
     up: migration_20261215_160000_footer_credit.up,
@@ -95,5 +97,15 @@ export const migrations = [
     up: migration_20261215_170000_footer_copyright.up,
     down: migration_20261215_170000_footer_copyright.down,
     name: '20261215_170000_footer_copyright',
+  },
+  {
+    up: migration_20261215_180000_home_documents_button.up,
+    down: migration_20261215_180000_home_documents_button.down,
+    name: '20261215_180000_home_documents_button',
+  },
+  {
+    up: migration_20261216_095459_footer_owner.up,
+    down: migration_20261216_095459_footer_owner.down,
+    name: '20261216_095459_footer_owner'
   },
 ];

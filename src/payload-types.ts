@@ -809,6 +809,10 @@ export interface Home {
     heading: string;
     text: string;
     button: string;
+    /**
+     * Sits under the packages button and opens the Downloads page. Hidden until at least one download has been uploaded.
+     */
+    documentsButton: string;
   };
   quote: {
     review?: (number | null) | Review;
@@ -1300,7 +1304,11 @@ export interface Setting {
   footerEmailLabel: string;
   footerPhoneLabel: string;
   /**
-   * e.g. Managed by Marnie Black. Leave empty to hide it.
+   * e.g. Owner. Shown in red above the name below.
+   */
+  footerOwnerLabel?: string | null;
+  /**
+   * e.g. Marnie Black. Leave empty to hide the owner block.
    */
   footerManagedBy?: string | null;
   footerNote: string;
@@ -1391,6 +1399,7 @@ export interface HomeSelect<T extends boolean = true> {
         heading?: T;
         text?: T;
         button?: T;
+        documentsButton?: T;
       };
   quote?:
     | T
@@ -1836,6 +1845,7 @@ export interface SettingsSelect<T extends boolean = true> {
   menuEmailLabel?: T;
   footerEmailLabel?: T;
   footerPhoneLabel?: T;
+  footerOwnerLabel?: T;
   footerManagedBy?: T;
   footerNote?: T;
   footerTermsLabel?: T;

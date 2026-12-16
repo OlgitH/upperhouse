@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { getCottages, getHome, getReviews, paragraphs, photo } from "@/content";
+import { getCottages, getDownloads, getHome, getReviews, paragraphs, photo } from "@/content";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { AnchorButton } from "@/components/AnchorButton";
@@ -14,7 +14,8 @@ const PACKAGES_C =
   "polygon(18% 0%, 14.6% 5%, 11.5% 10%, 8.8% 15%, 6.5% 20%, 4.5% 25%, 2.9% 30%, 1.6% 35%, 0.7% 40%, 0.2% 45%, 0% 50%, 0.2% 55%, 0.7% 60%, 1.6% 65%, 2.9% 70%, 4.5% 75%, 6.5% 80%, 8.8% 85%, 11.5% 90%, 14.6% 95%, 18% 100%, 100% 100%, 100% 0)";
 
 export default async function Home() {
-  const [cottages, reviews, home] = await Promise.all([getCottages(), getReviews(), getHome()]);
+  const [cottages, reviews, home, downloads] = await Promise.all([getCottages(), getReviews(), getHome(), getDownloads()]);
+  const hasDownloads = downloads.length > 0;
   const featuredId = typeof home.quote.review === "object" ? home.quote.review?.id : home.quote.review;
   const featured = reviews.find((r) => r.id === featuredId) ?? reviews[0];
 
@@ -140,13 +141,19 @@ export default async function Home() {
             </p>
           </div>
         </Container>
-        <div className="relative px-4 pb-10 sm:pb-16 sm:px-8 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[36%] lg:p-0">
+        <div className="relative flex flex-col items-start gap-3 px-4 pb-10 sm:pb-16 sm:px-8 lg:absolute lg:inset-y-0 lg:right-0 lg:block lg:w-[36%] lg:p-0">
           {/* A second, fainter copy of the shape behind, shifted to the left */}
           <span aria-hidden style={{ clipPath: PACKAGES_C }} className="absolute inset-y-0 -left-20 right-0 hidden bg-linear-to-r from-[#cdc8ba]/30 via-[#cdc8ba]/60 to-[#cdc8ba]/75 lg:block" />
           <Link href="/packages" style={{ "--packages-c": PACKAGES_C } as CSSProperties} className="group relative inline-flex items-center justify-center gap-3 rounded-full bg-sand-light px-4 py-2 sm:px-5 sm:py-3 font-display text-lg font-semibold text-ink sm:text-xl lg:bg-transparent lg:bg-linear-to-r lg:from-white/20 lg:via-white/70 lg:to-[#f7f5f0] lg:flex lg:h-full lg:rounded-none lg:py-0 lg:pl-10 lg:pr-0 lg:[clip-path:var(--packages-c)]">
             {home.packages.button}
             <Arrow className="text-accent transition-transform group-hover:translate-x-1" />
           </Link>
+          {hasDownloads && (
+            <Link href="/downloads" className="group relative inline-flex items-center justify-center gap-3 rounded-full bg-sand-light px-4 py-2 font-display text-lg font-semibold text-ink sm:px-5 sm:py-3 sm:text-xl lg:absolute lg:bottom-12 lg:left-[24%] lg:bg-white">
+              {home.packages.documentsButton}
+              <Arrow className="text-accent transition-transform group-hover:translate-x-1" />
+            </Link>
+          )}
         </div>
       </section>
 

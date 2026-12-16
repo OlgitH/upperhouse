@@ -22,7 +22,12 @@ export async function Footer() {
         </div>
         {/* "Managed by" lines up with the top of the logo; "Email" below lines up with the first line of the address (logo h-12 + mt-6 = 4.5rem) */}
         <div>
-          {site.footerManagedBy ? <p className="font-display mb-5 text-sm font-bold leading-5 text-white md:mb-[3.25rem]">{site.footerManagedBy}</p> : <div className="hidden md:block md:h-[4.5rem]" />}
+          {site.footerManagedBy ? (
+            <div className="mb-5">
+              {site.footerOwnerLabel && <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent">{site.footerOwnerLabel}</p>}
+              <p className="mt-1 font-display text-lg font-semibold">{site.footerManagedBy}</p>
+            </div>
+          ) : <div className="hidden md:block md:h-[4.5rem]" />}
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent">{site.footerEmailLabel}</p>
           <p className="mt-1"><a href={`mailto:${site.email}`} className="whitespace-nowrap font-display text-lg font-semibold hover:bg-accent hover:text-white">{site.email}</a></p>
           <p className="mt-5 text-xs font-bold uppercase tracking-[0.24em] text-accent">{site.footerPhoneLabel}</p>

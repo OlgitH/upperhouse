@@ -42,7 +42,8 @@ const settings: GlobalConfig = {
             text("menuEmailLabel", "Phone menu email button"),
             text("footerEmailLabel", "Footer email label"),
             text("footerPhoneLabel", "Footer phone label"),
-            text("footerManagedBy", "Footer line above the email", { required: false, admin: { description: "e.g. Managed by Marnie Black. Leave empty to hide it." } }),
+            text("footerOwnerLabel", "Footer owner heading (red)", { required: false, admin: { description: "e.g. Owner. Shown in red above the name below." } }),
+            text("footerManagedBy", "Footer owner name", { required: false, admin: { description: "e.g. Marnie Black. Leave empty to hide the owner block." } }),
             text("footerNote", "Footer note (under the phone number)"),
             text("footerTermsLabel", "Footer terms link"),
             text("footerDownloadsLabel", "Footer downloads link", { admin: { description: "Only shown once at least one download has been uploaded." } }),
@@ -101,7 +102,12 @@ const home = page("home", "Home", "/", [
     }),
   ]),
   { name: "tiles", type: "array", label: "Photo tiles", maxRows: 3, fields: [text("title"), text("text"), image("image"), text("href", "Link")] },
-  group("packages", [text("heading"), area("text"), text("button")]),
+  group("packages", [
+    text("heading"),
+    area("text"),
+    text("button"),
+    text("documentsButton", "Useful documents button", { admin: { description: "Sits under the packages button and opens the Downloads page. Hidden until at least one download has been uploaded." } }),
+  ]),
   group("quote", [
     { name: "review", type: "relationship", relationTo: "reviews", label: "Featured review" },
     text("attribution", "Words before the cottage name"),
