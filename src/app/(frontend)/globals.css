@@ -48,7 +48,7 @@ body {
   }
 }
 
-/* No outlines or shadows anywhere; keep a bold, solid keyboard focus state. */
+/* No outlines or shadows (the floating booking button is the exception); keep a bold, solid keyboard focus state. */
 *:focus {
   outline: none;
 }
@@ -80,6 +80,42 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .header-in { animation: none; }
+}
+
+/* Floating booking button: a soft drop shadow, with a slow, soft header-blue glow, once, when it appears on the home page.
+   On phones it is a band along the bottom, so the shadow and glow fall upwards. */
+.book-glow {
+  --lift: 0 6px 20px rgb(11 26 43 / 0.28);
+  --glow: 0 0 28px 8px color-mix(in srgb, var(--color-sky) 50%, transparent);
+  box-shadow: var(--lift);
+}
+@media (width < 40rem) {
+  .book-glow {
+    --lift: 0 -4px 18px rgb(11 26 43 / 0.2);
+    --glow: 0 -4px 26px 4px color-mix(in srgb, var(--color-sky) 50%, transparent);
+  }
+}
+.book-glow-home {
+  animation: book-glow 3s ease-in-out 0.3s 1;
+}
+@keyframes book-glow {
+  0%, 100% { box-shadow: var(--lift); }
+  50% { box-shadow: var(--glow); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-glow-home { animation: none; }
+}
+
+/* "Check availability" on the cottage cards: the lettering glows cream, once, when the page loads. */
+.cream-glow {
+  animation: cream-glow 3s ease-in-out 0.3s 1;
+}
+@keyframes cream-glow {
+  0%, 100% { text-shadow: 0 0 0 transparent; }
+  50% { text-shadow: 0 0 8px var(--color-cream), 0 0 18px var(--color-cream); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cream-glow { animation: none; }
 }
 
 /* Uppercase UI (nav, buttons, labels) and body copy are Montserrat. */

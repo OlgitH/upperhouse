@@ -29,9 +29,9 @@ export default async function CottagesPage() {
                   <h2 className="font-display text-base font-semibold uppercase tracking-[0.005em] sm:text-2xl">{c.name}</h2>
                   <p className="text-xs text-brand-100 max-sm:mt-1 sm:mt-3 sm:text-base">{c.strapline}</p>
                   <p className="mt-3 hidden text-sm text-brand-200 sm:block">{c.bedrooms} · {c.bathrooms}</p>
-                  <div className="mt-auto flex flex-wrap gap-x-10 gap-y-3 pt-2 sm:pt-6">
-                    <ButtonLink href={`/cottages/${c.slug}`} variant="sandLink">{copy.exploreLabel}</ButtonLink>
-                    <ButtonLink href={`/cottages/${c.slug}#book`} variant="sandLink" className="max-sm:!hidden">{copy.availabilityLabel}</ButtonLink>
+                  <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-2 sm:gap-x-10 sm:gap-y-3 sm:pt-6">
+                    <ButtonLink href={`/cottages/${c.slug}`} variant="sandLink" className="!text-white">{copy.exploreLabel}</ButtonLink>
+                    <ButtonLink href={`/cottages/${c.slug}#book`} variant="sandLink" className="cream-glow">{copy.availabilityLabel}</ButtonLink>
                   </div>
                 </div>
               </article>

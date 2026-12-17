@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const site = await getSettings();
   return (
-    <html lang="en-GB" className={`${montserrat.variable} ${baskerville.variable} ${logoFont.variable}`}>
+    <html lang="en-GB" data-scroll-behavior="smooth" className={`${montserrat.variable} ${baskerville.variable} ${logoFont.variable}`}>
       <head>
         {/* Adobe Fonts kit: "schoolbook" is the display face */}
         <link rel="stylesheet" href="https://use.typekit.net/dwu5ljd.css" />
