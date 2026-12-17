@@ -6,8 +6,11 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "_home_v" ADD COLUMN "version_packages_documents_button" varchar;`)
 
   // Fills the new button's wording on an existing site (a new database is filled by the seed instead).
+  // Settings is read with plain SQL: payload's own query would ask for columns that later migrations add.
+  const settings = await db.execute(sql`SELECT "name" FROM "settings" LIMIT 1`);
+  if (!settings.rows[0]?.name) return;
   const home = await payload.findGlobal({ slug: "home", depth: 0, req });
-  if (!(await payload.findGlobal({ slug: "settings", depth: 0, req })).name || home.packages?.documentsButton) return;
+  if (home.packages?.documentsButton) return;
   await payload.updateGlobal({
     slug: "home",
     data: { packages: { ...home.packages, documentsButton: "Useful documents" }, _status: "published" },
