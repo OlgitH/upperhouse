@@ -29,7 +29,7 @@ export default async function Home() {
         mobileFit={home.hero.phoneTitleSize ?? undefined}
         tall
         lowered
-        heightClass="min-h-[90vh]"
+        heightClass="min-h-[90vh] max-sm:min-h-[90svh]"
         actions={
           <>
             <AnchorButton href="#cottages" variant="heroPill">{home.hero.cottagesButton}</AnchorButton>
